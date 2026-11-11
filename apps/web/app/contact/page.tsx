@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Container from "@/components/layout/Container";
 import { Mail, MessageSquare } from "lucide-react";
 import { SITE_URL } from "@/config/site";
+import ContactForm from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us - Jumpytools",
@@ -19,7 +20,7 @@ export default function ContactPage() {
           Contact Us
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed">
-          Have a feature request, found a bug, or want to suggest a new tool? We would love to hear from you. Drop us an email or submit your message below.
+          Have a feature request, found a bug, or want to suggest a new tool? We read every message. Email us directly or use the form below, which opens your email app with your message ready to send.
         </p>
       </div>
 
@@ -50,7 +51,7 @@ export default function ContactPage() {
               Feature Requests
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              We are constantly expanding our catalog. If there is a helper utility or formatter you need, let us know!
+              Missing a tool you use every week, or found an edge case one of our tools gets wrong? Tell us the exact input and what you expected. Bug reports with a reproducible example get fixed fastest.
             </p>
           </div>
         </div>
@@ -59,72 +60,7 @@ export default function ContactPage() {
         <div className="md:col-span-2 border border-border/80 bg-card rounded-2xl p-6 sm:p-8">
           <h2 className="text-lg font-bold text-foreground mb-6">Send a Message</h2>
           
-          <form className="flex flex-col gap-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="name" className="text-xs font-bold text-muted-foreground">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="e.g. Alex Smith"
-                  required
-                  className="h-10 px-3 rounded-lg border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 focus:border-primary/80 transition-all"
-                />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="email" className="text-xs font-bold text-muted-foreground">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="e.g. alex@example.com"
-                  required
-                  className="h-10 px-3 rounded-lg border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 focus:border-primary/80 transition-all"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="subject" className="text-xs font-bold text-muted-foreground">
-                Subject
-              </label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                placeholder="e.g. Feature Suggestion / Bug Report"
-                required
-                className="h-10 px-3 rounded-lg border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 focus:border-primary/80 transition-all"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="message" className="text-xs font-bold text-muted-foreground">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={5}
-                placeholder="How can we help you?"
-                required
-                className="p-3 rounded-lg border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 focus:border-primary/80 transition-all resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-sm rounded-lg transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs mt-2"
-            >
-              Send Message
-            </button>
-          </form>
+          <ContactForm />
         </div>
       </div>
     </Container>

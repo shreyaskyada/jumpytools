@@ -37,6 +37,10 @@ export const TOOL_FAQS = [
     answer:
       'While the exact origin is unknown, the FLAMES game became highly popular in classrooms and notebooks during the late 20th century, especially in Asian countries and parts of the West. It was a staple pass-time game for kids and teenagers to playfully test their crushes.',
   },
+  {
+    question: 'What happens if both names have exactly the same letters?',
+    answer: 'If every letter cancels out, there are zero letters left. The tool counts six in that case, which is the length of the word FLAMES, so the game still produces a result.',
+  },
 ];
 
 export const TOOL_ABOUT = [
@@ -45,5 +49,9 @@ export const TOOL_ABOUT = [
   'Each letter in FLAMES represents a unique outcome: Friendship, Love, Affection, Marriage, Enemy, or Sister (Sibling). This online tool highlights the elimination process visually, helping you understand how the game arrives at its ultimate prediction.',
   'By executing all processing client-side, the FLAMES Game ensures absolute data privacy. None of the names or relationship details entered are transmitted to external servers or logged in databases. Your nostalgic tests are completely secure and private.',
   'It is important to remember that FLAMES is a game of chance and linguistic fun rather than scientific fact. Real relationships are shaped by mutual understanding, communication, and commitment rather than letters in a name.',
+  'A worked example:',
+  'Take the names Rahul and Priya. Cross out the letters they share: one R and one A appear in both names, so they are removed from each. That leaves H, U, L from Rahul and P, I, Y from Priya, which is 6 letters. Now count around F-L-A-M-E-S six times and remove the letter you land on: S goes first, leaving FLAME. Keep counting six from where you stopped, wrapping around: F goes, then A, then L, then E. The last letter standing is M, so the result is Marriage. You can try the same names in the tool and follow each elimination step on screen.',
+  'Different versions of the rules:',
+  'Because FLAMES spread by word of mouth, the rules vary between schools and countries. Some players remove only the first matching letter, while others cross out every copy of a shared letter. In some regions S stands for Sweetheart or Soulmate instead of Sister, and some people count from the letter after the one removed rather than continuing from it. This tool uses the common version that removes one matching pair at a time and continues counting from the removed position, so a result here may differ from the version you played at school.',
 ];
 

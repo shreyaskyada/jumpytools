@@ -5,7 +5,7 @@ import { SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About Us - Jumpytools",
-  description: "Why we built Jumpytools: simple, fast, and 100% private developer utilities that run entirely in your web browser.",
+  description: "What Jumpytools is, how its browser-based tools work, what happens to the data you enter, and how the site is funded and maintained.",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -19,7 +19,7 @@ export default function AboutPage() {
           About Jumpytools
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-          We built Jumpytools because we were tired of using slow, ad-bloated online utility sites that send your private strings, JSON configs, and images to their backend servers. 
+          Jumpytools is a free collection of everyday web tools for developers, writers, students, and anyone who needs a quick, reliable answer — formatting JSON, decoding a token, compressing an image, or calculating a percentage — without creating an account or uploading files to a server.
         </p>
       </div>
 
@@ -42,7 +42,7 @@ export default function AboutPage() {
           </div>
           <h3 className="font-bold text-foreground">Blazing Fast</h3>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            No API wait times, backend queues, or cold starts. Operations complete locally using web workers and vanilla JavaScript engines.
+            No upload queues or server round-trips. Results update as you type because the calculation happens on your own device.
           </p>
         </div>
 
@@ -52,33 +52,45 @@ export default function AboutPage() {
           </div>
           <h3 className="font-bold text-foreground">Clean & Simple</h3>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            No pop-ups, nested redirects, or forced registrations. Just load the page, run your computation, and copy your results.
+            No sign-up, no fake download buttons, and no redirect chains. Load the page, enter your input, and copy the result.
           </p>
         </div>
       </div>
 
       <div className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-6 text-muted-foreground leading-relaxed">
-        <h2 className="text-2xl font-bold text-foreground mt-8">Our Mission</h2>
+        <h2 className="text-2xl font-bold text-foreground mt-8">What Is Jumpytools?</h2>
         <p>
-          Online utility web pages have become increasingly slow and cluttered over the years. Many of them force users to download files, sit through multiple page views, or click misleading download buttons just to convert a timestamp or format a JSON string. Worse yet, pasting secure API keys, JSON payloads, or company credentials into remote formatters exposes your company to avoidable data leak risks.
+          Jumpytools is a single place for the small utilities people search for many times a week. Instead of opening a different website to format JSON, another to convert a timestamp, and a third to resize an image, you can find them all here with the same layout, the same keyboard-friendly controls, and the same privacy rules.
         </p>
         <p>
-          Jumpytools is built on a simple premise: <strong>tools should be utility-focused, private, and instant.</strong>
+          The tools are grouped into categories: developer tools (JSON formatter, JWT decoder and generator, UUID generator, URL encoder, Base64 image converter, timestamp and time zone converters), text tools (word counter, case converter, text diff, word frequency analyzer, Markdown editor, lorem ipsum generator, and list and number randomizers), image tools (compressor and format converter), calculators (percentage, age, BMI, and unit conversion), security tools (password and hash generators), utilities (QR code generator and a name-picker wheel), and a few games made purely for fun.
         </p>
 
-        <h2 className="text-2xl font-bold text-foreground mt-8">Why Trust Our Tools?</h2>
+        <h2 className="text-2xl font-bold text-foreground mt-8">How the Tools Work</h2>
         <p>
-          Unlike traditional web applications that process input data on remote cloud database networks, Jumpytools is built using a modern decoupled architecture. We use pure client-side TypeScript engines. When you format JSON, generate a QR code, or convert an image format:
+          Each tool is built from a small, self-contained TypeScript engine that does the actual work — parsing, converting, calculating, or encoding — and a user interface on top of it. The engine runs inside your browser tab. When you paste a JWT or drop in a photo:
         </p>
         <ul className="list-disc pl-6 space-y-2 mt-2">
-          <li>The script runs locally in your browser sandbox.</li>
-          <li>We do not operate databases to log user utility input.</li>
-          <li>For demanding tasks like image compression, our operations run client-side using browser Canvas contexts.</li>
+          <li>The input is processed by JavaScript on your device; it is not uploaded to a Jumpytools server.</li>
+          <li>We do not store or log the text, files, or values you enter into a tool.</li>
+          <li>Image tools use your browser&apos;s built-in Canvas API, so photos are compressed or converted locally.</li>
+          <li>Passwords and UUIDs are generated with the browser&apos;s cryptographically secure random-number generator (Web Crypto), not a predictable one.</li>
         </ul>
-
-        <h2 className="text-2xl font-bold text-foreground mt-8">Who We Are</h2>
         <p>
-          Jumpytools was founded by a team of independent software engineers who wanted a unified, clean suite of tools for daily tasks. Our goal is to build a comprehensive catalog of lightweight, premium utilities that stay out of your way and let you get your job done instantly.
+          Every tool page also explains the rules behind the result — the JSON grammar, the structure of a JWT, how BMI categories are defined, how percentage change differs from percentage points — so you can understand and check the output instead of trusting a black box.
+        </p>
+
+        <h2 className="text-2xl font-bold text-foreground mt-8">How Jumpytools Is Funded</h2>
+        <p>
+          Jumpytools is free to use. To cover hosting and development, the site shows advertising served by Google AdSense and uses analytics to understand which pages are visited. Those services work at the page level, like on most websites; they do not receive the content you type or upload into a tool. Our <a href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</a> explains this in detail.
+        </p>
+
+        <h2 className="text-2xl font-bold text-foreground mt-8">Accuracy and Corrections</h2>
+        <p>
+          The tools follow published standards where they exist — RFC 8259 for JSON, RFC 7519 for JWTs, RFC 4122/9562 for UUIDs, RFC 3986 for URL encoding, and the WHO adult BMI categories. Calculators and converters are for general information; for medical, legal, or financial decisions, confirm important results with a qualified professional.
+        </p>
+        <p>
+          If a result looks wrong, please <a href="/contact" className="text-primary hover:underline">tell us</a> with the exact input you used. Reproducible reports are the fastest way for a bug to get fixed, and suggestions for new tools help decide what gets built next.
         </p>
       </div>
     </Container>

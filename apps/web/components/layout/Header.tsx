@@ -110,7 +110,7 @@ export default function Header() {
           {/* Sparkles / Featured badge */}
           <div className="hidden sm:flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
             <Sparkles className="h-3 w-3" />
-            <span>100+ Free Tools</span>
+            <span>Free &amp; Private Tools</span>
           </div>
         </div>
       </div>

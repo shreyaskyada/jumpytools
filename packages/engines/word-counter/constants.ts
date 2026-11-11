@@ -19,22 +19,40 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'Word Counter is a client-side text analysis utility designed for content writers, editors, and developers who need to measure document length, complexity, and keyword density.',
-  'It calculates core document stats (words, characters, sentences, paragraphs) in real-time as you type, alongside reading and speaking speed estimates.',
-  'The Word Density keyword analyzer extracts primary semantic keywords, letting you toggle off standard English "stop words" to isolate critical topic terms.',
+  'The Word Counter counts words, characters (with and without spaces), sentences, and paragraphs as you type, and estimates how long the text takes to read and to say out loud. It also shows the average word length, the average sentence length, and a keyword density list of the words you use most, with an option to ignore common stop words like "the" and "and".',
+  'How things are counted:',
+  'A word is any group of characters separated by spaces or line breaks, so "e-mail" and "don\'t" each count as one word, and a number like "2026" counts as a word too. Sentences are counted by splitting on full stops, question marks, and exclamation marks, which means abbreviations like "e.g." or "Dr." can add an extra sentence. Paragraphs are blocks of text separated by line breaks. Different tools use slightly different rules, so expect small differences between this counter, Microsoft Word, and Google Docs on the same text.',
+  'Reading and speaking time:',
+  'Reading time assumes 200 words per minute, a typical pace for adults reading online content with full comprehension. Speaking time assumes 130 words per minute, a comfortable pace for presentations, speeches, and video voice-overs. A five-minute talk is therefore roughly 650 words. Both are rounded up to the next whole minute.',
+  'Common length limits:',
+  'Many tasks have hard limits: a meta description is best kept under about 155–160 characters before Google truncates it, a post on X allows 280 characters, LinkedIn posts are cut off with "see more" after roughly 210 characters, and college application essays often have limits such as 650 words. Keeping the counter open while drafting avoids cutting text at the last minute.',
+  'Using average sentence length:',
+  'An average of 15–20 words per sentence is generally comfortable to read. If your average climbs above 25, the text will feel heavy; split long sentences at "and", "but", and "which". The keyword density list helps you spot words you repeat too often, which is a common habit when writing quickly.',
 ];
 
 export const TOOL_FAQS = [
   {
-    question: 'How is the word count calculated?',
-    answer: 'The tool splits the input text by whitespaces, tabs, and line breaks, filtering out empty entries. This gives an accurate representation of standard word boundaries.',
+    question: 'How does the tool count words?',
+    answer: 'Any sequence of characters separated by whitespace is one word. Hyphenated words and contractions count as one word, and numbers count as words.',
   },
   {
-    question: 'Does it count special characters and symbols as words?',
-    answer: 'No, standalone special characters and punctuation marks are excluded from the word count, though they are counted under the total character metrics.',
+    question: 'Why is my count different from Microsoft Word or Google Docs?',
+    answer: 'Each program has slightly different rules for hyphens, numbers, URLs, and punctuation. Differences of one or two percent are normal, especially for text with many links or symbols.',
   },
   {
-    question: 'How are the reading and speaking times estimated?',
-    answer: 'Reading time is calculated using an average reading speed of 200 words per minute (WPM). Speaking time is computed using a standard conversational speaking pace of 130 words per minute.',
+    question: 'How is reading time calculated?',
+    answer: 'Word count divided by 200 words per minute, rounded up. Speaking time uses 130 words per minute, a typical pace for presentations.',
+  },
+  {
+    question: 'How many words is a 5-minute speech?',
+    answer: 'At about 130 words per minute, roughly 650 words. Slower, more deliberate speakers may manage 500–550.',
+  },
+  {
+    question: 'Does the character count include spaces?',
+    answer: 'Both are shown. Use the count with spaces for limits like meta descriptions and social posts, which count every character including spaces.',
+  },
+  {
+    question: 'What are stop words?',
+    answer: 'Very common words such as "the", "is", "and", and "of" that carry little meaning. Excluding them from the keyword list shows which meaningful words you use most.',
   },
 ];

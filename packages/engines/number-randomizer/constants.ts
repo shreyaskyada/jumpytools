@@ -7,18 +7,38 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'Random Number Generator is an interactive math and utility helper designed to generate random numbers and sequences client-side.',
-  'It supports custom min/max ranges, count of numbers, duplicate number filtering, delimiters, and sorting arrangements.',
-  'Excellent for developers testing APIs, statistics sampling, classrooms selecting student indices, or random sweepstakes draws.',
+  'The Random Number Generator picks one or more whole numbers between a minimum and a maximum you choose, with both ends included. Set how many numbers you need, decide whether the same number may appear more than once, choose whether the results should be sorted ascending, descending, or left in draw order, and pick spaces, commas, or new lines as the separator so the output can be pasted wherever you need it.',
+  'With or without duplicates:',
+  'The "allow duplicates" option changes the kind of draw you are doing. With duplicates allowed, each number is drawn independently, like rolling a die several times: rolling a 4 does not stop the next roll being a 4. With duplicates turned off, the tool draws from a pool and removes each number once it is picked, like drawing raffle tickets from a hat. In that mode you can never get more numbers than exist in the range: ask for 15 unique numbers from 1 to 10 and you will receive all 10, in random order.',
+  'Common uses:',
+  'Pick a winning raffle ticket number, choose random rows from a spreadsheet for a quality check, generate test data for a form, roll dice for a tabletop game (1–6, 1–20), select random page numbers for a reading exercise, or draw lottery-style picks for fun. Teachers use it to call on students by roll number and to create random arithmetic practice problems.',
+  'How random is it?',
+  'The numbers come from the browser\'s built-in random number generator. The result is uniformly distributed, so every number in the range is equally likely, which makes it suitable for games, classroom activities, sampling, and test data. It is not a certified source of randomness, so do not use it for gambling, official lotteries, or generating secrets such as PINs and passwords; use the Password Generator for anything security-related.',
 ];
 
 export const TOOL_FAQS = [
   {
-    question: 'How random are the numbers generated?',
-    answer: 'The numbers are generated using the browser\'s built-in Math.random() engine, which provides a highly pseudo-random distribution perfect for standard utility applications, styling layouts, and general picks.',
+    question: 'Are the minimum and maximum included?',
+    answer: 'Yes. A range of 1 to 10 can return both 1 and 10.',
   },
   {
-    question: 'What happens if the range is smaller than the count and duplicates are disabled?',
-    answer: 'If you request more unique numbers than the available range can support (e.g. asking for 10 unique numbers between 1 and 5), the generator will limit the count to the maximum possible unique values in that range.',
+    question: 'What does "allow duplicates" do?',
+    answer: 'When on, every number is drawn independently and can repeat, like rolling dice. When off, each number can appear only once, like drawing tickets from a hat.',
+  },
+  {
+    question: 'Why did I get fewer numbers than I asked for?',
+    answer: 'With duplicates turned off, the count is capped at the size of the range. From 1 to 20 there are only 20 unique numbers, so asking for 25 returns all 20 in random order.',
+  },
+  {
+    question: 'How do I simulate a dice roll?',
+    answer: 'Set the minimum to 1 and the maximum to the number of sides (6 for a normal die, 20 for a d20), allow duplicates, and set the count to the number of dice.',
+  },
+  {
+    question: 'Can I use this for a lottery or official prize draw?',
+    answer: 'It is fine for informal draws among friends or in a classroom. Official lotteries and regulated competitions require certified, auditable random number generators.',
+  },
+  {
+    question: 'Can I generate negative numbers?',
+    answer: 'Yes. Enter a negative minimum, for example -50 to 50, and numbers are drawn from the whole range.',
   },
 ];

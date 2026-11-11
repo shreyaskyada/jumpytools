@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Sparkles } from "lucide-react";
 import ClientHome from "./client-home";
 import Container from "@/components/layout/Container";
 import { tools } from "@/config/tools";
@@ -8,7 +9,7 @@ import { SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Jumpytools - Free Online Developer and Content Tools",
-  description: "Browse 100+ free online developer utilities, text formatting calculators, design tools, and security converters. Private, fast, and secure.",
+  description: "Free online developer, text, image, and calculator tools that run entirely in your browser. Format JSON, decode JWTs, compress images, and more — no sign-up, no uploads.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -47,11 +48,8 @@ function ClientHomeSkeleton() {
   return (
     <div className="flex flex-col gap-14 pb-10 animate-pulse">
       {/* Hero Search Section */}
-      <div className="flex flex-col items-center text-center gap-6 max-w-4xl mx-auto pt-6 md:pt-14 px-4 w-full relative">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted border border-border/50 text-sm font-medium mb-2 w-48 h-8" />
-        <div className="w-3/4 h-16 bg-muted rounded-2xl mb-2" />
-        <div className="w-1/2 h-6 bg-muted rounded" />
-        <div className="w-full max-w-2xl mt-6 h-16 bg-muted rounded-2xl" />
+      <div className="flex flex-col items-center text-center gap-6 max-w-4xl mx-auto px-4 w-full relative">
+        <div className="w-full max-w-2xl h-16 bg-muted rounded-2xl" />
         
         {/* Suggestion Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 mt-2 max-w-2xl">
@@ -95,7 +93,7 @@ export default function HomePage() {
     "@type": "WebSite",
     name: "Jumpytools",
     url: SITE_URL,
-    description: "Browse 100+ free online developer utilities, text formatting calculators, design tools, and security converters. Private, fast, and secure.",
+    description: "Free online developer, text, image, and calculator tools that run entirely in your browser. Format JSON, decode JWTs, compress images, and more — no sign-up, no uploads.",
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -133,6 +131,22 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsItemListJsonLd) }}
       />
+      {/* Server-rendered hero so the heading is in the initial HTML */}
+      <div className="flex flex-col items-center text-center gap-6 max-w-4xl mx-auto pt-6 md:pt-14 pb-8 px-4 w-full">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted/50 border border-border/50 text-sm font-medium text-muted-foreground mb-2">
+          <Sparkles className="h-4 w-4 text-primary" />
+          <span>Your all-in-one workspace</span>
+        </div>
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-br from-foreground to-foreground/70 leading-tight">
+          Free Developer & Content Tools,
+          <br /> All In One Place.
+        </h1>
+        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+          Format JSON, convert images, generate UUIDs, and more—instantly,
+          securely, and completely in your browser.
+        </p>
+      </div>
+
       <Suspense fallback={<ClientHomeSkeleton />}>
         <ClientHome tools={tools} categories={categories} />
       </Suspense>
@@ -171,6 +185,32 @@ export default function HomePage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Server-rendered introduction — explains what the site is and how the tools work */}
+      <section className="border-t border-border/60 mt-8 pt-10 pb-6 max-w-3xl">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground mb-4">
+          What Is Jumpytools?
+        </h2>
+        <div className="flex flex-col gap-4 text-sm md:text-base text-muted-foreground leading-relaxed">
+          <p>
+            Jumpytools is a collection of small, focused web tools for the jobs that interrupt a normal workday: checking why an API response will not parse, reading the claims inside a JWT, shrinking a screenshot before it goes into a ticket, turning a Unix timestamp from a log line into a real date, or working out what 18% of an invoice is. Each tool does one job and shows you the result immediately, without an account, an upload queue, or a download step.
+          </p>
+          <p>
+            The tools run in your browser. When you paste JSON, text, or a token, or drop in an image, the work is done by JavaScript on your own device rather than on our servers. That matters for the inputs people actually paste into these tools — production API payloads, access tokens, internal documents, and personal photos — which should not be sent to a stranger&apos;s backend just to be reformatted.
+          </p>
+          <h3 className="text-lg font-semibold text-foreground mt-2">What you will find here</h3>
+          <p>
+            <strong className="text-foreground">Developer tools</strong> cover formatting and validating JSON, decoding and signing JWTs, generating UUIDs, URL-encoding strings, converting timestamps and time zones, and turning images into Base64 data URIs. <strong className="text-foreground">Text tools</strong> count words and reading time, change letter case, compare two versions of a document line by line, analyse keyword frequency, and edit Markdown with a live preview. <strong className="text-foreground">Image tools</strong> compress and convert JPG, PNG, and WebP files. <strong className="text-foreground">Calculators</strong> handle percentages, exact age, BMI, and unit conversion, and the <strong className="text-foreground">security tools</strong> generate strong passwords and cryptographic hashes. There is also a small set of games — a love calculator, FLAMES, and a &ldquo;delulu meter&rdquo; — which are clearly labelled as entertainment.
+          </p>
+          <h3 className="text-lg font-semibold text-foreground mt-2">How each tool page is organised</h3>
+          <p>
+            Every tool page has the tool at the top, followed by an explanation of how it works and the rules behind it — for example, why JSON rejects trailing commas, how BMI categories are defined, or why a JWT signature cannot be checked without the secret — and answers to the questions people most often ask about that task. If a result surprises you, the explanation underneath should tell you why.
+          </p>
+          <p>
+            If a tool gets something wrong or you need one we do not have yet, <a href="/contact" className="text-primary hover:underline">contact us</a> with an example input. You can read more about how the site is built on the <a href="/about" className="text-primary hover:underline">About page</a>.
+          </p>
         </div>
       </section>
     </Container>

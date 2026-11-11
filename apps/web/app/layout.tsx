@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Jumpytools - Free Online Developer and Content Tools",
-    template: "%s | Jumpytools",
+    template: "%s",
   },
-  description: "Browse 100+ free online developer utilities, text formatting calculators, design tools, and security converters. Private, fast, and secure.",
+  description: "Free online developer, text, image, and calculator tools that run entirely in your browser. Format JSON, decode JWTs, compress images, and more — no sign-up, no uploads.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -41,12 +41,12 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "Jumpytools",
     title: "Jumpytools - Free Online Developer and Content Tools",
-    description: "Browse 100+ free online developer utilities, text formatting calculators, design tools, and security converters. Private, fast, and secure.",
+    description: "Free online developer, text, image, and calculator tools that run entirely in your browser. Format JSON, decode JWTs, compress images, and more — no sign-up, no uploads.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Jumpytools - Free Online Developer and Content Tools",
-    description: "Browse 100+ free online developer utilities, text formatting calculators, design tools, and security converters. Private, fast, and secure.",
+    description: "Free online developer, text, image, and calculator tools that run entirely in your browser. Format JSON, decode JWTs, compress images, and more — no sign-up, no uploads.",
   },
 };
 

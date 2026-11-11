@@ -1,4 +1,4 @@
-import { redirect, RedirectType } from 'next/navigation';
+import { notFound, redirect, RedirectType } from 'next/navigation';
 import { tools } from '@/config/tools';
 
 /**
@@ -197,7 +197,7 @@ export default async function DynamicToolPage({ params }: DynamicToolPageProps) 
     redirect(`/tools/${scored[0].tool.slug}`, RedirectType.replace);
   }
 
-  // 3. Fallback — redirect to homepage with search query
-  const searchTerms = cleanSlug.replace(/-/g, ' ');
-  redirect(`/?q=${encodeURIComponent(searchTerms)}`, RedirectType.replace);
+  // 3. No confident match — return a real 404 instead of redirecting every
+  //    unknown URL to a search page (avoids soft-404s / infinite thin URLs)
+  notFound();
 }

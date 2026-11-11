@@ -92,5 +92,9 @@ export const TOOL_ABOUT = [
   'Technically, the application combines deterministic input hashing with weighted question coefficients. The text of the scenario you enter is mapped to a numeric hash code, which forms the individual baseline of the calculation. Selecting checkboxes then adds specific weights to determine the final score and breakdown.',
   'Privacy is a fundamental cornerstone of Jumpytools. The Delulu Meter operates entirely within the user\'s local web browser environment. Neither your typed scenario nor the checkboxes you select are transmitted to external databases or analytics platforms, ensuring your secret daydreams remain entirely confidential.',
   'Remember, the internet coined the phrase "delulu is the solulu" as a humorous testament to self-confidence. This tool is designed purely for fun and entertainment, and should not be used as a substitute for real-world psychological evaluation or relationship advice.',
+  'How to play it with friends:',
+  'The Delulu Meter is most fun as a group game. Each person types in a scenario, such as "my crush liked my story so we\'re basically dating" or "I\'ll finish the whole syllabus the night before the exam", ticks the habits that honestly apply, and reads the roast out loud. Comparing scores and breakdowns between friends turns overthinking into something you can laugh about together.',
+  'A gentle reminder:',
+  'Being hopeful and confident is good for you; the joke behind "delulu is the solulu" is that a little optimism can push you to try things you would otherwise avoid. But if you notice that worry, rumination, or a relationship situation is genuinely affecting your sleep, studies, or mood, it is worth talking to a friend you trust or a qualified counsellor rather than a website.',
 ];
 

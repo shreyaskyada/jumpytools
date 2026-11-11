@@ -7,7 +7,7 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'The JWT Decoder & Signer Verifier is a premium, client-side developer utility built to decode, analyze, and cryptographically verify JSON Web Tokens (JWT). Built to run completely inside your local browser memory space, the tool allows developers to inspect encoded token headers and payload claims, verify signature validity using public keys or shared secrets, and debug authorization flows instantly.',
+  'The JWT Decoder & Signer Verifier is a client-side developer tool built to decode, analyze, and cryptographically verify JSON Web Tokens (JWT). Built to run completely inside your local browser memory space, the tool allows developers to inspect encoded token headers and payload claims, verify signature validity using public keys or shared secrets, and debug authorization flows instantly.',
   'What is a JSON Web Token (JWT)?',
   'Defined by RFC 7519, a JSON Web Token is an open standard that establishes a compact, URL-safe format for securely transmitting structured information between systems as a JSON object. Because this data is digitally signed by the issuer, the recipient can verify the token\'s authenticity and guarantee that the contents have not been tampered with during transit. JWTs are the industry standard for state-less authentication systems, OAuth 2.0 authorization frameworks, and single sign-on (SSO) portals.',
   'Deconstructing the JWT Structure:',

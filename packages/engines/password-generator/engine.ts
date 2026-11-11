@@ -6,6 +6,28 @@ import {
   CHARSET_SYMBOLS,
 } from './constants';
 
+type CryptoLike = { getRandomValues?: (array: Uint32Array) => Uint32Array };
+
+/**
+ * Returns a uniformly distributed integer in [0, max) using the Web Crypto CSPRNG.
+ * Rejection sampling avoids modulo bias. Falls back to Math.random only where
+ * crypto.getRandomValues is unavailable (e.g. some React Native runtimes).
+ */
+export function secureRandomInt(max: number): number {
+  const c = (globalThis as { crypto?: CryptoLike }).crypto;
+  if (!c || typeof c.getRandomValues !== 'function') {
+    return Math.floor(Math.random() * max);
+  }
+  const limit = Math.floor(0x100000000 / max) * max;
+  const buf = new Uint32Array(1);
+  let value: number;
+  do {
+    c.getRandomValues(buf);
+    value = buf[0]!;
+  } while (value >= limit);
+  return value % max;
+}
+
 export function generatePassword(options: PasswordGeneratorOptions): string {
   let charset = '';
   if (options.includeLowercase) charset += CHARSET_LOWERCASE;
@@ -19,21 +41,21 @@ export function generatePassword(options: PasswordGeneratorOptions): string {
 
   const mandatoryChars: string[] = [];
   if (options.includeLowercase) {
-    mandatoryChars.push(CHARSET_LOWERCASE[Math.floor(Math.random() * CHARSET_LOWERCASE.length)]!);
+    mandatoryChars.push(CHARSET_LOWERCASE[secureRandomInt(CHARSET_LOWERCASE.length)]!);
   }
   if (options.includeUppercase) {
-    mandatoryChars.push(CHARSET_UPPERCASE[Math.floor(Math.random() * CHARSET_UPPERCASE.length)]!);
+    mandatoryChars.push(CHARSET_UPPERCASE[secureRandomInt(CHARSET_UPPERCASE.length)]!);
   }
   if (options.includeNumbers) {
-    mandatoryChars.push(CHARSET_NUMBERS[Math.floor(Math.random() * CHARSET_NUMBERS.length)]!);
+    mandatoryChars.push(CHARSET_NUMBERS[secureRandomInt(CHARSET_NUMBERS.length)]!);
   }
   if (options.includeSymbols) {
-    mandatoryChars.push(CHARSET_SYMBOLS[Math.floor(Math.random() * CHARSET_SYMBOLS.length)]!);
+    mandatoryChars.push(CHARSET_SYMBOLS[secureRandomInt(CHARSET_SYMBOLS.length)]!);
   }
 
   // Shuffle mandatory characters
   for (let i = mandatoryChars.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = secureRandomInt(i + 1);
     const temp = mandatoryChars[i];
     mandatoryChars[i] = mandatoryChars[j]!;
     mandatoryChars[j] = temp!;
@@ -43,12 +65,12 @@ export function generatePassword(options: PasswordGeneratorOptions): string {
   // Fill the remaining length
   const remainingLength = Math.max(0, options.length - mandatoryChars.length);
   for (let i = 0; i < remainingLength; i++) {
-    newPassword += charset[Math.floor(Math.random() * charset.length)];
+    newPassword += charset[secureRandomInt(charset.length)];
   }
 
   // Insert mandatory characters randomly
   for (const char of mandatoryChars) {
-    const insertAt = Math.floor(Math.random() * (newPassword.length + 1));
+    const insertAt = secureRandomInt(newPassword.length + 1);
     newPassword = newPassword.slice(0, insertAt) + char + newPassword.slice(insertAt);
   }
 

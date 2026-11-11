@@ -24,7 +24,7 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'The Base64 Image Converter is a premium, client-side utility designed to encode binary media files into text-based Base64 representations and vice versa. By translating binary streams into safe ASCII characters, Base64 enables developers to transmit and embed media assets directly inside source code files, configuration payloads, and style templates.',
+  'The Base64 Image Converter is a client-side utility that lets you encode binary media files into text-based Base64 representations and vice versa. By translating binary streams into safe ASCII characters, Base64 enables developers to transmit and embed media assets directly inside source code files, configuration payloads, and style templates.',
   'Understanding Base64 Encoding and Data URIs:',
   'Base64 is a binary-to-text encoding scheme that represents binary data in an ASCII string format by translating it into a radix-64 representation. When applied to web assets, this encoding produces a "Data URL" or "Data URI" structured as `data:[mediatype];base64,[data]`. When browsers parse this string, they reconstruct the raw binary file context and render the image or video directly, without making a server request.',
   'Inline Media Embedding trade-offs:',

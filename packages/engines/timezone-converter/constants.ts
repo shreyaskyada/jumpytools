@@ -34,18 +34,40 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'Managing teams and schedules across multiple global locations is complex. The Time Zone Converter simplifies this by visualizing multiple zones side-by-side.',
-  'Easily scrub a master time slider or click individual hour cells to synchronize and compare times across regions.',
-  'Use the Smart Meeting Planner to instantly calculate overlap windows, scoring slots based on common working hours while avoiding sleep offsets.',
+  'The Time Zone Converter shows the same moment in several cities side by side, so you can schedule calls, plan travel, or check whether a colleague is still awake without doing offset arithmetic in your head. Add the cities you work with, pin your home zone, drag the time slider or click an hour to move every clock together, and each hour is colour-coded as working time, personal time, or sleeping time.',
+  'Planning meetings across time zones:',
+  'The Smart Meeting Overlap Planner looks at every hour of the day across all the cities you added and scores it: hours that fall inside normal working time (9 AM to 5 PM) everywhere score highest, while hours that land in anyone\'s night (10 PM to 6 AM) are heavily penalized. The best windows are labelled as the best overlap and the acceptable ones as a fair overlap. Once you pick a time, you can copy a ready-made schedule listing the time in each city, or open it directly as an event in Google Calendar or Outlook.',
+  'Daylight saving time:',
+  'Daylight saving time (DST) is the biggest source of scheduling mistakes. The US and Canada change their clocks on the second Sunday of March and the first Sunday of November, while the UK and EU change on the last Sundays of March and October, so for a few weeks each year the gap between New York and London is four hours instead of five. Most of Asia, including India, China, and Japan, does not observe DST at all, and southern-hemisphere countries such as Australia and New Zealand shift in the opposite direction. This converter uses your browser\'s time zone database (the IANA tz database via the Intl API), so offsets are calculated correctly for the specific date you select rather than for today.',
+  'Half-hour and unusual offsets:',
+  'Not every time zone is a whole number of hours from UTC. India is UTC+5:30, Nepal UTC+5:45, and parts of Australia UTC+9:30 or UTC+10:30. Always compare against the actual zone instead of assuming a round number.',
+  'Writing times clearly:',
+  'When sending a meeting time to a distributed team, include the time zone abbreviation or UTC offset ("15:00 UTC" or "10:00 EST / 20:30 IST"), avoid ambiguous terms like "tomorrow morning", and prefer a calendar invite, which converts automatically to every attendee\'s local time.',
 ];
 
 export const TOOL_FAQS = [
   {
-    question: 'How are daylight saving adjustments handled?',
-    answer: 'Standard browser runtime environment Intl APIs dynamically calculate correct offsets (including DST rules like EDT vs EST) for each location relative to your specified date.',
+    question: 'Does the converter handle daylight saving time?',
+    answer: 'Yes. It uses the browser\'s IANA time zone database, which contains historical and future DST rules, and calculates offsets for the date you select.',
   },
   {
-    question: 'What do the work/sleep color codings represent?',
-    answer: 'Optimal working hours are highlighted in green (9 AM to 5 PM), personal hours in amber, and night/sleeping hours (10 PM to 6 AM) in indigo.',
+    question: 'How does the meeting planner choose the best time?',
+    answer: 'Each hour is scored for every city: working hours (9 AM–5 PM) score highest, personal hours score lower, and night hours (10 PM–6 AM) are penalized. Hours with the highest combined score are shown as the best overlap.',
+  },
+  {
+    question: 'What do the colours mean?',
+    answer: 'Green marks working hours, amber marks personal hours outside work, and indigo marks night and sleeping hours.',
+  },
+  {
+    question: 'Why is the New York–London difference sometimes 4 hours?',
+    answer: 'The US and Europe change their clocks on different dates. For a few weeks in March and in October/November, the usual five-hour difference becomes four hours.',
+  },
+  {
+    question: 'Is UTC the same as GMT?',
+    answer: 'For everyday scheduling, yes; both are UTC+0. Technically UTC is an atomic time standard, while GMT is a time zone used by the UK in winter. The UK switches to BST (UTC+1) in summer, but UTC never changes.',
+  },
+  {
+    question: 'Can I add the meeting to my calendar?',
+    answer: 'Yes. After choosing a time, use the share options to copy a formatted schedule or create a one-hour event in Google Calendar or Outlook.',
   },
 ];

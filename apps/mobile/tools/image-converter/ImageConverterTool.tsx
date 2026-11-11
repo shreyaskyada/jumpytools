@@ -27,7 +27,7 @@ export function ImageConverterTool() {
           Image Converter
         </Text>
         <Text style={{ fontSize: 14, color: textMuted, marginTop: 4, lineHeight: 20 }}>
-          Convert images between JPEG, PNG, WebP, AVIF, GIF, BMP, and ICO formats client-side instantly with a live before-and-after preview.
+          Convert JPEG, PNG, WebP, and BMP images to JPEG, PNG, or WebP, with a live before-and-after size comparison.
         </Text>
       </View>
 
@@ -37,7 +37,7 @@ export function ImageConverterTool() {
           Image Converter Mobile App
         </Text>
         <Text style={{ fontSize: 13, color: textMuted, textAlign: 'center', lineHeight: 18 }}>
-          Please use the desktop/web version to transcode format extensions (JPEG, PNG, WebP, BMP), view generated size changes, and export output assets.
+          Please use the desktop/web version to transcode format extensions (JPEG, PNG, WebP), view generated size changes, and export output assets.
         </Text>
       </View>
     </ScrollView>

@@ -5,7 +5,6 @@ import { Tool } from "@/types/tool";
 import { Category, categoryThemes } from "@/config/categories";
 import {
   Search,
-  Sparkles,
   Grid,
   Zap,
   Code,
@@ -193,20 +192,7 @@ export default function ClientHome({ tools, categories }: ClientHomeProps) {
   return (
     <div className="flex flex-col gap-14 pb-10">
       {/* Hero Search Section */}
-      <div className="flex flex-col items-center text-center gap-6 max-w-4xl mx-auto pt-6 md:pt-14 px-4 w-full relative">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted/50 border border-border/50 text-sm font-medium text-muted-foreground mb-2">
-          <Sparkles className="h-4 w-4 text-primary" />
-          <span>Your all-in-one workspace</span>
-        </div>
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-br from-foreground to-foreground/70 leading-tight">
-          100+ Developer & Content Tools,
-          <br /> All In One Place.
-        </h1>
-        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
-          Format JSON, convert images, generate UUIDs, and more—instantly,
-          securely, and completely in your browser.
-        </p>
-
+      <div className="flex flex-col items-center text-center gap-6 max-w-4xl mx-auto px-4 w-full relative">
         <AnimatedSearchInput 
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}

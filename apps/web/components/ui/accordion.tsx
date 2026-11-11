@@ -58,6 +58,8 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
+      // Keep collapsed answers in the DOM so they are server-rendered and indexable.
+      keepMounted
       className={cn(
         "overflow-hidden text-sm data-[open]:block data-[closed]:hidden animate-in fade-in-50 duration-200",
         className

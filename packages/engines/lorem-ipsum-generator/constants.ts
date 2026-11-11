@@ -17,18 +17,39 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'Lorem Ipsum is standard placeholder text used in graphic design, publishing, and software development to demonstrate visual layouts before content is finalized.',
-  'This utility generates dummy copy locally on your device, allowing you to customize output counts by paragraphs, sentences, or words.',
-  'You can optionally configure the generator to start with the traditional "Lorem ipsum dolor sit amet..." string or generate unique combinations of randomized classical Latin words.',
+  'Lorem ipsum is placeholder text used by designers, developers, and publishers to fill a layout before the real content exists. This generator produces as many paragraphs, sentences, or words as you need, optionally starting with the traditional "Lorem ipsum dolor sit amet…" opening, and lets you copy the result in one click.',
+  'Where lorem ipsum comes from:',
+  'The text is a scrambled version of a passage from Cicero\'s "De finibus bonorum et malorum" ("On the Ends of Good and Evil"), written in 45 BC. The word "lorem" itself comes from "dolorem" with the first syllable cut off. Printers adopted the scrambled passage as filler type, and it moved into desktop publishing in the 1980s when page-layout software began shipping it as sample text. Today it is the default placeholder in most design tools.',
+  'Why designers use placeholder text:',
+  'Real-looking but meaningless text lets people judge a layout (line length, spacing, font size, and how much content fits) without being distracted by what the words say. It also helps catch layout bugs early: a card that looks fine with a three-word title might break with a forty-word one, so generate both short and long samples when testing.',
+  'When not to use it:',
+  'Lorem ipsum can hide real problems. Actual headlines, product names, and translations are often much longer or shorter than the placeholder, and German or Finnish text can be 30% longer than English. Before launch, replace placeholder text with realistic content, and never ship a page with lorem ipsum still on it; search engines treat such pages as unfinished, and visitors notice. If you test right-to-left languages or non-Latin scripts, use sample text in those scripts rather than lorem ipsum.',
+  'Choose words for buttons and labels, sentences for card descriptions and tooltips, and paragraphs for article bodies and long-form layouts.',
 ];
 
 export const TOOL_FAQS = [
   {
-    question: 'What is Lorem Ipsum?',
-    answer: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. It has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+    question: 'What does lorem ipsum mean?',
+    answer: 'It does not mean anything as written. It is a scrambled extract of Cicero\'s "De finibus bonorum et malorum" from 45 BC, altered so it reads like Latin without being meaningful.',
   },
   {
-    question: 'Why do we use placeholder text?',
-    answer: 'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. Using Lorem Ipsum provides a natural-looking distribution of characters, keeping the layout focus on design.',
+    question: 'Why not just use real text?',
+    answer: 'Early in a design, real text distracts reviewers into editing content instead of judging layout. Placeholder text keeps the focus on typography and structure. Switch to real content as soon as it is available.',
+  },
+  {
+    question: 'Should every block start with "Lorem ipsum dolor sit amet"?',
+    answer: 'Only the first block traditionally does. The "start with Lorem ipsum" option controls this. Turn it off if you want every block to look different.',
+  },
+  {
+    question: 'How many words are in a typical paragraph?',
+    answer: 'The generator builds each paragraph from four to seven sentences, giving paragraphs of roughly 40–100 words, similar to normal web copy.',
+  },
+  {
+    question: 'Is it bad for SEO to publish lorem ipsum?',
+    answer: 'Yes. Pages with placeholder text look unfinished to both visitors and search engines and provide no useful information. Always replace it before publishing.',
+  },
+  {
+    question: 'How do I generate a specific number of words for a field limit?',
+    answer: 'Choose "words" and enter the count, for example 160 to test a meta description, or 280 characters\' worth to test a social post layout.',
   },
 ];

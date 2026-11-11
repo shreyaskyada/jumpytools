@@ -129,6 +129,13 @@ export const TOOL_ABOUT = [
   '• HS256/384/512 (Symmetric HMAC): Uses a single text-based shared secret key to secure the token. Perfect for quick mockups and API testing.',
   '• RS256/384/512 (Asymmetric RSA): Uses a PKCS#8 formatted private key to sign the token. The signature must start with the standard PEM header (`-----BEGIN PRIVATE KEY-----`).',
   '• ES256/384/512 (Asymmetric ECDSA): Uses Elliptic Curve cryptography key pairs to create lightweight signatures.',
+  '• PS256/384/512 (RSA-PSS): Uses the same RSA keys as RS256 but with probabilistic PSS padding, which is recommended for new RSA-based systems.',
+  '• none: Produces an unsigned token. Only use this to test that your API correctly rejects unsigned tokens; never accept alg "none" in production.',
   'Zero-Server Input Privacy:',
-  'Pasting private RSA keys or signing secrets into online forms is a significant security risk if the processing occurs remotely. Jumpytools mitigates this by running the entire cryptographic engine client-side. Your private keys, payload claims, and computed tokens are never sent over the network, processed by remote services, or stored in databases, ensuring 100% confidentiality during key testing.'
+  'Pasting private RSA keys or signing secrets into online forms is a significant security risk if the processing occurs remotely. Jumpytools mitigates this by running the entire cryptographic engine client-side. Your private keys, payload claims, and computed tokens are never sent over the network, processed by remote services, or stored in databases, ensuring 100% confidentiality during key testing.',
+  'Setting standard claims:',
+  'Most APIs check a handful of registered claims defined in RFC 7519: iss (who issued the token), sub (the user or entity it is about), aud (which service it is meant for), iat (when it was issued), nbf (not valid before), and exp (expiry time). The expiration presets set exp to 5 minutes, 1 hour, 1 day, or 7 days after the current time, which makes it easy to test both fresh and expired tokens. Times in these claims are Unix timestamps in seconds, not milliseconds.',
+  'Typical testing workflows:',
+  'Generate a token with the same secret or key your backend uses in development, then call a protected endpoint to confirm authentication works. Change a single claim, such as a role or a user ID, to test authorization rules. Create a token that expired a minute ago to check that expiry is enforced, and sign one with the wrong secret to make sure the signature check fails. Paste any token into the JWT Decoder to inspect it.',
+  'Keep real production secrets and private keys out of testing tools whenever possible. Use dedicated development keys, and rotate any key that may have been exposed.',
 ];

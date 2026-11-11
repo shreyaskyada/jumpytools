@@ -17,18 +17,40 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'Word Frequency Analyzer is a professional text analytics utility designed to inspect keyword usage, count unique vocabulary terms, and measure keyword density.',
-  'It parses input documents client-side, extracts word frequencies, and calculates the exact percentage representation of each term.',
-  'You can optionally filter out standard English "stop words" to isolate key semantic subject terms and identify duplicate words.',
+  'The Word Frequency Analyzer counts how many times each word appears in a piece of text and ranks the words from most to least frequent. For each word it shows the count and its density, the share of all words it represents. A summary shows the total number of words, how many are unique, how many are repeated, and the top keyword. Turning on stop-word filtering removes very common words such as "the", "and", and "is" so the meaningful terms rise to the top.',
+  'How the analysis works:',
+  'The text is converted to lowercase so "Apple" and "apple" are counted together. Punctuation is replaced with spaces, the text is split into words, and each word is tallied. Density is calculated as the word\'s count divided by the total word count, multiplied by 100. Because punctuation, including hyphens and apostrophes, is treated as a word separator, "long-term" is counted as "long" and "term", and "don\'t" as "don" and "t".',
+  'Using it for writing:',
+  'Everyone has filler words they overuse without noticing, such as "really", "just", "very", or "actually". Pasting a draft into the analyzer makes those habits obvious. It is also useful for checking that an essay keeps returning to its main theme, and for spotting repetitive phrasing in cover letters and product descriptions.',
+  'Using it for SEO:',
+  'For web pages, the tool shows whether the topic of the page is clear from the words used. If you have written a page about "sourdough starter" and those words barely appear, readers and search engines may not understand the focus. The opposite problem matters too: repeating a keyword unnaturally (keyword stuffing) makes text awkward to read and is treated as spam by Google. There is no ideal keyword density percentage; aim for natural writing where the main topic appears where it makes sense, along with related terms.',
+  'Research and study:',
+  'Students and researchers use frequency counts to compare speeches, analyze survey comments, or find recurring themes in interview transcripts. For comparing two versions of the same document, use the Text Diff tool alongside this one.',
 ];
 
 export const TOOL_FAQS = [
   {
-    question: 'What are stop words?',
-    answer: 'Stop words are common English words (such as "the", "is", "and", "to") that carry little semantic meaning. Excluding them helps isolate the main topic keywords in your text.',
+    question: 'What is keyword density?',
+    answer: 'The number of times a word appears divided by the total number of words, expressed as a percentage. If "coffee" appears 10 times in a 500-word article, its density is 2%.',
   },
   {
-    question: 'How is density calculated?',
-    answer: 'Density is computed as the percentage of a word\'s count relative to the total number of words in the analyzed text (excluding punctuation).',
+    question: 'What is a good keyword density for SEO?',
+    answer: 'There is no magic number, and Google does not use a target density. Write naturally for readers. If a keyword\'s density looks unusually high compared with other words, the text probably reads as repetitive and should be revised.',
+  },
+  {
+    question: 'Why are "the" and "and" at the top of my list?',
+    answer: 'They are the most common words in English. Turn on the stop-word filter to hide them and see the meaningful words.',
+  },
+  {
+    question: 'Is the analysis case-sensitive?',
+    answer: 'No. All words are converted to lowercase first, so "Python" and "python" are counted as the same word.',
+  },
+  {
+    question: 'How are hyphenated words and contractions counted?',
+    answer: 'Hyphens and apostrophes are treated as separators, so "well-known" is counted as "well" and "known". Keep this in mind when analyzing text with many compound words.',
+  },
+  {
+    question: 'What does "unique words" mean?',
+    answer: 'The number of different words used. Comparing unique words with total words gives a rough idea of vocabulary variety: a higher ratio means less repetition.',
   },
 ];

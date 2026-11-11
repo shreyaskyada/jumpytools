@@ -151,23 +151,22 @@ export function TimezoneConverterTool() {
       tz.value.toLowerCase().includes(state.searchQuery.toLowerCase())
   );
 
-  if (!mounted) {
-    return (
-      <div className="flex items-center justify-center p-12 min-h-[400px]">
-        <div className="flex flex-col items-center gap-3">
-          <RefreshCw className="h-8 w-8 animate-spin text-primary opacity-60" />
-          <p className="text-xs text-muted-foreground font-semibold">Loading Time Zone Converter...</p>
-        </div>
-      </div>
-    );
-  }
-
+  // The workspace depends on the visitor's local clock, so it renders only after mount.
+  // ToolLayout (title, about, FAQs) still renders on the server so crawlers see the page content.
   return (
     <ToolLayout
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
     >
+      {!mounted ? (
+        <div className="flex items-center justify-center p-12 min-h-[400px]">
+          <div className="flex flex-col items-center gap-3">
+            <RefreshCw className="h-8 w-8 animate-spin text-primary opacity-60" />
+            <p className="text-xs text-muted-foreground font-semibold">Loading Time Zone Converter...</p>
+          </div>
+        </div>
+      ) : (
       <div className="flex flex-col gap-6">
         {/* Control Header Card */}
         <Card className="border border-border/80 bg-card shadow-sm">
@@ -675,6 +674,7 @@ export function TimezoneConverterTool() {
           </Card>
         )}
       </div>
+      )}
     </ToolLayout>
   );
 }

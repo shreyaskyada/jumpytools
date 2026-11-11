@@ -15,18 +15,40 @@ export const TOOL_METADATA = {
 };
 
 export const TOOL_ABOUT = [
-  'List Randomizer is an interactive list shuffling helper that randomizes list structures client-side.',
-  'It supports custom parsing based on delimiters (newlines, commas, semicolons) and applies a cryptographically secure shuffle to avoid order bias.',
-  'Excellent for picking names, formatting classroom lists, shuffling giveaway contestants, or re-ordering data rows.',
+  'The List Randomizer shuffles a list into a random order. Paste items separated by new lines, commas, or semicolons, and the tool returns the same items rearranged, using the same separator. It is a quick way to decide presentation order, split people into teams, randomize survey answer options, create a fair rota, or shuffle a playlist or reading list.',
+  'How the shuffle works:',
+  'The tool uses the Fisher–Yates shuffle (also called the Knuth shuffle). It walks through the list from the last item to the first and swaps each item with a randomly chosen item at or before its position. This is the standard algorithm for shuffling because every possible ordering of the list is equally likely. A common mistake in hand-written shuffles, sorting by a random number, produces biased results; Fisher–Yates does not.',
+  'Choosing a separator:',
+  'Use new lines for names copied from a spreadsheet column or a document, commas for inline lists like "red, green, blue", and semicolons when your items themselves contain commas, such as addresses or "Last, First" names. Leading and trailing spaces around items are cleaned up, and empty items are ignored, so a stray blank line does not become an empty entry.',
+  'Practical uses:',
+  'Teachers shuffle student names to set the order for presentations. Meeting organizers randomize speaking order so the same person is not always first. Researchers shuffle answer options or the order of questions to reduce order bias. Gamers and quiz hosts shuffle questions or players. To make teams, shuffle the list and then split it into consecutive groups of the size you need.',
+  'Limits:',
+  'The shuffle uses the browser\'s standard random generator, which is fine for everyday fairness but not designed for cryptographic or regulated purposes such as official prize draws.',
 ];
 
 export const TOOL_FAQS = [
   {
-    question: 'How are the lists shuffled?',
-    answer: 'The list is randomized using the Fisher-Yates shuffle algorithm. This ensures that every permutation of the list is equally likely, providing a fully unbiased randomization.',
+    question: 'Is the shuffle truly random?',
+    answer: 'It uses the Fisher–Yates algorithm, which gives every possible ordering the same probability, combined with the browser\'s built-in random number generator. That is fair for everyday use. It is not intended for regulated draws or security purposes.',
   },
   {
-    question: 'What delimiters are supported?',
-    answer: 'You can split and rejoin lists using Newlines (one item per line), Commas (comma-separated list), or Semicolons.',
+    question: 'Which separator should I use?',
+    answer: 'New line for lists copied from a column, comma for short inline lists, and semicolon when items already contain commas, such as "Smith, John". The output uses the same separator as the input.',
+  },
+  {
+    question: 'How do I split a list into random teams?',
+    answer: 'Shuffle the list, then take the first N items as team 1, the next N as team 2, and so on. Because the order is random, the teams are random too.',
+  },
+  {
+    question: 'Will duplicate items be removed?',
+    answer: 'No. Every item you enter stays in the list. If you need to remove duplicates first, use the "remove duplicate lines" option in the Case Converter.',
+  },
+  {
+    question: 'Why does shuffling again give a different order?',
+    answer: 'Each shuffle is independent. Running it again produces a new random order, which is expected behavior.',
+  },
+  {
+    question: 'Can I shuffle numbers instead of names?',
+    answer: 'Yes, any text works. If you need random numbers from a range rather than shuffling your own list, the Random Number Generator is a better fit.',
   },
 ];

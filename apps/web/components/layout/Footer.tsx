@@ -116,7 +116,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Jumpytools. All rights reserved.
           </p>
           <p className="text-xs flex items-center gap-1">
-            Privacy First &bull; 100% Free &bull; Open Source
+            Privacy First &bull; 100% Free &bull; No Sign-up
           </p>
         </div>
       </Container>

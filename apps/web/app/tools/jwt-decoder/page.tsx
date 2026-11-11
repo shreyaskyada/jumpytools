@@ -6,7 +6,7 @@ import { SITE_URL } from '@/config/site';
 const pageUrl = `${SITE_URL}/tools/${TOOL_METADATA.slug}`;
 
 export const metadata: Metadata = {
-  title: `JWT Decoder Online - Decode & Verify JWT Tokens Free`,
+  title: `JWT Decoder Online - Decode & Verify JWT Tokens Free | Jumpytools`,
   description: `Free online JWT decoder and verifier. Decode, inspect, and verify JSON Web Tokens (JWT) instantly. Parse JWT headers, payload claims, check token expiry, and verify HS256, RS256, ES256 signatures — 100% client-side, no data sent to servers.`,
   keywords: [
     // Primary — high-volume head terms

@@ -12,7 +12,8 @@ const FLIP_MAP: Record<string, string> = {
 };
 
 export function reverseCharacters(str: string): string {
-  return str.split('').reverse().join('');
+  // Array.from splits by code point, so emoji and other astral characters stay intact
+  return Array.from(str).reverse().join('');
 }
 
 export function reverseWords(str: string): string {
