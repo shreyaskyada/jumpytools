@@ -2,12 +2,13 @@
 
 import { useReducer, useCallback, useEffect } from 'react';
 import { JwtGeneratorState, JwtGeneratorAction } from './types';
-import { signJWT } from './engine';
+import { signJWT, buildClaims, mergeBuilderClaims } from './engine';
 import { validateJson } from './validators';
 import { RSA_PRIVATE_KEY, ECDSA_P256_PRIVATE_KEY, ECDSA_P384_PRIVATE_KEY, ECDSA_P521_PRIVATE_KEY } from './constants';
 
 const DEFAULT_HEADER = '{\n  "alg": "HS256",\n  "typ": "JWT"\n}';
-const DEFAULT_PAYLOAD = '{\n  "sub": "usr_1234567890",\n  "name": "John Doe",\n  "admin": true,\n  "iat": 1516239022\n}';
+// Custom claims shown by default; registered claims (sub, iat, exp, ...) come from the builder.
+const DEFAULT_PAYLOAD = '{\n  "name": "John Doe",\n  "admin": true\n}';
 
 const initialState: JwtGeneratorState = {
   alg: 'HS256',
@@ -27,6 +28,7 @@ const initialState: JwtGeneratorState = {
   addNbf: false,
   jti: true,
   uuidSeed: '6db448cf-9a99-4d2a-89ea-6ab410d5402c',
+  resetCount: 0,
 };
 
 function reducer(state: JwtGeneratorState, action: JwtGeneratorAction): JwtGeneratorState {
@@ -48,7 +50,12 @@ function reducer(state: JwtGeneratorState, action: JwtGeneratorAction): JwtGener
     case 'SET_ADD_NBF': return { ...state, addNbf: action.payload };
     case 'SET_JTI': return { ...state, jti: action.payload };
     case 'SET_UUID_SEED': return { ...state, uuidSeed: action.payload };
-    case 'CLEAR': return initialState;
+    case 'MERGE_BUILDER_CLAIMS': {
+      const merged = mergeBuilderClaims(state.payloadInput, action.payload);
+      // Leave a payload the user is mid-way through editing (invalid JSON) untouched.
+      return merged === null ? state : { ...state, payloadInput: merged, payloadError: null };
+    }
+    case 'CLEAR': return { ...initialState, resetCount: state.resetCount + 1 };
     default: return state;
   }
 }
@@ -150,26 +157,23 @@ export function useJwtGenerator() {
     }
   }, [state.headerInput]);
 
-  // Rebuild payload from claim builder fields
+  // Merge claim builder fields into the payload, preserving any custom claims
   useEffect(() => {
-    try {
-      const payload: Record<string, unknown> = {};
-      if (state.sub) payload.sub = state.sub;
-      if (state.iss) payload.iss = state.iss;
-      if (state.aud) payload.aud = state.aud;
-      const now = Math.floor(Date.now() / 1000);
-      if (state.addIat) payload.iat = now;
-      if (state.addNbf) payload.nbf = now;
-      if (state.expOffset !== 'none') {
-        payload.exp = now + parseInt(state.expOffset, 10);
-      }
-      if (state.jti && state.uuidSeed) payload.jti = state.uuidSeed;
-      dispatch({ type: 'SET_PAYLOAD_INPUT', payload: JSON.stringify(payload, null, 2) });
-      dispatch({ type: 'SET_PAYLOAD_ERROR', payload: null });
-    } catch {
-      // ignore
-    }
-  }, [state.sub, state.iss, state.aud, state.expOffset, state.addIat, state.addNbf, state.jti, state.uuidSeed]);
+    const claims = buildClaims(
+      {
+        sub: state.sub,
+        iss: state.iss,
+        aud: state.aud,
+        expOffset: state.expOffset,
+        addIat: state.addIat,
+        addNbf: state.addNbf,
+        jti: state.jti,
+        uuidSeed: state.uuidSeed,
+      },
+      Math.floor(Date.now() / 1000)
+    );
+    dispatch({ type: 'MERGE_BUILDER_CLAIMS', payload: claims });
+  }, [state.sub, state.iss, state.aud, state.expOffset, state.addIat, state.addNbf, state.jti, state.uuidSeed, state.resetCount]);
 
   // Live JWT generation with 200ms debounce
   useEffect(() => {

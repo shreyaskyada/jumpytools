@@ -105,23 +105,75 @@ export function checkDuplicateKeys(jsonStr: string): string | null {
   }
 }
 
+/**
+ * Re-indents JSON text token by token instead of round-tripping through JSON.parse and
+ * JSON.stringify. Numbers and strings are copied exactly as written, so values such as
+ * 12345678901234567890 or 1.0e2 are never rounded or rewritten. Input must be valid JSON.
+ */
+function reformatJson(input: string, indent: string, pretty: boolean): string {
+  let out = '';
+  let depth = 0;
+  let i = 0;
+  const newline = () => (pretty ? '\n' + indent.repeat(depth) : '');
+
+  while (i < input.length) {
+    const ch = input[i] as string;
+
+    if (ch === '"') {
+      let j = i + 1;
+      while (j < input.length && input[j] !== '"') j += input[j] === '\\' ? 2 : 1;
+      out += input.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    if (ch === '{' || ch === '[') {
+      // Keep empty containers compact: {} and []
+      let j = i + 1;
+      while (j < input.length && /\s/.test(input[j] as string)) j++;
+      const close = ch === '{' ? '}' : ']';
+      if (input[j] === close) {
+        out += ch + close;
+        i = j + 1;
+        continue;
+      }
+      depth++;
+      out += ch + newline();
+    } else if (ch === '}' || ch === ']') {
+      depth--;
+      out += newline() + ch;
+    } else if (ch === ',') {
+      out += ',' + newline();
+    } else if (ch === ':') {
+      out += pretty ? ': ' : ':';
+    } else if (!/\s/.test(ch)) {
+      // Number or literal (true/false/null): copy the whole token verbatim
+      let j = i;
+      while (j < input.length && !/[\s,\]}:]/.test(input[j] as string)) j++;
+      out += input.slice(i, j);
+      i = j;
+      continue;
+    }
+    i++;
+  }
+  return out;
+}
+
 export function prettifyJson(input: string, spaces: number | 'tab'): string {
   try {
-    const parsed = JSON.parse(input);
-    const spaceArg = spaces === 'tab' ? '\t' : spaces;
-    return JSON.stringify(parsed, null, spaceArg);
-  } catch (error) {
+    JSON.parse(input);
+  } catch {
     throw new Error('Invalid JSON');
   }
+  return reformatJson(input, spaces === 'tab' ? '\t' : ' '.repeat(spaces), true);
 }
 
 export function minifyJson(input: string): string {
   try {
-    const parsed = JSON.parse(input);
-    return JSON.stringify(parsed);
-  } catch (error) {
+    JSON.parse(input);
+  } catch {
     throw new Error('Invalid JSON');
   }
+  return reformatJson(input, '', false);
 }
 
 export function parseJsonError(input: string): string | null {
@@ -144,13 +196,39 @@ export function parseJsonError(input: string): string | null {
   }
 }
 
+/**
+ * A JSON number whose exact text cannot be represented by a JavaScript number
+ * (e.g. 12345678901234567890 or 0.1000000000000000055511). Keeps the original digits for display.
+ */
+export class RawJsonNumber {
+  readonly raw: string;
+  constructor(raw: string) {
+    this.raw = raw;
+  }
+  toString(): string {
+    return this.raw;
+  }
+}
+
+// JSON.parse passes the original source text to revivers in modern browsers; use it to keep
+// numbers that would otherwise be rounded. Older engines simply get the parsed number.
+function preserveNumberPrecision(this: unknown, _key: string, value: unknown, context?: { source?: string }): unknown {
+  if (typeof value === 'number' && context?.source !== undefined) {
+    const source = context.source;
+    if (Number.isInteger(value) ? !Number.isSafeInteger(value) : String(value) !== source.replace(/^-?0+(?=\d)/, '')) {
+      return new RawJsonNumber(source);
+    }
+  }
+  return value;
+}
+
 export function parseJsonSafely(input: string): unknown | null {
   if (!input.trim()) return null;
   try {
     if (checkDuplicateKeys(input) !== null) {
       return null;
     }
-    return JSON.parse(input);
+    return JSON.parse(input, preserveNumberPrecision as (key: string, value: unknown) => unknown);
   } catch {
     return null;
   }
@@ -160,6 +238,12 @@ export function getJsonStats(input: string, parsed: unknown): { size: number; ro
   if (!input.trim() || parsed === null) return null;
   return {
     size: new Blob([input]).size,
-    rootType: Array.isArray(parsed) ? 'Array' : typeof parsed === 'object' && parsed !== null ? 'Object' : typeof parsed
+    rootType: Array.isArray(parsed)
+      ? 'Array'
+      : parsed instanceof RawJsonNumber
+        ? 'number'
+        : typeof parsed === 'object' && parsed !== null
+          ? 'Object'
+          : typeof parsed
   };
 }

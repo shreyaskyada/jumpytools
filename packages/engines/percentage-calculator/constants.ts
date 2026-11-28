@@ -3,7 +3,7 @@ import { PercentageCalculatorState } from './types';
 export const TOOL_METADATA = {
   title: 'Percentage Calculator',
   description:
-    'Free online Percentage Calculator to calculate percentage values, percentage ratios, percentage increases/decreases, and add or subtract percentages instantly. Results update instantly as you type.',
+    'Calculate percentages, ratios, percentage increase or decrease, and add or subtract a percent. Free, instant and private, with results that update as you type.',
   slug: 'percentage-calculator',
   category: 'math-calc',
 };

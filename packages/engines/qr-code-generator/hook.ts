@@ -28,6 +28,8 @@ export function useQrCodeGenerator() {
 
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [generating, setGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isEmpty, setIsEmpty] = useState(false);
 
   const updateVCard = useCallback((fields: Partial<VCardDetails>) => {
     setVCard((prev) => ({ ...prev, ...fields }));
@@ -37,9 +39,17 @@ export function useQrCodeGenerator() {
   useEffect(() => {
     let active = true;
     const generate = async () => {
+      const qrText = getFormattedQrText(activeTab, url, text, vCard);
+      if (!qrText.trim()) {
+        // Never keep showing (or let users download) a code for the previous input
+        setQrDataUrl('');
+        setError(null);
+        setIsEmpty(true);
+        return;
+      }
+      setIsEmpty(false);
       setGenerating(true);
       try {
-        const qrText = getFormattedQrText(activeTab, url, text, vCard);
         const dataUrl = await generateQrDataUrl(qrText, {
           size,
           margin,
@@ -48,9 +58,17 @@ export function useQrCodeGenerator() {
         });
         if (active) {
           setQrDataUrl(dataUrl);
+          setError(null);
         }
       } catch (err) {
-        console.error(err);
+        if (active) {
+          setQrDataUrl('');
+          setError(
+            err instanceof Error && /too big/i.test(err.message)
+              ? `Too much data for one QR code (${new TextEncoder().encode(qrText).length.toLocaleString()} bytes). Shorten the content to about 2,300 bytes or less.`
+              : 'Could not generate a QR code for this content.'
+          );
+        }
       } finally {
         if (active) {
           setGenerating(false);
@@ -77,6 +95,8 @@ export function useQrCodeGenerator() {
       bgColor,
       qrDataUrl,
       generating,
+      error,
+      isEmpty,
     },
     setActiveTab,
     setUrl,

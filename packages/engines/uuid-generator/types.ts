@@ -9,12 +9,16 @@ export interface UuidGeneratorOptions {
 
 export interface UuidGeneratorState {
   options: UuidGeneratorOptions;
+  // Raw text of the quantity field, so it can be cleared and retyped freely.
+  quantityInput: string;
+  quantityError: string | null;
   uuids: string[];
 }
 
 export type UuidGeneratorAction =
   | { type: 'SET_VERSION'; payload: UuidVersion }
   | { type: 'SET_QUANTITY'; payload: number }
+  | { type: 'SET_QUANTITY_INPUT'; payload: string }
   | { type: 'SET_UPPERCASE'; payload: boolean }
   | { type: 'SET_HYPHENS'; payload: boolean }
   | { type: 'GENERATE' }

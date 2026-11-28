@@ -4,33 +4,27 @@ import { useState, useCallback, useMemo } from 'react';
 import { SAMPLE_TEXT } from './constants';
 
 export function useCaseConverter() {
-  const [baselineText, setBaselineText] = useState<string>('');
-  const [transformFn, setTransformFn] = useState<((str: string) => string) | null>(null);
+  const [text, setTextState] = useState<string>('');
 
   const setText = useCallback((val: string) => {
-    setBaselineText(val);
-    setTransformFn(null); // Clear active transformation when user edits manually
+    setTextState(val);
   }, []);
 
   const handleClear = useCallback(() => {
-    setBaselineText('');
-    setTransformFn(null);
+    setTextState('');
   }, []);
 
   const handleLoadSample = useCallback(() => {
-    setBaselineText(SAMPLE_TEXT);
-    setTransformFn(null);
+    setTextState(SAMPLE_TEXT);
   }, []);
 
+  // Each action applies to the text as it currently appears, so cleanups can be chained
+  // (e.g. remove blank lines, then remove duplicates) and case changes build on each other.
   const applyTransform = useCallback((fn: (str: string) => string) => {
-    setTransformFn(() => fn);
+    setTextState((prev) => fn(prev));
   }, []);
 
-  // The displayed text in the workspace
-  const displayText = useMemo(() => {
-    if (!transformFn) return baselineText;
-    return transformFn(baselineText);
-  }, [baselineText, transformFn]);
+  const displayText = text;
 
   // Stats computed on the active display text
   const stats = useMemo(() => {

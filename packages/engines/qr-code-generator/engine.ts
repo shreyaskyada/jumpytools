@@ -1,6 +1,12 @@
 import QRCode from 'qrcode';
 import { QrGeneratorOptions, VCardDetails, QrTabType } from './types';
 
+// Escapes characters that have special meaning in vCard 3.0 property values.
+function escapeVCard(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([;,])/g, '\\$1');
+}
+
+/** Builds the text to encode for the active tab, or '' when there is nothing to encode yet. */
 export function getFormattedQrText(
   activeTab: QrTabType,
   url: string,
@@ -9,22 +15,24 @@ export function getFormattedQrText(
 ): string {
   switch (activeTab) {
     case 'url':
-      return url || 'https://example.com';
+      return url.trim();
     case 'text':
-      return text || 'Hello World';
-    case 'vcard':
+      return text;
+    case 'vcard': {
+      if (!Object.values(vCard).some((v) => v.trim())) return '';
       const parts = [
         'BEGIN:VCARD',
         'VERSION:3.0',
-        `N:${vCard.lastName};${vCard.firstName};;;`,
-        `FN:${vCard.firstName} ${vCard.lastName}`,
-        vCard.company ? `ORG:${vCard.company}` : '',
-        vCard.phone ? `TEL;TYPE=WORK,VOICE:${vCard.phone}` : '',
-        vCard.email ? `EMAIL:${vCard.email}` : '',
-        vCard.website ? `URL:${vCard.website}` : '',
+        `N:${escapeVCard(vCard.lastName)};${escapeVCard(vCard.firstName)};;;`,
+        `FN:${escapeVCard(`${vCard.firstName} ${vCard.lastName}`.trim())}`,
+        vCard.company ? `ORG:${escapeVCard(vCard.company)}` : '',
+        vCard.phone ? `TEL;TYPE=WORK,VOICE:${escapeVCard(vCard.phone)}` : '',
+        vCard.email ? `EMAIL:${escapeVCard(vCard.email)}` : '',
+        vCard.website ? `URL:${escapeVCard(vCard.website)}` : '',
         'END:VCARD',
       ];
       return parts.filter(Boolean).join('\n');
+    }
     default:
       return '';
   }

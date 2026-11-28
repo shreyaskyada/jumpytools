@@ -107,6 +107,7 @@ export function HashGeneratorTool() {
                   type="checkbox"
                   checked={state.options.uppercase}
                   onChange={(e) => setUppercase(e.target.checked)}
+                  aria-label="Uppercase hex output"
                   className="h-4 w-4 rounded border-input text-primary focus:ring-primary cursor-pointer accent-primary"
                 />
                 <span>Uppercase Hex</span>

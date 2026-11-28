@@ -279,6 +279,7 @@ export function JwtDecoderTool() {
                               type="checkbox"
                               checked={state.secretIsBase64}
                               onChange={(e) => setSecretIsBase64(e.target.checked)}
+                              aria-label="Secret is Base64 encoded"
                               className="rounded border-input text-primary focus:ring-ring"
                             />
                             Secret is Base64

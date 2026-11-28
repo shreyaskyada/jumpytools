@@ -2,7 +2,7 @@ export const TOOL_METADATA = {
   title: 'Text Diff',
   description: 'Find differences between two texts instantly. Compare plain text or code to see exactly what changed with visual highlighting. 100% client-side.',
   slug: 'text-diff',
-  category: 'developer-tools',
+  category: 'text-content',
   fullWidth: true,
 };
 

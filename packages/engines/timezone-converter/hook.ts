@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { TimezoneConverterState, MeetingSlot } from './types';
-import { getHourInTz, formatTimeTz } from './engine';
+import { getHourInTz, formatTimeTz, canonicalizeTimeZone } from './engine';
 
 const getLocalTz = () => {
   if (typeof Intl !== 'undefined') {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    return canonicalizeTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
   }
   return 'UTC';
 };

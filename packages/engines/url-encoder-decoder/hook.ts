@@ -2,27 +2,25 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { UrlEncoderDecoderState } from './types';
-import { safeUrlEncode, safeUrlDecode } from './engine';
+import { encodeUrlComponent, decodeUrlComponent } from './engine';
 
 export function useUrlEncoderDecoder() {
   const [state, setState] = useState<UrlEncoderDecoderState>({
     input: '',
     output: '',
+    error: null,
     mode: 'encode',
     copied: false,
   });
 
   useEffect(() => {
     if (!state.input) {
-      setState((prev) => ({ ...prev, output: '' }));
+      setState((prev) => ({ ...prev, output: '', error: null }));
       return;
     }
 
-    if (state.mode === 'encode') {
-      setState((prev) => ({ ...prev, output: safeUrlEncode(prev.input) }));
-    } else {
-      setState((prev) => ({ ...prev, output: safeUrlDecode(prev.input) }));
-    }
+    const result = state.mode === 'encode' ? encodeUrlComponent(state.input) : decodeUrlComponent(state.input);
+    setState((prev) => ({ ...prev, output: result.value, error: result.error }));
   }, [state.input, state.mode]);
 
   useEffect(() => {
@@ -45,7 +43,7 @@ export function useUrlEncoderDecoder() {
   const toggleMode = useCallback(() => {
     setState((prev) => {
       const nextMode = prev.mode === 'encode' ? 'decode' : 'encode';
-      const hasValidOutput = prev.output && !prev.output.startsWith('Error');
+      const hasValidOutput = prev.output && !prev.error;
       return {
         ...prev,
         mode: nextMode,

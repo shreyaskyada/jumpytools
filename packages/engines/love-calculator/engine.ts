@@ -9,8 +9,9 @@ function computeHash(str: string, seed: number): number {
 }
 
 export function calculateLove(name1: string, name2: string): LoveResult {
-  const n1 = name1.trim().toLowerCase();
-  const n2 = name2.trim().toLowerCase();
+  // Collapse repeated spaces so "Anna  Maria" scores the same as "Anna Maria".
+  const n1 = name1.trim().replace(/\s+/g, ' ').toLowerCase();
+  const n2 = name2.trim().replace(/\s+/g, ' ').toLowerCase();
 
   // Alphabetically sort to guarantee order independence: Love(A, B) === Love(B, A)
   const combined = [n1, n2].sort().join(' & ');

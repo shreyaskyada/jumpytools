@@ -20,6 +20,10 @@ export default function Subheader() {
   // Do not show on home page
   if (pathname === "/") return null;
 
+  // Tool pages render their own breadcrumb in ToolLayout (matching the H1 and the
+  // BreadcrumbList JSON-LD), so a second bar here would duplicate it.
+  if (pathname.startsWith("/tools/")) return null;
+
   const pathParts = pathname.split("/").filter(Boolean);
   
   const breadcrumbs: { label: string; href: string }[] = [];

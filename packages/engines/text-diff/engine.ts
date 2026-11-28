@@ -15,7 +15,9 @@ export function computeDiff(
     } else if (mode === 'words') {
       return diffWords(original, modified);
     } else {
-      return diffLines(original, modified);
+      // Treat "dog" and "dog\n" as the same line, so a missing newline at the end of one
+      // text doesn't show the unchanged last line as removed and re-added.
+      return diffLines(original, modified, { ignoreNewlineAtEof: true });
     }
   } catch (e) {
     console.error('Diff computation error:', e);

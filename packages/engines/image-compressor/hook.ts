@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
-import { ImageStats } from './types';
-import { calculateResizedDimensions } from './engine';
+import { useState, useCallback, useEffect, useRef } from 'react';
+import { ImageStats, OutputFormat } from './types';
+import { calculateResizedDimensions, resolveOutputType } from './engine';
 
 export function useImageCompressor() {
   const [quality, setQuality] = useState<number>(0.8);
+  const [outputFormat, setOutputFormat] = useState<OutputFormat>('original');
   const [width, setWidth] = useState<number>(0);
   const [height, setHeight] = useState<number>(0);
   const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
@@ -18,13 +19,19 @@ export function useImageCompressor() {
   const [originalDimensions, setOriginalDimensions] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [stats, setStats] = useState<ImageStats | null>(null);
 
-  // Clean up object URLs on unmount/re-load
+  // Latest object URLs, kept in a ref so revoking them never depends on render timing.
+  // Revoking from an effect keyed on the URLs would free the original image while it is
+  // still needed for the next compression run.
+  const urls = useRef({ original: '', compressed: '' });
+
+  // Clean up object URLs on unmount only
   useEffect(() => {
+    const current = urls.current;
     return () => {
-      if (originalUrl) URL.revokeObjectURL(originalUrl);
-      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+      if (current.original) URL.revokeObjectURL(current.original);
+      if (current.compressed) URL.revokeObjectURL(current.compressed);
     };
-  }, [originalUrl, compressedUrl]);
+  }, []);
 
   const loadFile = useCallback((file: File): Promise<void> => {
     return new Promise(async (resolve, reject) => {
@@ -52,7 +59,8 @@ export function useImageCompressor() {
       const img = new Image();
       img.onload = () => {
         setOriginalFile(activeFile);
-        if (originalUrl) URL.revokeObjectURL(originalUrl);
+        if (urls.current.original) URL.revokeObjectURL(urls.current.original);
+        urls.current.original = url;
         setOriginalUrl(url);
         setOriginalDimensions({ w: img.naturalWidth, h: img.naturalHeight });
         setWidth(img.naturalWidth);
@@ -66,7 +74,7 @@ export function useImageCompressor() {
       };
       img.src = url;
     });
-  }, [originalUrl]);
+  }, []);
 
   const handleWidthChange = useCallback((newW: number) => {
     setWidth(newW);
@@ -119,6 +127,12 @@ export function useImageCompressor() {
           return;
         }
 
+        const outputType = resolveOutputType(originalFile.type, outputFormat);
+        if (outputType === 'image/jpeg') {
+          // JPEG has no alpha channel; flatten transparency onto white instead of black
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
         // Compress
@@ -129,8 +143,9 @@ export function useImageCompressor() {
               reject(new Error('Compression failed.'));
               return;
             }
-            if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+            if (urls.current.compressed) URL.revokeObjectURL(urls.current.compressed);
             const compUrl = URL.createObjectURL(blob);
+            urls.current.compressed = compUrl;
             setCompressedUrl(compUrl);
 
             setStats({
@@ -141,12 +156,13 @@ export function useImageCompressor() {
               originalHeight: originalDimensions.h,
               compressedWidth: canvas.width,
               compressedHeight: canvas.height,
-              mimeType: blob.type || originalFile.type,
+              originalType: originalFile.type,
+              mimeType: blob.type || outputType,
             });
             setIsProcessing(false);
             resolve();
           },
-          originalFile.type,
+          outputType,
           quality
         );
       };
@@ -156,11 +172,13 @@ export function useImageCompressor() {
       };
       img.src = originalUrl;
     });
-  }, [originalFile, originalUrl, width, height, quality, compressedUrl, originalDimensions]);
+  }, [originalFile, originalUrl, width, height, quality, outputFormat, originalDimensions]);
 
   const handleClear = useCallback(() => {
-    if (originalUrl) URL.revokeObjectURL(originalUrl);
-    if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+    if (urls.current.original) URL.revokeObjectURL(urls.current.original);
+    if (urls.current.compressed) URL.revokeObjectURL(urls.current.compressed);
+    urls.current.original = '';
+    urls.current.compressed = '';
     setOriginalFile(null);
     setOriginalUrl('');
     setCompressedUrl('');
@@ -169,7 +187,7 @@ export function useImageCompressor() {
     setHeight(0);
     setStats(null);
     setIsProcessing(false);
-  }, [originalUrl, compressedUrl]);
+  }, []);
 
   // Auto-run compression on configuration change
   useEffect(() => {
@@ -179,11 +197,13 @@ export function useImageCompressor() {
       }, 150);
       return () => clearTimeout(timeout);
     }
-  }, [originalUrl, originalFile, quality, width, height, compressImage]);
+  }, [originalUrl, originalFile, width, height, compressImage]);
 
   return {
     state: {
       quality,
+      outputFormat,
+      outputType: originalFile ? resolveOutputType(originalFile.type, outputFormat) : '',
       width,
       height,
       lockAspectRatio,
@@ -194,6 +214,7 @@ export function useImageCompressor() {
       hasImage: !!originalUrl,
     },
     setQuality,
+    setOutputFormat,
     setWidth: handleWidthChange,
     setHeight: handleHeightChange,
     setLockAspectRatio,

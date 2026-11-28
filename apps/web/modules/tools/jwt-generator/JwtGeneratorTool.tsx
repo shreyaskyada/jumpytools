@@ -197,6 +197,7 @@ export function JwtGeneratorTool() {
                       type="checkbox"
                       checked={state.addIat}
                       onChange={(e) => setAddIat(e.target.checked)}
+                      aria-label="Add issued at (iat) claim"
                       className="rounded border-input text-primary focus:ring-ring"
                     />
                     Issued At (iat)
@@ -206,6 +207,7 @@ export function JwtGeneratorTool() {
                       type="checkbox"
                       checked={state.addNbf}
                       onChange={(e) => setAddNbf(e.target.checked)}
+                      aria-label="Add not before (nbf) claim"
                       className="rounded border-input text-primary focus:ring-ring"
                     />
                     Not Before (nbf)
@@ -215,6 +217,7 @@ export function JwtGeneratorTool() {
                       type="checkbox"
                       checked={state.jti}
                       onChange={(e) => setJti(e.target.checked)}
+                      aria-label="Add token ID (jti) claim"
                       className="rounded border-input text-primary focus:ring-ring"
                     />
                     Token ID (jti)
@@ -263,6 +266,7 @@ export function JwtGeneratorTool() {
                             type="checkbox"
                             checked={state.secretIsBase64}
                             onChange={(e) => setSecretIsBase64(e.target.checked)}
+                            aria-label="Secret is Base64 encoded"
                             className="rounded border-input text-primary focus:ring-ring"
                           />
                           Secret is Base64

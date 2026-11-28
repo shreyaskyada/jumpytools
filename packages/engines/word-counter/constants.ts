@@ -14,7 +14,7 @@ export const TOOL_METADATA = {
   title: 'Word Counter',
   description: 'Analyze and count words, characters, sentences, paragraphs, reading and speaking time, and check word frequencies in real-time.',
   slug: 'word-counter',
-  category: 'developer-tools',
+  category: 'text-content',
   fullWidth: true,
 };
 

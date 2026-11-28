@@ -360,6 +360,14 @@ export function QRCodeGeneratorTool() {
                     alt="Generated QR Code Preview"
                     className="max-h-full max-w-full object-contain"
                   />
+                ) : state.error ? (
+                  <div role="alert" className="text-center text-xs text-destructive font-medium leading-relaxed">
+                    {state.error}
+                  </div>
+                ) : state.isEmpty ? (
+                  <div className="text-center text-xs text-muted-foreground font-medium leading-relaxed">
+                    Enter some content to generate a QR code.
+                  </div>
                 ) : (
                   <div className="text-center text-xs text-muted-foreground font-medium">Generating...</div>
                 )}

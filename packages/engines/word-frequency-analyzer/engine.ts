@@ -1,6 +1,8 @@
 import { STOP_WORDS } from './constants';
 import { TextAnalysisResult, WordFrequency } from './types';
 
+const WORD_PATTERN = /[\p{L}\p{M}\p{N}]+(?:['-][\p{L}\p{M}\p{N}]+)*/gu;
+
 export function analyzeWordFrequencies(text: string, excludeStopWords: boolean): TextAnalysisResult {
   if (!text || !text.trim()) {
     return {
@@ -12,12 +14,9 @@ export function analyzeWordFrequencies(text: string, excludeStopWords: boolean):
     };
   }
 
-  // Tokenize words: strip punctuation, lowercase, split by whitespace
-  const rawWords = text
-    .toLowerCase()
-    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'’]/g, ' ')
-    .split(/\s+/)
-    .filter((w) => w.trim().length > 0);
+  // Tokenize words: letters and digits from any script, keeping apostrophes and hyphens
+  // inside a word, so "don't" and "long-term" are single words and "it's" never leaves a stray "s".
+  const rawWords = (text.toLowerCase().replace(/\u2019/g, "'").match(WORD_PATTERN) || []) as string[];
 
   const totalWords = rawWords.length;
   if (totalWords === 0) {

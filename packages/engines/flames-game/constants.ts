@@ -1,7 +1,7 @@
 export const TOOL_METADATA = {
   title: 'FLAMES Game',
   description:
-    'Play the classic childhood FLAMES game online. Cancel common characters in your names to discover your future relationship status: Friendship, Love, Affection, Marriage, Enemy, or Sibling.',
+    'Play the classic FLAMES game online. Cancel common letters in two names to reveal Friendship, Love, Affection, Marriage, Enemy, or Sibling.',
   slug: 'flames-game',
   category: 'fun-games',
 };

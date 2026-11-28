@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { ConversionStats } from './types';
 
 export function useImageConverter() {
@@ -12,13 +12,19 @@ export function useImageConverter() {
   const [targetUrl, setTargetUrl] = useState<string>('');
   const [stats, setStats] = useState<ConversionStats | null>(null);
 
-  // Clean up object URLs on unmount/re-load
+  // Latest object URLs, kept in a ref so revoking them never depends on render timing.
+  // Revoking from an effect keyed on the URLs would free the source image while it is
+  // still needed for the next conversion run.
+  const urls = useRef({ source: '', target: '' });
+
+  // Clean up object URLs on unmount only
   useEffect(() => {
+    const current = urls.current;
     return () => {
-      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
-      if (targetUrl) URL.revokeObjectURL(targetUrl);
+      if (current.source) URL.revokeObjectURL(current.source);
+      if (current.target) URL.revokeObjectURL(current.target);
     };
-  }, [sourceUrl, targetUrl]);
+  }, []);
 
   const loadFile = useCallback((file: File): Promise<void> => {
     return new Promise(async (resolve, reject) => {
@@ -46,7 +52,8 @@ export function useImageConverter() {
       const img = new Image();
       img.onload = () => {
         setSourceFile(activeFile);
-        if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+        if (urls.current.source) URL.revokeObjectURL(urls.current.source);
+        urls.current.source = url;
         setSourceUrl(url);
         setIsProcessing(false);
         resolve();
@@ -57,7 +64,7 @@ export function useImageConverter() {
       };
       img.src = url;
     });
-  }, [sourceUrl]);
+  }, []);
 
   const convertImage = useCallback((): Promise<void> => {
     return new Promise((resolve, reject) => {
@@ -96,8 +103,9 @@ export function useImageConverter() {
               reject(new Error('Format conversion failed.'));
               return;
             }
-            if (targetUrl) URL.revokeObjectURL(targetUrl);
+            if (urls.current.target) URL.revokeObjectURL(urls.current.target);
             const compUrl = URL.createObjectURL(blob);
+            urls.current.target = compUrl;
             setTargetUrl(compUrl);
 
             setStats({
@@ -120,17 +128,19 @@ export function useImageConverter() {
       };
       img.src = sourceUrl;
     });
-  }, [sourceFile, sourceUrl, targetFormat, targetUrl]);
+  }, [sourceFile, sourceUrl, targetFormat]);
 
   const handleClear = useCallback(() => {
-    if (sourceUrl) URL.revokeObjectURL(sourceUrl);
-    if (targetUrl) URL.revokeObjectURL(targetUrl);
+    if (urls.current.source) URL.revokeObjectURL(urls.current.source);
+    if (urls.current.target) URL.revokeObjectURL(urls.current.target);
+    urls.current.source = '';
+    urls.current.target = '';
     setSourceFile(null);
     setSourceUrl('');
     setTargetUrl('');
     setStats(null);
     setIsProcessing(false);
-  }, [sourceUrl, targetUrl]);
+  }, []);
 
   // Auto-run conversion on target format or source image change
   useEffect(() => {

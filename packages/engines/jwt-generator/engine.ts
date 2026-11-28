@@ -1,3 +1,5 @@
+import type { BuilderClaims, BuilderFields } from './types';
+
 function getGlobalAtob(): (str: string) => string {
   if (typeof atob === 'function') return atob;
   if (typeof Buffer !== 'undefined') {
@@ -157,3 +159,41 @@ export async function signJWT(
     throw new Error(`Unsupported algorithm: ${alg}`);
   }
 }
+
+const BUILDER_CLAIM_KEYS = ['sub', 'iss', 'aud', 'iat', 'nbf', 'exp', 'jti'] as const;
+
+/** Computes the registered claims produced by the claim builder fields at time `now` (seconds). */
+export function buildClaims(fields: BuilderFields, now: number): BuilderClaims {
+  const offset = parseInt(fields.expOffset, 10);
+  return {
+    sub: fields.sub || undefined,
+    iss: fields.iss || undefined,
+    aud: fields.aud || undefined,
+    iat: fields.addIat ? now : undefined,
+    nbf: fields.addNbf ? now : undefined,
+    exp: fields.expOffset !== 'none' && Number.isFinite(offset) ? now + offset : undefined,
+    jti: fields.jti && fields.uuidSeed ? fields.uuidSeed : undefined,
+  };
+}
+
+/**
+ * Writes the builder's claims into an existing payload JSON, keeping every custom claim
+ * the user added by hand. Returns null if the current payload is not a JSON object.
+ */
+export function mergeBuilderClaims(payloadJson: string, claims: BuilderClaims): string | null {
+  let payload: Record<string, unknown>;
+  try {
+    const parsed: unknown = JSON.parse(payloadJson);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    payload = parsed as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+  for (const key of BUILDER_CLAIM_KEYS) {
+    const value = claims[key];
+    if (value === undefined) delete payload[key];
+    else payload[key] = value;
+  }
+  return JSON.stringify(payload, null, 2);
+}
+

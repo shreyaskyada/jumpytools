@@ -6,8 +6,8 @@ import { SITE_URL } from '@/config/site';
 const pageUrl = `${SITE_URL}/tools/${TOOL_METADATA.slug}`;
 
 export const metadata: Metadata = {
-  title: `JWT Decoder Online - Decode & Verify JWT Tokens Free | Jumpytools`,
-  description: `Free online JWT decoder and verifier. Decode, inspect, and verify JSON Web Tokens (JWT) instantly. Parse JWT headers, payload claims, check token expiry, and verify HS256, RS256, ES256 signatures — 100% client-side, no data sent to servers.`,
+  title: `${TOOL_METADATA.title} Online - Free & Instant | Jumpytools`,
+  description: TOOL_METADATA.description,
   keywords: [
     // Primary — high-volume head terms
     'jwt decoder',
@@ -169,8 +169,8 @@ export const metadata: Metadata = {
     canonical: pageUrl,
   },
   openGraph: {
-    title: `JWT Decoder Online - Decode & Verify JWT Tokens Free | Jumpytools`,
-    description: `Free online JWT decoder and verifier. Decode, inspect, and verify JSON Web Tokens instantly. Parse headers, payload claims, and verify HS256/RS256/ES256 signatures — 100% client-side.`,
+    title: `${TOOL_METADATA.title} Online - Free & Instant | Jumpytools`,
+    description: TOOL_METADATA.description,
     url: pageUrl,
     siteName: 'Jumpytools',
     type: 'website',
@@ -178,8 +178,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `JWT Decoder Online - Decode & Verify JWT Tokens Free`,
-    description: `Free online JWT decoder and verifier. Parse headers, payload claims, check expiry, and verify signatures — 100% client-side, zero server processing.`,
+    title: `${TOOL_METADATA.title} Online - Free & Instant | Jumpytools`,
+    description: TOOL_METADATA.description,
   },
   robots: {
     index: true,
@@ -193,130 +193,7 @@ export const metadata: Metadata = {
   },
 };
 
+// Structured data (WebApplication, BreadcrumbList, FAQPage) is emitted by ToolLayout.
 export default function Page() {
-  const softwareAppJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'JWT Decoder & Verifier - Jumpytools',
-    description: 'Free online JWT decoder and verifier. Decode, inspect, and verify JSON Web Tokens (JWT) instantly in your browser. Parse headers, payload claims, and verify HS256, RS256, ES256 signatures client-side.',
-    url: pageUrl,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Any',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '2450',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    featureList: [
-      'Decode JWT headers and payload claims',
-      'Verify HS256, RS256, PS256, ES256 signatures',
-      'Check token expiration status with live countdown',
-      'Color-coded token structure visualization',
-      'Interactive JSON tree explorer for nested payloads',
-      'Claims breakdown table with RFC 7519 descriptions',
-      'Supports HMAC secret and RSA/ECDSA public key verification',
-      '100% client-side processing — no data leaves your browser',
-    ],
-  };
-
-  const howToJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: 'How to Decode a JWT Token Online',
-    description: 'Step-by-step guide to decode, inspect, and verify a JSON Web Token (JWT) using the Jumpytools JWT Decoder.',
-    step: [
-      {
-        '@type': 'HowToStep',
-        position: 1,
-        name: 'Paste your JWT token',
-        text: 'Copy your base64-encoded JWT token string and paste it into the input field. The token will be automatically decoded into its header and payload components.',
-      },
-      {
-        '@type': 'HowToStep',
-        position: 2,
-        name: 'Inspect decoded claims',
-        text: 'View the decoded header (algorithm, type) and payload claims (issuer, subject, expiration, custom claims) in the formatted JSON view or interactive tree explorer.',
-      },
-      {
-        '@type': 'HowToStep',
-        position: 3,
-        name: 'Verify signature (optional)',
-        text: 'For HMAC tokens, enter the shared secret key. For RSA/ECDSA tokens, paste the PEM public key. The tool will cryptographically verify the signature validity using the Web Crypto API.',
-      },
-    ],
-    totalTime: 'PT30S',
-    tool: {
-      '@type': 'HowToTool',
-      name: 'Jumpytools JWT Decoder',
-    },
-  };
-
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Jumpytools',
-        item: SITE_URL,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Developer Tools',
-        item: `${SITE_URL}/tools?category=developer-tools`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'JWT Decoder',
-        item: pageUrl,
-      },
-    ],
-  };
-
-  const webPageJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'JWT Decoder Online - Decode & Verify JWT Tokens Free',
-    description: 'Free online JWT decoder and verifier. Decode, inspect, and verify JSON Web Tokens (JWT) instantly. Parse JWT headers, payload claims, check token expiry, and verify HS256, RS256, ES256 signatures — 100% client-side.',
-    url: pageUrl,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: 'Jumpytools',
-      url: SITE_URL,
-    },
-    breadcrumb: breadcrumbJsonLd,
-    mainEntity: softwareAppJsonLd,
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
-      />
-      <JwtDecoderTool />
-    </>
-  );
+  return <JwtDecoderTool />;
 }

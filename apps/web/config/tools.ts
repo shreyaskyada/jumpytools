@@ -285,4 +285,22 @@ export const tools: Tool[] = [
     featured: true,
     fullWidth: false,
   },
+  {
+    slug: "regex-tester",
+    title: "Regex Tester",
+    description:
+      "Test and debug regular expressions with real-time matching, capture group extraction, and common pattern presets.",
+    category: "developer-tools",
+    featured: true,
+    fullWidth: true,
+  },
+  {
+    slug: "image-background-remover",
+    title: "Image Background Remover",
+    description:
+      "Remove image backgrounds instantly using AI, 100% client-side. No uploads, no sign-ups. Download transparent PNG results.",
+    category: "image-tools",
+    featured: true,
+    fullWidth: true,
+  },
 ];

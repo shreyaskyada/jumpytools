@@ -96,7 +96,7 @@ export function useJsonFormatter() {
 
     try {
       const parsed = JSON.parse(state.input);
-      if (parsed && parseJsonError(state.input) === null) {
+      if (parsed !== undefined && parseJsonError(state.input) === null) {
         dispatch({ type: 'FORMAT' });
       }
     } catch {

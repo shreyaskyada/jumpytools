@@ -6,6 +6,8 @@ export const TOOL_METADATA = {
   fullWidth: true,
 };
 
+export const MAX_COUNT = 10000;
+
 export const TOOL_ABOUT = [
   'The Random Number Generator picks one or more whole numbers between a minimum and a maximum you choose, with both ends included. Set how many numbers you need, decide whether the same number may appear more than once, choose whether the results should be sorted ascending, descending, or left in draw order, and pick spaces, commas, or new lines as the separator so the output can be pasted wherever you need it.',
   'With or without duplicates:',

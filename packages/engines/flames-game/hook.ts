@@ -16,10 +16,10 @@ export function useFlamesGame() {
     const errs: { name1?: string; name2?: string } = {};
 
     if (!validateName(name1)) {
-      errs.name1 = 'Please enter a valid name (letters only, 1-50 characters).';
+      errs.name1 = 'Please enter a valid name (1-50 characters, letters plus spaces, hyphens or apostrophes).';
     }
     if (!validateName(name2)) {
-      errs.name2 = 'Please enter a valid name (letters only, 1-50 characters).';
+      errs.name2 = 'Please enter a valid name (1-50 characters, letters plus spaces, hyphens or apostrophes).';
     }
 
     if (Object.keys(errs).length > 0) {

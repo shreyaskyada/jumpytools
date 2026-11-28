@@ -269,7 +269,7 @@ export function BMICalculatorTool() {
             </>
           ) : (
             <div className="text-center py-12 text-muted-foreground">
-              Please enter valid height and weight values.
+              {state.inputWarning ?? 'Please enter valid height and weight values.'}
             </div>
           )}
         </div>

@@ -12,7 +12,7 @@ export const TOOL_METADATA = {
   title: 'Lorem Ipsum Generator',
   description: 'Generate placeholder text for your designs and documents instantly. Customize by paragraphs, sentences, or words. 100% client-side.',
   slug: 'lorem-ipsum-generator',
-  category: 'developer-tools',
+  category: 'text-content',
   fullWidth: true,
 };
 

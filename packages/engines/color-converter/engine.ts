@@ -1,5 +1,6 @@
 export const hexToRgb = (hex: string) => {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  const normalized = parseHex(hex);
+  const result = normalized ? /^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(normalized) : null;
   return result
     ? {
         r: parseInt(result[1] || '0', 16),
@@ -81,3 +82,66 @@ export const formatHsl = (hsl: { h: number; s: number; l: number }) =>
 
 export const formatCmyk = (cmyk: { c: number; m: number; y: number; k: number }) =>
   `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
+
+export const cmykToRgb = (c: number, m: number, y: number, k: number) => ({
+  r: Math.round(255 * (1 - c / 100) * (1 - k / 100)),
+  g: Math.round(255 * (1 - m / 100) * (1 - k / 100)),
+  b: Math.round(255 * (1 - y / 100) * (1 - k / 100)),
+});
+
+// CSS basic color keywords, so typing a plain name like "red" works.
+const NAMED_COLORS: Record<string, string> = {
+  black: '#000000', silver: '#C0C0C0', gray: '#808080', grey: '#808080', white: '#FFFFFF',
+  maroon: '#800000', red: '#FF0000', purple: '#800080', fuchsia: '#FF00FF', magenta: '#FF00FF',
+  green: '#008000', lime: '#00FF00', olive: '#808000', yellow: '#FFFF00', navy: '#000080',
+  blue: '#0000FF', teal: '#008080', aqua: '#00FFFF', cyan: '#00FFFF', orange: '#FFA500',
+};
+
+/**
+ * Normalizes a HEX value (or CSS color name) to "#RRGGBB".
+ * Accepts 3, 4, 6 and 8 digit forms with or without "#"; any alpha channel is dropped.
+ * Returns null when the input is not a valid color.
+ */
+export function parseHex(input: string): string | null {
+  const value = input.trim().toLowerCase();
+  const named = NAMED_COLORS[value];
+  if (named) return named;
+  const match = /^#?([a-f\d]{3,4}|[a-f\d]{6}|[a-f\d]{8})$/.exec(value);
+  if (!match) return null;
+  let digits = match[1] ?? '';
+  if (digits.length <= 4) digits = digits.split('').map((ch) => ch + ch).join('');
+  return '#' + digits.slice(0, 6).toUpperCase();
+}
+
+function parseComponents(input: string, prefix: string, count: number): number[] | null {
+  const body = input.trim().toLowerCase().replace(new RegExp(`^${prefix}a?\\s*\\(`), '').replace(/\)\s*$/, '');
+  const parts = body.split(/[\s,/]+/).filter(Boolean);
+  if (parts.length < count) return null;
+  const nums = parts.slice(0, count).map((part) => Number(part.replace(/%|deg$/g, '')));
+  return nums.every((n) => Number.isFinite(n)) ? nums : null;
+}
+
+/** Parses "rgb(255, 0, 128)" or "255 0 128". Returns null if invalid or out of 0–255. */
+export function parseRgb(input: string): { r: number; g: number; b: number } | null {
+  const nums = parseComponents(input, 'rgb', 3);
+  if (!nums || nums.some((n) => n < 0 || n > 255)) return null;
+  const [r = 0, g = 0, b = 0] = nums.map(Math.round);
+  return { r, g, b };
+}
+
+/** Parses "hsl(120, 100%, 25%)". Hue 0–360, saturation and lightness 0–100. */
+export function parseHsl(input: string): { h: number; s: number; l: number } | null {
+  const nums = parseComponents(input, 'hsl', 3);
+  if (!nums) return null;
+  const [h = 0, s = 0, l = 0] = nums;
+  if (h < 0 || h > 360 || s < 0 || s > 100 || l < 0 || l > 100) return null;
+  return { h, s, l };
+}
+
+/** Parses "cmyk(0%, 100%, 100%, 0%)". Every channel 0–100. */
+export function parseCmyk(input: string): { c: number; m: number; y: number; k: number } | null {
+  const nums = parseComponents(input, 'cmyk', 4);
+  if (!nums || nums.some((n) => n < 0 || n > 100)) return null;
+  const [c = 0, m = 0, y = 0, k = 0] = nums;
+  return { c, m, y, k };
+}

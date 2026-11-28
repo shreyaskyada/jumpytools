@@ -1,36 +1,46 @@
 'use client';
 
 import { useState, useCallback, useMemo } from 'react';
-import { generateRandomNumbers } from './engine';
+import { drawRandomNumbers, formatNumbers } from './engine';
+import { checkRandomInput } from './validators';
 import { SortOrder, NumberDelimiter } from './types';
 
 export function useNumberRandomizer() {
-  const [min, setMin] = useState<number>(1);
-  const [max, setMax] = useState<number>(100);
-  const [count, setCount] = useState<number>(10);
+  // Fields are kept as text so they can be cleared and retyped freely.
+  const [min, setMin] = useState<string>('1');
+  const [max, setMax] = useState<string>('100');
+  const [count, setCount] = useState<string>('10');
   const [allowDuplicates, setAllowDuplicates] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortOrder>('none');
   const [delimiter, setDelimiter] = useState<NumberDelimiter>('comma');
-  const [generationTrigger, setGenerationTrigger] = useState<number>(0);
+  const [numbers, setNumbers] = useState<number[] | null>(null);
 
+  const check = useMemo(
+    () => checkRandomInput(min, max, count, allowDuplicates),
+    [min, max, count, allowDuplicates]
+  );
+
+  // Numbers are only drawn when the user clicks Generate, never while typing.
   const handleGenerate = useCallback(() => {
-    setGenerationTrigger((prev) => prev + 1);
-  }, []);
+    if (check.error) return;
+    setNumbers(drawRandomNumbers(Number(min), Number(max), Number(count), allowDuplicates));
+  }, [check.error, min, max, count, allowDuplicates]);
 
   const handleClear = useCallback(() => {
-    setMin(1);
-    setMax(100);
-    setCount(10);
+    setMin('1');
+    setMax('100');
+    setCount('10');
     setAllowDuplicates(false);
     setSortBy('none');
     setDelimiter('comma');
-    setGenerationTrigger(0);
+    setNumbers(null);
   }, []);
 
-  const output = useMemo(() => {
-    if (generationTrigger === 0) return '';
-    return generateRandomNumbers(min, max, count, allowDuplicates, sortBy, delimiter);
-  }, [min, max, count, allowDuplicates, sortBy, delimiter, generationTrigger]);
+  // Sorting and separators re-format the current draw without drawing again.
+  const output = useMemo(
+    () => (numbers ? formatNumbers(numbers, sortBy, delimiter) : ''),
+    [numbers, sortBy, delimiter]
+  );
 
   return {
     state: {
@@ -41,7 +51,9 @@ export function useNumberRandomizer() {
       sortBy,
       delimiter,
       output,
-      hasGenerated: generationTrigger > 0,
+      error: check.error,
+      warning: check.warning,
+      hasGenerated: numbers !== null,
     },
     setMin,
     setMax,

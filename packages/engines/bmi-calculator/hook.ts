@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { calculateBmi } from './engine';
+import { getImplausibleInputMessage } from './validators';
 import { BmiUnitSystem } from './types';
 
 export function useBmiCalculator() {
@@ -16,7 +17,7 @@ export function useBmiCalculator() {
   const [heightIn, setHeightIn] = useState('9');
   const [weightLbs, setWeightLbs] = useState('154');
 
-  const result = useMemo(() => {
+  const measurements = useMemo(() => {
     let finalHeightCm = 0;
     let finalWeightKg = 0;
 
@@ -36,9 +37,18 @@ export function useBmiCalculator() {
     if (isNaN(finalHeightCm) || isNaN(finalWeightKg) || finalHeightCm <= 0 || finalWeightKg <= 0) {
       return null;
     }
-
-    return calculateBmi(finalHeightCm, finalWeightKg, unitSystem);
+    return { heightCm: finalHeightCm, weightKg: finalWeightKg };
   }, [unitSystem, heightCm, weightKg, heightFt, heightIn, weightLbs]);
+
+  const inputWarning = useMemo(
+    () => (measurements ? getImplausibleInputMessage(measurements.heightCm, measurements.weightKg) : null),
+    [measurements]
+  );
+
+  const result = useMemo(() => {
+    if (!measurements || inputWarning) return null;
+    return calculateBmi(measurements.heightCm, measurements.weightKg, unitSystem);
+  }, [measurements, inputWarning, unitSystem]);
 
   return {
     state: {
@@ -49,6 +59,7 @@ export function useBmiCalculator() {
       heightIn,
       weightLbs,
       result,
+      inputWarning,
     },
     setUnitSystem,
     setHeightCm,

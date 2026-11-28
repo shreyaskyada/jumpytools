@@ -115,7 +115,7 @@ export function UrlEncoderDecoderTool() {
                 size="sm"
                 className="h-7 text-[10px] gap-1 cursor-pointer"
                 onClick={handleCopy}
-                disabled={!state.output || state.output.startsWith('Error')}
+                disabled={!state.output || !!state.error}
               >
                 {state.copied ? (
                   <CheckCircle2 className="h-3 w-3 text-emerald-500" />
@@ -128,10 +128,16 @@ export function UrlEncoderDecoderTool() {
             <Textarea
               readOnly
               value={state.output}
+              aria-invalid={!!state.error}
               className={`min-h-[150px] font-mono text-xs resize-y bg-muted/30 ${
-                state.output.startsWith('Error') ? 'text-destructive' : ''
+                state.error ? 'border-destructive' : ''
               }`}
             />
+            {state.error && (
+              <p role="alert" className="text-xs text-destructive">
+                {state.error}
+              </p>
+            )}
           </div>
         </div>
       </div>

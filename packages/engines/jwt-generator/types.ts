@@ -17,6 +17,8 @@ export interface JwtGeneratorState {
   addNbf: boolean;
   jti: boolean;
   uuidSeed: string;
+  // Incremented by "Clear All" so the claim builder re-applies its defaults.
+  resetCount: number;
 }
 
 export type JwtGeneratorAction =
@@ -37,4 +39,19 @@ export type JwtGeneratorAction =
   | { type: 'SET_ADD_NBF'; payload: boolean }
   | { type: 'SET_JTI'; payload: boolean }
   | { type: 'SET_UUID_SEED'; payload: string }
+  | { type: 'MERGE_BUILDER_CLAIMS'; payload: BuilderClaims }
   | { type: 'CLEAR' };
+
+export interface BuilderFields {
+  sub: string;
+  iss: string;
+  aud: string;
+  expOffset: string;
+  addIat: boolean;
+  addNbf: boolean;
+  jti: boolean;
+  uuidSeed: string;
+}
+
+/** Claims managed by the builder; `undefined` means the claim should be removed. */
+export type BuilderClaims = Partial<Record<'sub' | 'iss' | 'aud' | 'iat' | 'nbf' | 'exp' | 'jti', string | number | undefined>>;

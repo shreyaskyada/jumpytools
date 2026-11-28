@@ -17,7 +17,16 @@ export function useCertificateGenerator() {
   const [recipient, setRecipient] = useState('Jane Doe');
   const [organization, setOrganization] = useState('Global Tech University');
   const [achievement, setAchievement] = useState('Advanced Web Development Program');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0] || '');
+  const [date, setDate] = useState('');
+
+  // Default to the visitor's local date, set after mount so server and client HTML match
+  useEffect(() => {
+    setDate((prev) => {
+      if (prev) return prev;
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    });
+  }, []);
   const [issuer, setIssuer] = useState('John Smith');
   const [template, setTemplate] = useState<TemplateType>('classic');
 

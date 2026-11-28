@@ -151,3 +151,53 @@ apps/mobile/tools/<tool-name>/
 ├── screen.tsx                             # React Native screen
 └── <ToolName>Tool.tsx                     # Mobile component
 ```
+
+
+
+
+
+
+  Tier 1 — High value (AI can't do this natively or does it poorly):                                                                                     
+  - hash-generator — AI can't compute real SHA-256/MD5 hashes
+  - jwt-decoder / jwt-generator — AI can't do cryptographic signing                                                                                      
+  - password-generator — AI can't generate cryptographically secure randomness
+  - uuid-generator — AI makes up fake UUIDs; this generates real ones                                                                                    
+  - qr-code-generator — AI can't produce actual QR images                                                                                                
+  - image-compressor / image-converter — binary operations AI can't do    
+
+
+    Tier 2 — Useful (AI can approximate but your tool is more reliable):
+  - json-formatter — AI sometimes mangles large JSON
+  - base64-image-converter — encoding/decoding at scale
+  - url-encoder-decoder — edge cases AI gets wrong
+  - timestamp-converter / timezone-converter — AI fumbles timezone math
+  - text-diff — structured diff output vs AI's ad-hoc comparison
+  - unit-converter — precise conversions with no hallucination risk
+
+
+
+                    
+  My Top 10 Recommendations (build these first)                                                                                                          
+                  
+  Based on search volume + AI-proof + fits your architecture + ad-friendly (users stay on page):                                                         
+                  
+  1. Image Background Remover — monster search traffic, fully client-side with onnxruntime-web                                                           
+  2. Regex Tester — developers live on this, high session time = more ad impressions
+  3. CSS Gradient Generator — visual, interactive, bookmarkable                                                                                          
+  4. Image Color Picker — upload → click → get color, can't be done in chat                                                                              
+  5. PDF Merge/Split — pdf.js makes this possible client-side, huge demand                                                                               
+  6. Favicon Generator — every dev needs this, multi-size ICO packing                                                                                    
+  7. Code Screenshot Tool — devs share these on Twitter/LinkedIn daily, viral potential                                                                  
+  8. Contrast Checker (WCAG) — accessibility is mandatory now, designers need this                                                                       
+  9. Cron Expression Builder — visual builder with "next run" preview, devs Google this constantly                                                       
+  10. Meme Generator — viral, high time-on-page, shareable = backlinks                                                                                   
+                                                                                                                                                         
+  The Pattern to Notice                                                                                                                                  
+                                                                                                                                                         
+  Every tool above shares these AI-proof traits:                                                                                                         
+  - Needs real pixels — canvas, file I/O, drag-and-drop
+  - Real-time feedback — slider moves, preview updates instantly                                                                                         
+  - Produces downloadable output — PNG, PDF, ICO, audio file    
+  - High time-on-page — users fiddle with settings = more ad revenue                                                                                     
+                                                                                                                                                         
+  These aren't things you type into ChatGPT. They're things you use in a browser. 

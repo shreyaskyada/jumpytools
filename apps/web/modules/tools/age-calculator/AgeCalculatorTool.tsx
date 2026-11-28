@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  formatBirthdayCountdown,
 } from '@repo/engines/age-calculator';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -105,7 +106,7 @@ export function AgeCalculatorTool() {
                     {state.result.years}
                   </span>
                   <span className="text-xs font-bold text-muted-foreground uppercase mt-2 tracking-wider">
-                    Years
+                    {state.result.years === 1 ? 'Year' : 'Years'}
                   </span>
                 </div>
 
@@ -114,7 +115,7 @@ export function AgeCalculatorTool() {
                     {state.result.months}
                   </span>
                   <span className="text-xs font-bold text-muted-foreground uppercase mt-2 tracking-wider">
-                    Months
+                    {state.result.months === 1 ? 'Month' : 'Months'}
                   </span>
                 </div>
 
@@ -123,7 +124,7 @@ export function AgeCalculatorTool() {
                     {state.result.days}
                   </span>
                   <span className="text-xs font-bold text-muted-foreground uppercase mt-2 tracking-wider">
-                    Days
+                    {state.result.days === 1 ? 'Day' : 'Days'}
                   </span>
                 </div>
               </div>
@@ -135,7 +136,7 @@ export function AgeCalculatorTool() {
                     Next Birthday Countdown
                   </span>
                   <h4 className="text-lg font-black text-foreground">
-                    In {state.result.nextBirthday.months} months and {state.result.nextBirthday.days} days
+                    {formatBirthdayCountdown(state.result.nextBirthday.months, state.result.nextBirthday.days)}
                   </h4>
                   <span className="text-xs text-muted-foreground">
                     Next birthday falls on a <span className="font-bold">{state.result.nextBirthday.dayOfWeek}</span>
@@ -200,8 +201,11 @@ export function AgeCalculatorTool() {
 
             </>
           ) : (
-            <div className="text-center py-12 text-muted-foreground">
-              Please enter valid dates to calculate your age.
+            <div
+              role={state.error ? 'alert' : undefined}
+              className={`text-center py-12 ${state.error ? 'text-destructive' : 'text-muted-foreground'}`}
+            >
+              {state.error ?? 'Please enter valid dates to calculate your age.'}
             </div>
           )}
         </div>

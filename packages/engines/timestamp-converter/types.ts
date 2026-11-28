@@ -1,5 +1,8 @@
+export type TimestampUnit = 'seconds' | 'ms' | 'us' | 'ns';
+export type TimestampUnitMode = 'auto' | TimestampUnit;
+
 export interface EpochDetails {
-  detectedUnit?: 'Seconds' | 'Milliseconds';
+  detectedUnit?: 'Seconds' | 'Milliseconds' | 'Microseconds' | 'Nanoseconds';
   localStr?: string;
   utcStr?: string;
   isoStr?: string;
@@ -25,7 +28,7 @@ export interface TimestampConverterState {
 
   // Epoch to Date
   epochInput: string;
-  unitMode: 'auto' | 'seconds' | 'ms';
+  unitMode: TimestampUnitMode;
   copiedField: string | null;
 
   // Date to Epoch

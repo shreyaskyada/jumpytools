@@ -338,8 +338,12 @@ export function TimezoneConverterTool() {
                       <Input
                         type="text"
                         placeholder="Search time zone or city..."
+                        aria-label="Search time zones"
+                        autoFocus
                         value={state.searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
+                        // Keep keystrokes in the search box instead of the menu's typeahead navigation
+                        onKeyDown={(e) => e.stopPropagation()}
                         className="h-8 text-xs font-medium focus-visible:ring-primary shadow-sm"
                       />
                     </div>

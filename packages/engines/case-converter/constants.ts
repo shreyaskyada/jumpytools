@@ -9,7 +9,7 @@ export const TOOL_METADATA = {
   title: 'Case Converter',
   description: 'Instantly convert text cases between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, PascalCase, and execute document cleanups.',
   slug: 'case-converter',
-  category: 'developer-tools',
+  category: 'text-content',
   fullWidth: true,
 };
 

@@ -4,6 +4,9 @@ import {
   CHARSET_UPPERCASE,
   CHARSET_NUMBERS,
   CHARSET_SYMBOLS,
+  DEFAULT_LENGTH,
+  MIN_LENGTH,
+  MAX_LENGTH,
 } from './constants';
 
 type CryptoLike = { getRandomValues?: (array: Uint32Array) => Uint32Array };
@@ -28,7 +31,15 @@ export function secureRandomInt(max: number): number {
   return value % max;
 }
 
-export function generatePassword(options: PasswordGeneratorOptions): string {
+/** Keeps a requested length inside the supported range; non-numbers fall back to the default. */
+export function clampLength(length: number): number {
+  if (!Number.isFinite(length)) return DEFAULT_LENGTH;
+  return Math.min(MAX_LENGTH, Math.max(MIN_LENGTH, Math.round(length)));
+}
+
+export function generatePassword(requested: PasswordGeneratorOptions): string {
+  // Never produce a password outside the supported range, even while a field is mid-edit
+  const options = { ...requested, length: clampLength(requested.length) };
   let charset = '';
   if (options.includeLowercase) charset += CHARSET_LOWERCASE;
   if (options.includeUppercase) charset += CHARSET_UPPERCASE;

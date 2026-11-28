@@ -7,6 +7,10 @@ import {
   TOOL_FAQS,
   TOOL_ABOUT,
   formatBytes,
+  formatSizeChange,
+  isLossyType,
+  replaceExtension,
+  type OutputFormat,
 } from '@repo/engines/image-compressor';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,6 +24,7 @@ export function ImageCompressorTool() {
   const {
     state,
     setQuality,
+    setOutputFormat,
     setWidth,
     setHeight,
     setLockAspectRatio,
@@ -56,18 +61,26 @@ export function ImageCompressorTool() {
     if (!state.compressedUrl || !state.stats) return;
     const link = document.createElement('a');
     link.href = state.compressedUrl;
-    link.download = `optimized_${state.stats.name}`;
+    link.download = `optimized_${replaceExtension(state.stats.name, state.stats.mimeType)}`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     toast.success('Optimized image saved!');
   };
 
-  const reductionPercentage = state.stats
-    ? (((state.stats.originalSize - state.stats.compressedSize) / state.stats.originalSize) * 100).toFixed(1)
-    : '0';
+  const sizeChange = state.stats ? formatSizeChange(state.stats.originalSize, state.stats.compressedSize) : '0%';
+  const grewLarger = !!state.stats && state.stats.compressedSize > state.stats.originalSize;
 
-  const sourceFmtLabel = state.stats?.mimeType.split('/')[1]?.toUpperCase() || 'PNG';
+  const sourceFmtLabel = state.stats?.originalType.split('/')[1]?.toUpperCase() || 'PNG';
+  const outputFmtLabel = state.stats?.mimeType.split('/')[1]?.toUpperCase() || '';
+  const qualityApplies = isLossyType(state.outputType);
+
+  const formatOptions: { value: OutputFormat; label: string }[] = [
+    { value: 'original', label: 'Original' },
+    { value: 'image/jpeg', label: 'JPEG' },
+    { value: 'image/webp', label: 'WebP' },
+    { value: 'image/png', label: 'PNG' },
+  ];
 
   return (
     <ToolLayout
@@ -156,9 +169,18 @@ export function ImageCompressorTool() {
                       <Sparkles className="h-3.5 w-3.5 text-primary" />
                       Optimized
                       {state.stats && (
-                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-primary/10 text-primary">
-                          -{reductionPercentage}%
-                        </span>
+                        <>
+                          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-muted text-foreground">
+                            {outputFmtLabel}
+                          </span>
+                          <span
+                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                              grewLarger ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary'
+                            }`}
+                          >
+                            {sizeChange}
+                          </span>
+                        </>
                       )}
                     </h4>
                     {state.stats && (
@@ -248,8 +270,30 @@ export function ImageCompressorTool() {
                 </h3>
               </div>
               <CardContent className="p-4 flex flex-col gap-4">
-                {/* Quality Slider */}
+                {/* Output Format */}
                 <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-foreground">Output Format</span>
+                  <div className="grid grid-cols-4 gap-1 bg-muted/40 p-1 rounded-lg border border-border/40">
+                    {formatOptions.map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setOutputFormat(opt.value)}
+                        aria-pressed={state.outputFormat === opt.value}
+                        className={`text-[11px] font-semibold py-1.5 rounded-md cursor-pointer transition-colors ${
+                          state.outputFormat === opt.value
+                            ? 'bg-background text-foreground shadow-xs'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Quality Slider */}
+                <div className="flex flex-col gap-2 border-t border-border/40 pt-4">
                   <div className="flex justify-between items-center">
                     <span className="text-xs font-bold text-foreground">Compression Quality</span>
                     <span className="text-xs font-mono font-bold text-primary">
@@ -263,8 +307,20 @@ export function ImageCompressorTool() {
                     step="0.05"
                     value={state.quality}
                     onChange={(e) => setQuality(parseFloat(e.target.value))}
-                    className="w-full accent-primary h-1.5 bg-muted rounded-lg cursor-pointer"
+                    disabled={!qualityApplies}
+                    aria-label="Compression quality"
+                    className="w-full accent-primary h-1.5 bg-muted rounded-lg cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   />
+                  {!qualityApplies && (
+                    <p className="text-[11px] text-muted-foreground leading-snug">
+                      PNG is lossless, so quality has no effect. Choose JPEG or WebP to shrink the file further.
+                    </p>
+                  )}
+                  {grewLarger && (
+                    <p className="text-[11px] text-destructive leading-snug">
+                      This output is larger than the original. Lower the quality, resize, or try WebP.
+                    </p>
+                  )}
                 </div>
 
                 {/* Size Dimensions */}
