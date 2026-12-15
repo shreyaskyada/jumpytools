@@ -22,6 +22,7 @@ import ToolCard from "@/components/tools/ToolCard";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { matchesToolSearch } from "@/lib/tool-search";
 import { useFavorites } from "@/hooks/useFavorites";
 
 interface ClientHomeProps {
@@ -168,13 +169,8 @@ export default function ClientHome({ tools, categories }: ClientHomeProps) {
       } else if (activeCategory !== "all" && tool.category !== activeCategory) {
         return false;
       }
-      // 2. Filter by search query
-      const query = searchQuery.toLowerCase();
-      return (
-        tool.title.toLowerCase().includes(query) ||
-        tool.description.toLowerCase().includes(query) ||
-        tool.category.toLowerCase().includes(query)
-      );
+      // 2. Filter by search query (word-based, tolerant of small typos)
+      return matchesToolSearch(tool, searchQuery);
     });
   }, [tools, searchQuery, activeCategory, favorites]);
 

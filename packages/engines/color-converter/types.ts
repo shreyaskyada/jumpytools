@@ -16,3 +16,5 @@ export interface CmykColor {
   y: number;
   k: number;
 }
+
+export type ColorFormat = 'HEX' | 'RGB' | 'HSL' | 'CMYK';

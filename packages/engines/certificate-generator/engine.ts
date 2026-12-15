@@ -1,5 +1,76 @@
 export type TemplateType = 'classic' | 'modern' | 'elegant';
 
+type FontAt = (size: number) => string;
+
+const MIN_FONT_SIZE = 14;
+
+/** Draws a single line, shrinking the font until it fits within maxWidth. */
+function fitText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  font: FontAt,
+  size: number
+) {
+  let current = size;
+  ctx.font = font(current);
+  while (current > MIN_FONT_SIZE && ctx.measureText(text).width > maxWidth) {
+    current -= 2;
+    ctx.font = font(current);
+  }
+  // maxWidth is a final guard for extremely long single words
+  ctx.fillText(text, x, y, maxWidth);
+}
+
+function splitIntoLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/** Draws text over up to `maxLines` lines, shrinking the font if it still does not fit. */
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  font: FontAt,
+  size: number,
+  maxLines = 2
+) {
+  let current = size;
+  ctx.font = font(current);
+  let lines = splitIntoLines(ctx, text, maxWidth);
+  while (current > MIN_FONT_SIZE && lines.length > maxLines) {
+    current -= 2;
+    ctx.font = font(current);
+    lines = splitIntoLines(ctx, text, maxWidth);
+  }
+  const lineHeight = Math.round(current * 1.3);
+  lines.slice(0, maxLines).forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight, maxWidth));
+}
+
+/** Formats a YYYY-MM-DD value as e.g. "16 November 2026", avoiding day/month ambiguity. */
+export function formatCertificateDate(isoDate: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  if (isNaN(date.getTime())) return isoDate;
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
+}
+
 export function drawClassic(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -30,16 +101,14 @@ export function drawClassic(
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#1a365d';
-  ctx.font = 'bold 40px serif';
-  ctx.fillText(displayTitle, width / 2, logoImage ? 220 : 160);
+  fitText(ctx, displayTitle, width / 2, logoImage ? 220 : 160, width - 160, (size) => `bold ${size}px serif`, 40);
 
   ctx.fillStyle = '#64748b';
   ctx.font = '20px sans-serif';
   ctx.fillText('This certificate is proudly presented to', width / 2, logoImage ? 260 : 210);
 
   ctx.fillStyle = '#0f172a';
-  ctx.font = 'italic bold 56px serif';
-  ctx.fillText(recipient || '[Recipient Name]', width / 2, logoImage ? 340 : 290);
+  fitText(ctx, recipient || '[Recipient Name]', width / 2, logoImage ? 340 : 290, width - 160, (size) => `italic bold ${size}px serif`, 56);
 
   ctx.beginPath();
   ctx.moveTo(width / 2 - 250, logoImage ? 360 : 310);
@@ -53,15 +122,13 @@ export function drawClassic(
   ctx.fillText('For successfully completing the program/course:', width / 2, logoImage ? 400 : 360);
 
   ctx.fillStyle = '#1a365d';
-  ctx.font = 'bold 26px sans-serif';
-  ctx.fillText(achievement || '[Achievement]', width / 2, logoImage ? 440 : 400);
+  wrapText(ctx, achievement || '[Achievement]', width / 2, logoImage ? 440 : 400, width - 160, (size) => `bold ${size}px sans-serif`, 26);
 
   ctx.fillStyle = '#334155';
-  ctx.font = 'bold 22px serif';
-  ctx.fillText(organization || '[Organization]', width / 2, height - 80);
+  fitText(ctx, organization || '[Organization]', width / 2, height - 80, width - 160, (size) => `bold ${size}px serif`, 22);
 
   ctx.font = '20px sans-serif';
-  ctx.fillText(date, 250, 520);
+  ctx.fillText(formatCertificateDate(date), 250, 520);
   ctx.beginPath();
   ctx.moveTo(150, 535);
   ctx.lineTo(350, 535);
@@ -99,8 +166,7 @@ export function drawModern(
   } else {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText(organization || '[Organization Name]', 100, 90);
+    fitText(ctx, organization || '[Organization Name]', 100, 90, width - 300, (size) => `bold ${size}px sans-serif`, 24);
   }
 
   ctx.textAlign = 'left';
@@ -115,30 +181,28 @@ export function drawModern(
     line2 = words[1] || '';
   }
 
-  ctx.fillText(line1, 100, 180);
+  ctx.fillText(line1, 100, 180, width - 200);
   ctx.fillStyle = '#2563eb';
-  ctx.fillText(line2, 100, 225);
+  ctx.fillText(line2, 100, 225, width - 200);
 
   ctx.fillStyle = '#64748b';
   ctx.font = '16px sans-serif';
   ctx.fillText('PROUDLY PRESENTED TO:', 100, 290);
 
   ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 48px sans-serif';
-  ctx.fillText(recipient || '[Recipient Name]', 100, 350);
+  fitText(ctx, recipient || '[Recipient Name]', 100, 350, width - 200, (size) => `bold ${size}px sans-serif`, 48);
 
   ctx.fillStyle = '#64748b';
   ctx.font = '16px sans-serif';
   ctx.fillText('FOR SUCCESSFUL COMPLETION OF', 100, 410);
 
   ctx.fillStyle = '#2563eb';
-  ctx.font = 'bold 22px sans-serif';
-  ctx.fillText(achievement || '[Achievement]', 100, 445);
+  wrapText(ctx, achievement || '[Achievement]', 100, 445, width - 200, (size) => `bold ${size}px sans-serif`, 22);
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#334155';
   ctx.font = '20px sans-serif';
-  ctx.fillText(date, 200, 520);
+  ctx.fillText(formatCertificateDate(date), 200, 520);
   ctx.beginPath();
   ctx.moveTo(100, 535);
   ctx.lineTo(300, 535);
@@ -176,8 +240,7 @@ export function drawElegant(
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#1e293b';
-  ctx.font = 'bold 22px serif';
-  ctx.fillText(organization || '[Organization Name]', width / 2, 90);
+  fitText(ctx, organization || '[Organization Name]', width / 2, 90, width - 200, (size) => `bold ${size}px serif`, 22);
 
   if (logoImage) {
     const imgWidth = 60;
@@ -186,28 +249,25 @@ export function drawElegant(
   }
 
   ctx.fillStyle = '#b45309';
-  ctx.font = 'italic 44px serif';
-  ctx.fillText(displayTitle, width / 2, logoImage ? 230 : 170);
+  fitText(ctx, displayTitle, width / 2, logoImage ? 230 : 170, width - 200, (size) => `italic ${size}px serif`, 44);
 
   ctx.fillStyle = '#475569';
   ctx.font = 'italic 22px serif';
   ctx.fillText('is hereby granted to', width / 2, logoImage ? 270 : 220);
 
   ctx.fillStyle = '#1e293b';
-  ctx.font = 'bold 54px serif';
-  ctx.fillText(recipient || '[Recipient Name]', width / 2, logoImage ? 340 : 290);
+  fitText(ctx, recipient || '[Recipient Name]', width / 2, logoImage ? 340 : 290, width - 200, (size) => `bold ${size}px serif`, 54);
 
   ctx.fillStyle = '#475569';
   ctx.font = 'italic 22px serif';
   ctx.fillText('to certify completion of', width / 2, logoImage ? 390 : 350);
 
   ctx.fillStyle = '#b45309';
-  ctx.font = 'bold 26px serif';
-  ctx.fillText(achievement || '[Achievement]', width / 2, logoImage ? 440 : 400);
+  wrapText(ctx, achievement || '[Achievement]', width / 2, logoImage ? 440 : 400, width - 200, (size) => `bold ${size}px serif`, 26);
 
   ctx.fillStyle = '#334155';
   ctx.font = '20px serif';
-  ctx.fillText(date, 250, 520);
+  ctx.fillText(formatCertificateDate(date), 250, 520);
   ctx.beginPath();
   ctx.moveTo(150, 535);
   ctx.lineTo(350, 535);

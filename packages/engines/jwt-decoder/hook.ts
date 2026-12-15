@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducer, useCallback, useEffect, useMemo, useRef } from 'react';
+import { useReducer, useCallback, useEffect, useMemo } from 'react';
 import { JwtDecoderState, JwtDecoderAction } from './types';
 import { parseJwt, verifySignature, generateSampleJWT, base64UrlDecode } from './engine';
 import { signJWT } from '../jwt-generator/engine';
@@ -40,13 +40,22 @@ const initialState: JwtDecoderState = {
 
 function reducer(state: JwtDecoderState, action: JwtDecoderAction): JwtDecoderState {
   switch (action.type) {
-    case 'SET_TOKEN_FROM_ENCODED':
+    case 'SET_TOKEN_FROM_ENCODED': {
+      // Mirror the pasted token into the JSON panels in the same update, without marking the
+      // panels as user-edited, so a pasted token is never re-signed with the entered secret.
+      const parsed = parseJwt(action.payload);
+      const empty = !action.payload.trim();
       return {
         ...state,
         token: action.payload,
+        headerJson: parsed.header ? JSON.stringify(parsed.header, null, 2) : empty ? DEFAULT_HEADER_JSON : state.headerJson,
+        payloadJson: parsed.payload ? JSON.stringify(parsed.payload, null, 2) : empty ? DEFAULT_PAYLOAD_JSON : state.payloadJson,
+        headerJsonError: parsed.header || empty ? null : state.headerJsonError,
+        payloadJsonError: parsed.payload || empty ? null : state.payloadJsonError,
         lastEditedSide: 'encoded',
         verificationResult: { verified: null },
       };
+    }
     case 'SET_TOKEN_FROM_DECODED':
       return {
         ...state,
@@ -67,8 +76,18 @@ function reducer(state: JwtDecoderState, action: JwtDecoderAction): JwtDecoderSt
     case 'SET_SECRET_IS_BASE64':
       return { ...state, secretIsBase64: action.payload, verificationResult: { verified: null } };
     case 'SET_VERIFICATION_RESULT':
+      // Returning the same state lets React skip the re-render when nothing changed
+      if (
+        state.verificationResult.verified === action.payload.verified &&
+        state.verificationResult.error === action.payload.error
+      ) {
+        return state;
+      }
       return { ...state, verificationResult: action.payload };
     case 'SET_TIMER':
+      if (state.timeRemaining === action.payload.timeRemaining && state.tokenStatus === action.payload.status) {
+        return state;
+      }
       return {
         ...state,
         timeRemaining: action.payload.timeRemaining,
@@ -95,8 +114,6 @@ function reducer(state: JwtDecoderState, action: JwtDecoderAction): JwtDecoderSt
 
 export function useJwtDecoder() {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const isApplyingEncoded = useRef(false);
-  const isApplyingDecoded = useRef(false);
 
   // Expose algorithm list
   const algorithms = ALGORITHMS;
@@ -110,34 +127,6 @@ export function useJwtDecoder() {
 
   // Decode the current token into memoized result
   const decoded = useMemo(() => parseJwt(state.token), [state.token]);
-
-  // ── When the encoded token changes (user typed/pasted on left) ──────────────
-  // Sync decoded JSON panels to reflect the new token's content
-  useEffect(() => {
-    if (state.lastEditedSide !== 'encoded') return;
-    if (isApplyingEncoded.current) return;
-
-    isApplyingDecoded.current = true;
-    try {
-      if (decoded.header) {
-        dispatch({ type: 'SET_HEADER_JSON', payload: JSON.stringify(decoded.header, null, 2) });
-        dispatch({ type: 'SET_HEADER_JSON_ERROR', payload: null });
-      } else if (!state.token.trim()) {
-        dispatch({ type: 'SET_HEADER_JSON', payload: DEFAULT_HEADER_JSON });
-        dispatch({ type: 'SET_HEADER_JSON_ERROR', payload: null });
-      }
-      if (decoded.payload) {
-        dispatch({ type: 'SET_PAYLOAD_JSON', payload: JSON.stringify(decoded.payload, null, 2) });
-        dispatch({ type: 'SET_PAYLOAD_JSON_ERROR', payload: null });
-      } else if (!state.token.trim()) {
-        dispatch({ type: 'SET_PAYLOAD_JSON', payload: DEFAULT_PAYLOAD_JSON });
-        dispatch({ type: 'SET_PAYLOAD_JSON_ERROR', payload: null });
-      }
-    } finally {
-      isApplyingDecoded.current = false;
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.token, state.lastEditedSide]);
 
   // ── Handle the user typing in the Header JSON textarea ────────────────────
   const handleHeaderJsonChange = useCallback((val: string) => {
@@ -166,7 +155,6 @@ export function useJwtDecoder() {
   useEffect(() => {
     if (state.lastEditedSide !== 'decoded') return;
     if (state.headerJsonError || state.payloadJsonError) return;
-    if (isApplyingDecoded.current) return;
 
     let active = true;
 
@@ -176,9 +164,7 @@ export function useJwtDecoder() {
         const payloadObj = JSON.parse(state.payloadJson);
         const newToken = await signJWT(headerObj, payloadObj, state.secretOrKey, state.secretIsBase64);
         if (active) {
-          isApplyingEncoded.current = true;
           dispatch({ type: 'SET_TOKEN_FROM_DECODED', payload: newToken });
-          isApplyingEncoded.current = false;
         }
       } catch {
         // Signing error — leave token as-is, don't clear it
@@ -278,38 +264,38 @@ export function useJwtDecoder() {
     }
   }, []);
 
-  // ── Update URL hash for sharing ───────────────────────────────────────────
-  useEffect(() => {
-    if (typeof window === 'undefined' || !state.token.trim()) return;
-    const encoded = encodeURIComponent(state.token);
-    const newHash = `#token=${encoded}`;
-    if (window.location.hash !== newHash) {
-      window.history.replaceState(null, '', newHash);
-    }
-  }, [state.token]);
-
   // ── Expiration countdown ──────────────────────────────────────────────────
+  // Status updates are queued as microtasks rather than dispatched synchronously inside the
+  // effect: while a token is being typed, synchronous dispatches on every keystroke chain
+  // into React's nested-update limit and keystrokes get dropped.
   useEffect(() => {
-    if (decoded.error || !decoded.payload) {
-      dispatch({
-        type: 'SET_TIMER',
-        payload: { timeRemaining: null, status: decoded.error ? 'invalid' : 'no-exp' },
+    let active = true;
+    const setTimer = (timeRemaining: number | null, status: JwtDecoderState['tokenStatus']) => {
+      queueMicrotask(() => {
+        if (active) dispatch({ type: 'SET_TIMER', payload: { timeRemaining, status } });
       });
-      return;
+    };
+
+    if (decoded.error || !decoded.payload) {
+      setTimer(null, decoded.error ? 'invalid' : 'no-exp');
+      return () => { active = false; };
     }
     const exp = decoded.payload.exp;
     if (typeof exp !== 'number') {
-      dispatch({ type: 'SET_TIMER', payload: { timeRemaining: null, status: 'no-exp' } });
-      return;
+      setTimer(null, 'no-exp');
+      return () => { active = false; };
     }
     const updateTimer = () => {
       const now = Math.floor(Date.now() / 1000);
       const diff = exp - now;
-      dispatch({ type: 'SET_TIMER', payload: { timeRemaining: diff, status: diff > 0 ? 'active' : 'expired' } });
+      setTimer(diff, diff > 0 ? 'active' : 'expired');
     };
     updateTimer();
     const interval = setInterval(updateTimer, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
   }, [state.token, decoded.payload, decoded.error]);
 
   // ── Signature verification ─────────────────────────────────────────────────
@@ -317,6 +303,8 @@ export function useJwtDecoder() {
     let active = true;
 
     async function runVerification() {
+      // Yield first so results are dispatched outside the keystroke that triggered this effect
+      await Promise.resolve();
       if (!state.token.trim()) {
         if (active) dispatch({ type: 'SET_VERIFICATION_RESULT', payload: { verified: null } });
         return;

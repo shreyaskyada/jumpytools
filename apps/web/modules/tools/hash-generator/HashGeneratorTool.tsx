@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useHashGenerator, TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, HASH_ALGORITHMS } from '@repo/engines/hash-generator';
+import { useHashGenerator, TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, TOOL_GUIDE, HASH_ALGORITHMS } from '@repo/engines/hash-generator';
 import { ToolLayout } from '@/components/layout/ToolLayout';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -42,6 +42,7 @@ export function HashGeneratorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
         {/* Main Input Card */}
@@ -107,6 +108,7 @@ export function HashGeneratorTool() {
                   type="checkbox"
                   checked={state.options.uppercase}
                   onChange={(e) => setUppercase(e.target.checked)}
+                  aria-label="Uppercase hex output"
                   className="h-4 w-4 rounded border-input text-primary focus:ring-primary cursor-pointer accent-primary"
                 />
                 <span>Uppercase Hex</span>

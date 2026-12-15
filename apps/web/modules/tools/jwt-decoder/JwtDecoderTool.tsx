@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   CLAIM_DESCRIPTIONS,
 } from '@repo/engines/jwt-decoder';
 import { Button } from '@/components/ui/button';
@@ -159,7 +160,7 @@ export function JwtDecoderTool() {
   const tokenParts = state.token.split('.');
 
   return (
-    <ToolLayout metadata={TOOL_METADATA} faqs={TOOL_FAQS} aboutParagraphs={TOOL_ABOUT}>
+    <ToolLayout metadata={TOOL_METADATA} faqs={TOOL_FAQS} aboutParagraphs={TOOL_ABOUT} guide={TOOL_GUIDE}>
       <TooltipProvider>
         <div className="flex flex-col gap-6">
 
@@ -279,6 +280,7 @@ export function JwtDecoderTool() {
                               type="checkbox"
                               checked={state.secretIsBase64}
                               onChange={(e) => setSecretIsBase64(e.target.checked)}
+                              aria-label="Secret is Base64 encoded"
                               className="rounded border-input text-primary focus:ring-ring"
                             />
                             Secret is Base64

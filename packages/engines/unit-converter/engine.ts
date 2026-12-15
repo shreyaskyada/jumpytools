@@ -21,6 +21,12 @@ export function formatConvertedNumber(num: number, precision = 4): string {
     return num.toExponential(precision).replace(/\.?0+e/, 'e');
   }
 
+  // Values too small for the chosen decimal places would round to 0 (1 mm = 0.000001 km);
+  // keep `precision` significant digits instead so the result is never misleadingly zero.
+  if (abs < Math.pow(10, -precision)) {
+    return String(Number(num.toPrecision(Math.max(1, precision))));
+  }
+
   // Round to specified precision to eliminate binary floating point artifacts
   const factor = Math.pow(10, precision);
   const rounded = Math.round(num * factor) / factor;

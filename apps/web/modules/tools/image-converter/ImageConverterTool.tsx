@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   TARGET_FORMATS,
   formatBytes,
 } from '@repo/engines/image-converter';
@@ -75,6 +76,7 @@ export function ImageConverterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
         {!state.hasImage ? (

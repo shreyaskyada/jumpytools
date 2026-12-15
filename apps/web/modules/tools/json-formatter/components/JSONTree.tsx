@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { RawJsonNumber } from "@repo/engines/json-formatter";
 
 interface TreeProps {
   data: unknown;
@@ -30,11 +31,11 @@ export function JSONTree({ data, name, isLast = true, depth = 0 }: TreeProps): R
     );
   }
 
-  if (typeof data === "number") {
+  if (typeof data === "number" || data instanceof RawJsonNumber) {
     return (
       <div className="font-mono text-xs py-0.5" style={{ paddingLeft: `${depth * 16 + 12}px` }}>
         {name && <span className="text-blue-500 dark:text-blue-400 font-semibold">{name}: </span>}
-        <span className="text-amber-600 dark:text-amber-400 font-medium">{data}</span>
+        <span className="text-amber-600 dark:text-amber-400 font-medium">{String(data)}</span>
         {!isLast && <span className="text-muted-foreground">,</span>}
       </div>
     );

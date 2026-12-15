@@ -131,3 +131,20 @@ export function getHourBadgeStyle(hour: number): string {
     return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20';
   }
 }
+
+// Browsers may report legacy IANA names; map them to the current canonical names so the
+// zone matches the picker list and shows the modern city name.
+const LEGACY_TZ_ALIASES: Record<string, string> = {
+  'Asia/Calcutta': 'Asia/Kolkata',
+  'Asia/Saigon': 'Asia/Ho_Chi_Minh',
+  'Asia/Katmandu': 'Asia/Kathmandu',
+  'Asia/Rangoon': 'Asia/Yangon',
+  'Europe/Kiev': 'Europe/Kyiv',
+  'America/Buenos_Aires': 'America/Argentina/Buenos_Aires',
+  'Pacific/Truk': 'Pacific/Chuuk',
+  'Atlantic/Faeroe': 'Atlantic/Faroe',
+};
+
+export function canonicalizeTimeZone(tz: string): string {
+  return LEGACY_TZ_ALIASES[tz] ?? tz;
+}

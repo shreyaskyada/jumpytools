@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   toUpperCase,
   toLowerCase,
   toTitleCase,
@@ -96,6 +97,7 @@ export function CaseConverterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
         {/* Main Workspace Area (Textarea left, Y-axis KPI tiles right) */}

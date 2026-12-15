@@ -6,6 +6,8 @@ import { SITE_URL } from '@/config/site';
 export const metadata: Metadata = {
   title: `${TOOL_METADATA.title} Online - Free & Instant | Jumpytools`,
   description: TOOL_METADATA.description,
+  // Entertainment page: kept out of search results so it does not dilute the site's content quality.
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${SITE_URL}/tools/${TOOL_METADATA.slug}`,
   },

@@ -1,6 +1,6 @@
 export const TOOL_METADATA = {
   title: 'JWT Token Decoder & Verifier',
-  description: 'Decode, inspect, and verify JSON Web Tokens (JWT) & bearer security tokens client-side. Parse headers, payload claims, and verify signatures for HS256, RS256, and ES256.',
+  description: 'Decode and verify JSON Web Tokens client-side. Inspect header and payload claims, check expiry, and verify HS256, RS256 and ES256 signatures.',
   slug: 'jwt-decoder',
   category: 'developer-tools',
   fullWidth: true,
@@ -111,4 +111,43 @@ export const CLAIM_DESCRIPTIONS: Record<string, string> = {
   admin: 'Admin: Indicates if the user has administrative privileges.',
   scope: 'Scope: List of OAuth scopes granted to the token.',
   scp: 'Scope: Shortened notation for OAuth scopes.',
+};
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Paste the token into Encoded JWT Token, without the \"Bearer \" prefix, or choose a demo token from Load Demo Token.",
+    "Read the decoded Header and Payload. The Claims Breakdown table explains each standard claim such as exp, iat and aud.",
+    "Check Token Expiry Status to see whether the token has expired and how long ago.",
+    "To verify the signature, enter the HMAC secret (tick \"Secret is Base64\" if it is encoded) or paste the PEM public key for RS256 or ES256."
+  ],
+  "examples": [
+    {
+      "title": "Decode a standard HS256 token",
+      "input": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+      "output": "Header:  { \"alg\": \"HS256\", \"typ\": \"JWT\" }\nPayload: { \"sub\": \"1234567890\", \"name\": \"John Doe\", \"iat\": 1516239022 }",
+      "explanation": "The payload is only Base64URL-encoded, not encrypted, so anyone who has the token can read it. iat 1516239022 is 18 January 2018, 01:30:22 UTC."
+    },
+    {
+      "title": "Verify that token's signature",
+      "input": "Same token · HMAC secret: your-256-bit-secret",
+      "output": "Signature Verified",
+      "explanation": "The same secret that signed the token produces the same HMAC-SHA256 signature. Change one character of the secret and verification fails."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "\"Invalid token structure\" right after pasting",
+      "fix": "Remove the \"Bearer \" prefix, surrounding quotes and line breaks. A signed JWT has exactly three parts separated by two dots. Five parts means an encrypted JWE, which cannot be decoded without the key."
+    },
+    {
+      "problem": "Invalid Signature with the correct secret",
+      "fix": "Check whether the secret is stored Base64-encoded (tick \"Secret is Base64\"), and look for a trailing newline copied from a file or environment variable."
+    },
+    {
+      "problem": "Your server says the token expired, but here it looks valid",
+      "fix": "Compare the server clock with real time. A few seconds of clock skew can fail exp or nbf checks, so allow 30 to 60 seconds of tolerance in your verifier."
+    }
+  ]
 };

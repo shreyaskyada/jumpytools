@@ -6,7 +6,9 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   PercentageMode,
+  getZeroDivisorMessage,
 } from '@repo/engines/percentage-calculator';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -30,6 +32,12 @@ export function PercentageCalculatorTool() {
     setAddSubtractY,
     setAddSubtractOp,
   } = usePercentageCalculator();
+
+  const activeInputs =
+    state.activeMode === 'change' ? state.change : state.activeMode === 'ratio' ? state.ratio : state.activeMode === 'total' ? state.total : null;
+  const zeroDivisorMessage = activeInputs
+    ? getZeroDivisorMessage(state.activeMode, activeInputs.x, activeInputs.y)
+    : null;
 
   // Helper to render the active mode description
   const getActiveResult = () => {
@@ -86,6 +94,7 @@ export function PercentageCalculatorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
@@ -360,10 +369,21 @@ export function PercentageCalculatorTool() {
               <div className="w-16 h-16 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500 mb-4 animate-pulse">
                 <Percent className="h-8 w-8" />
               </div>
-              <h4 className="text-base font-bold text-foreground">Ready to Calculate</h4>
-              <p className="text-sm text-muted-foreground mt-2 max-w-[240px] leading-relaxed">
-                Choose a calculation mode and enter parameters on the left to see results.
-              </p>
+              {zeroDivisorMessage ? (
+                <>
+                  <h4 className="text-base font-bold text-foreground">Cannot Divide by Zero</h4>
+                  <p role="alert" className="text-sm text-destructive mt-2 max-w-[260px] leading-relaxed">
+                    {zeroDivisorMessage}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h4 className="text-base font-bold text-foreground">Ready to Calculate</h4>
+                  <p className="text-sm text-muted-foreground mt-2 max-w-[240px] leading-relaxed">
+                    Choose a calculation mode and enter parameters on the left to see results.
+                  </p>
+                </>
+              )}
             </Card>
           )}
         </div>

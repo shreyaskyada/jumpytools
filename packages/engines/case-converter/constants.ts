@@ -9,7 +9,7 @@ export const TOOL_METADATA = {
   title: 'Case Converter',
   description: 'Instantly convert text cases between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, PascalCase, and execute document cleanups.',
   slug: 'case-converter',
-  category: 'developer-tools',
+  category: 'text-content',
   fullWidth: true,
 };
 
@@ -51,3 +51,48 @@ export const TOOL_FAQS = [
     answer: 'Yes. Only the tags themselves, such as <p> and <strong>, are removed; the text between them stays. Check the result for leftover entities like &amp;nbsp; if the source was complex HTML.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Paste text into the Input Text Workspace, or click Load Sample.",
+    "Click a conversion: UPPERCASE, lowercase, Title Case, Sentence case, or a programming case such as camelCase, PascalCase, snake_case or kebab-case.",
+    "Use Text Cleanups to remove duplicate or empty lines, collapse extra spaces or strip HTML tags.",
+    "Click Copy to copy the result. Each line is converted separately, so you can convert a whole list at once."
+  ],
+  "examples": [
+    {
+      "title": "Variable names from a phrase",
+      "input": "user first name",
+      "output": "camelCase: userFirstName\nPascalCase: UserFirstName\nsnake_case: user_first_name\nkebab-case: user-first-name",
+      "explanation": "Useful when turning labels or database columns into identifiers for JavaScript, C#, Python or CSS."
+    },
+    {
+      "title": "Acronyms are split sensibly",
+      "input": "getHTTPResponse",
+      "output": "snake_case: get_http_response",
+      "explanation": "The converter detects the boundary between an acronym and the next word, so HTTP stays together instead of becoming h_t_t_p."
+    },
+    {
+      "title": "Fix text typed with Caps Lock on",
+      "input": "THIS IS LOUD. so is this.",
+      "output": "Sentence case: This is loud. So is this.",
+      "explanation": "Sentence case lowercases everything, then capitalises the first letter of each sentence."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Title Case capitalises every word",
+      "fix": "This tool capitalises each word. Style guides such as AP and Chicago keep short words (a, of, the) lowercase in the middle of a title, so adjust those by hand for published headlines."
+    },
+    {
+      "problem": "Proper nouns lose their capitals in Sentence case",
+      "fix": "Sentence case cannot know that \"london\" or \"iPhone\" are names. Re-capitalise names and brands after converting."
+    },
+    {
+      "problem": "Converted identifiers clash with existing code",
+      "fix": "Different languages have different conventions (camelCase in JavaScript, snake_case in Python, PascalCase for C# types). Convert to the convention of the codebase you are editing."
+    }
+  ]
+};

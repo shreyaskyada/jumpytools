@@ -1,8 +1,10 @@
 import { FlamesResult, FlamesLetter } from './types';
 
 export function calculateFlames(name1: string, name2: string): FlamesResult {
-  const n1 = name1.toLowerCase().replace(/[^a-z]/g, '');
-  const n2 = name2.toLowerCase().replace(/[^a-z]/g, '');
+  // Keep letters from any script; drop spaces, hyphens, apostrophes and other punctuation.
+  // Accents are compared as typed, so "é" and "e" count as different letters.
+  const n1 = name1.toLowerCase().replace(/[^\p{L}\p{M}]/gu, '');
+  const n2 = name2.toLowerCase().replace(/[^\p{L}\p{M}]/gu, '');
 
   if (!n1 || !n2) {
     return {
@@ -15,8 +17,8 @@ export function calculateFlames(name1: string, name2: string): FlamesResult {
     };
   }
 
-  const arr1 = n1.split('');
-  const arr2 = n2.split('');
+  const arr1 = Array.from(n1);
+  const arr2 = Array.from(n2);
 
   // Cancel out common characters
   for (let i = 0; i < arr1.length; i++) {

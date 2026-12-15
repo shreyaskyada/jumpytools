@@ -66,6 +66,8 @@ export function DeluluMeterTool() {
                   value={state.statement}
                   onChange={(e) => setStatement(e.target.value)}
                   placeholder="e.g. He smiled at me once, we are basically married"
+                  maxLength={500}
+                  aria-label="Your scenario or thought"
                   className="w-full h-11 px-3 text-sm"
                 />
                 {state.errors.statement && (

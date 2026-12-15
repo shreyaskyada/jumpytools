@@ -99,3 +99,42 @@ export const TOOL_ABOUT = [
   'Zero-Server Privacy Guarantee:',
   'When generating hashes for proprietary source code, confidential environment variables, or private API tokens, privacy is non-negotiable. Traditional online hashing websites transmit your text to server backends where inputs can be snooped, logged, or intercepted. The Jumpytools Hash Generator operates with a zero-server architecture. All mathematical hashing routines run entirely in-memory within your local browser or mobile application runtime. Your data never touches a network cable.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Type or paste text into Text Input, or click Sample.",
+    "MD5, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512 hashes are computed instantly, side by side.",
+    "Switch the output between Hex and Base64, and tick Uppercase Hex if the system you compare with uses capital letters.",
+    "Copy one hash, or use Copy All Hashes to copy every result."
+  ],
+  "examples": [
+    {
+      "title": "The hashes of \"hello\"",
+      "input": "hello",
+      "output": "MD5:     5d41402abc4b2a76b9719d911017c592\nSHA-1:   aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d\nSHA-256: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "explanation": "Hashes are deterministic: these values are the same in every correct implementation, in any language."
+    },
+    {
+      "title": "One capital letter changes everything",
+      "input": "Hello",
+      "output": "SHA-256: 185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969",
+      "explanation": "This is the avalanche effect. A tiny change to the input produces a completely different hash."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Your hash does not match the command line",
+      "fix": "echo \"hello\" adds a newline, so you hash \"hello\\n\". Use echo -n or printf to hash the bare text, and check for Windows \\r\\n line endings."
+    },
+    {
+      "problem": "Using MD5 or SHA-1 for security",
+      "fix": "Both have practical collision attacks. Use SHA-256 or stronger for signatures and integrity checks, and keep MD5 for non-security checksums only."
+    },
+    {
+      "problem": "Storing passwords as SHA-256 hashes",
+      "fix": "Fast hashes let attackers test billions of guesses per second. Store passwords with Argon2id, scrypt or bcrypt, which are deliberately slow and salted."
+    }
+  ]
+};

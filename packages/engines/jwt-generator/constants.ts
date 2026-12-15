@@ -139,3 +139,42 @@ export const TOOL_ABOUT = [
   'Generate a token with the same secret or key your backend uses in development, then call a protected endpoint to confirm authentication works. Change a single claim, such as a role or a user ID, to test authorization rules. Create a token that expired a minute ago to check that expiry is enforced, and sign one with the wrong secret to make sure the signature check fails. Paste any token into the JWT Decoder to inspect it.',
   'Keep real production secrets and private keys out of testing tools whenever possible. Use dedicated development keys, and rotate any key that may have been exposed.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Choose a signing algorithm: HS256/384/512 with a shared secret, or RS, PS or ES with the private key shown in Signing Configuration.",
+    "Fill in the Payload Claim Builder (Subject, Issuer, Audience, Expiration Lifetime) or edit the Payload JSON directly.",
+    "Enter the HMAC secret or private key. The token is regenerated as you type.",
+    "Copy the Generated Token, or click Verify in JWT Decoder to check it straight away."
+  ],
+  "examples": [
+    {
+      "title": "A short-lived test token for an API",
+      "input": "Algorithm HS256 · sub: user_42 · aud: https://api.example.com · Expiration Lifetime: 1 hour",
+      "output": "Payload: { \"sub\": \"user_42\", \"aud\": \"https://api.example.com\", \"iat\": <now>, \"exp\": <now + 3600> }",
+      "explanation": "iat and exp are written in seconds, as the JWT specification requires, so the token expires exactly one hour after it was created."
+    },
+    {
+      "title": "Asymmetric signing for multiple services",
+      "input": "Algorithm RS256 · private key in Signing Configuration",
+      "output": "A token any service can verify with the matching public key",
+      "explanation": "Only the issuer holds the private key. Other services verify with the public key and cannot create new tokens."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Your server rejects the token with \"invalid algorithm\"",
+      "fix": "The server only accepts the algorithms in its allow-list. A server configured for RS256 will reject an HS256 token. Match the algorithm to the server's configuration."
+    },
+    {
+      "problem": "The token never expires, or is rejected immediately",
+      "fix": "exp must be a Unix timestamp in seconds, not milliseconds. Use the Expiration Lifetime option rather than typing Date.now() values by hand."
+    },
+    {
+      "problem": "Using the built-in sample keys in production",
+      "fix": "The sample RSA and EC keys are public test keys. Generate your own key pair for anything real, and never paste production private keys into any website."
+    }
+  ]
+};

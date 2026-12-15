@@ -1,27 +1,41 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { TimestampConverterState, EpochDetails, DateToEpochDetails } from './types';
-import { getRelativeTime, getLocalDateTimeString } from './engine';
+import { TimestampConverterState, EpochDetails, DateToEpochDetails, TimestampUnitMode } from './types';
+import { getRelativeTime, getLocalDateTimeString, detectTimestampUnit, timestampToMs, UNIT_LABELS } from './engine';
 
 export function useTimestampConverter() {
   const [state, setState] = useState<TimestampConverterState>({
-    currentUnix: Math.floor(Date.now() / 1000),
-    currentMs: Date.now(),
+    // Time-dependent values are filled in after mount; computing them during render
+    // would differ between the server and the browser and break hydration.
+    currentUnix: 0,
+    currentMs: 0,
     isClockRunning: true,
     copiedClockSec: false,
     copiedClockMs: false,
 
-    epochInput: Math.floor(Date.now() / 1000).toString(),
+    epochInput: '',
     unitMode: 'auto',
     copiedField: null,
 
-    dateInput: getLocalDateTimeString(),
+    dateInput: '',
     dateTz: 'local',
     dateMsOffset: 0,
     copiedEpochSec: false,
     copiedEpochMs: false,
   });
+
+  // Initialise time-based fields on the client only
+  useEffect(() => {
+    const now = Date.now();
+    setState((prev) => ({
+      ...prev,
+      currentUnix: Math.floor(now / 1000),
+      currentMs: now,
+      epochInput: prev.epochInput || Math.floor(now / 1000).toString(),
+      dateInput: prev.dateInput || getLocalDateTimeString(),
+    }));
+  }, []);
 
   // Clock ticking side effect
   useEffect(() => {
@@ -81,7 +95,7 @@ export function useTimestampConverter() {
     setState((prev) => ({ ...prev, epochInput: val }));
   }, []);
 
-  const setUnitMode = useCallback((val: 'auto' | 'seconds' | 'ms') => {
+  const setUnitMode = useCallback((val: TimestampUnitMode) => {
     setState((prev) => ({ ...prev, unitMode: val }));
   }, []);
 
@@ -129,16 +143,8 @@ export function useTimestampConverter() {
       return { error: 'Invalid timestamp: Not a number.' };
     }
 
-    let isMs = false;
-    if (state.unitMode === 'ms') {
-      isMs = true;
-    } else if (state.unitMode === 'seconds') {
-      isMs = false;
-    } else {
-      isMs = rawVal.length >= 12 || numVal > 30000000000;
-    }
-
-    const finalMs = isMs ? numVal : numVal * 1000;
+    const unit = state.unitMode === 'auto' ? detectTimestampUnit(numVal) : state.unitMode;
+    const finalMs = timestampToMs(numVal, unit);
     const dateObj = new Date(finalMs);
 
     if (isNaN(dateObj.getTime())) {
@@ -157,7 +163,7 @@ export function useTimestampConverter() {
     });
 
     return {
-      detectedUnit: isMs ? 'Milliseconds' : 'Seconds',
+      detectedUnit: UNIT_LABELS[unit] as EpochDetails['detectedUnit'],
       localStr: localFormatter.format(dateObj),
       utcStr: utcFormatter.format(dateObj),
       isoStr: dateObj.toISOString(),

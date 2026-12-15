@@ -59,3 +59,42 @@ export const TOOL_ABOUT = [
   'Where not to use it:',
   'The wheel uses the browser\'s standard random number generator. It is fair for classroom and social use, but it is not an audited system. For prize draws with legal requirements, lotteries, or anything involving money, use a certified draw service and keep records of the process.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Type or paste the names into Enter Names (one per line). Each name gets its own colored slice.",
+    "Click SPIN in the centre of the wheel to start it (you need at least two names).",
+    "Wait for the wheel to stop. The winner is announced in a pop-up.",
+    "Click Spin Again for another round, or edit the list to remove the winner first."
+  ],
+  "examples": [
+    {
+      "title": "Pick a presenter for stand-up (sample)",
+      "input": "Alice\nBob\nCharlie\nDavid\nEve",
+      "output": "We Have a Winner! Charlie",
+      "explanation": "Each of the five names has an equal 20% chance, because every slice is the same size."
+    },
+    {
+      "title": "Give one option better odds",
+      "input": "Pizza\nPizza\nSushi\nTacos",
+      "output": "Pizza has a 50% chance; Sushi and Tacos 25% each",
+      "explanation": "Adding a name twice gives it two slices. This is a simple way to weight the draw openly."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The same person keeps winning",
+      "fix": "Each spin is independent, so repeat winners are normal. Remove the winner from the list before spinning again if everyone should get a turn."
+    },
+    {
+      "problem": "Long names are hard to read on the wheel",
+      "fix": "Use first names or short labels. With many entries the slices get thin, so a list of 30 names or fewer is easiest to read."
+    },
+    {
+      "problem": "Using the wheel for a draw with legal requirements",
+      "fix": "The wheel uses the browser's standard random generator and is meant for classrooms, teams and games, not regulated prize draws."
+    }
+  ]
+};

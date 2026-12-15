@@ -13,14 +13,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT } from '@repo/engines/uuid-generator';
+import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, TOOL_GUIDE } from '@repo/engines/uuid-generator';
 import { ToolLayout } from '@/components/layout/ToolLayout';
 
 export function UuidGeneratorTool() {
   const {
     state,
     setVersion,
-    setQuantity,
+    setQuantityInput,
     setUppercase,
     setHyphens,
     generate,
@@ -58,6 +58,7 @@ export function UuidGeneratorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         
@@ -102,10 +103,18 @@ export function UuidGeneratorTool() {
               type="number"
               min={1}
               max={100}
-              value={state.options.quantity}
-              onChange={(e) => setQuantity(parseInt(e.target.value, 10) || 1)}
+              step={1}
+              value={state.quantityInput}
+              onChange={(e) => setQuantityInput(e.target.value)}
+              aria-invalid={!!state.quantityError}
+              aria-describedby={state.quantityError ? 'quantity-error' : undefined}
               className="h-9.5 focus-visible:ring-primary shadow-sm"
             />
+            {state.quantityError && (
+              <p id="quantity-error" className="text-[11px] text-destructive">
+                {state.quantityError}
+              </p>
+            )}
           </div>
 
           {/* Formatting switches */}
@@ -124,6 +133,7 @@ export function UuidGeneratorTool() {
                 type="checkbox"
                 checked={state.options.uppercase}
                 onChange={(e) => setUppercase(e.target.checked)}
+                aria-label="Uppercase"
                 className="h-4.5 w-4.5 rounded border-input text-primary focus:ring-primary cursor-pointer accent-primary"
               />
             </label>
@@ -138,13 +148,14 @@ export function UuidGeneratorTool() {
                 type="checkbox"
                 checked={state.options.hyphens}
                 onChange={(e) => setHyphens(e.target.checked)}
+                aria-label="Include hyphens"
                 className="h-4.5 w-4.5 rounded border-input text-primary focus:ring-primary cursor-pointer accent-primary"
               />
             </label>
           </div>
 
           {/* Generate Trigger */}
-          <Button onClick={generate} size="lg" className="w-full cursor-pointer mt-2 font-semibold shadow-md active:scale-98 transition-transform">
+          <Button onClick={generate} disabled={!!state.quantityError} size="lg" className="w-full cursor-pointer mt-2 font-semibold shadow-md active:scale-98 transition-transform">
             <Zap className="mr-2 h-4 w-4 fill-current text-amber-400" />
             Generate UUIDs
           </Button>

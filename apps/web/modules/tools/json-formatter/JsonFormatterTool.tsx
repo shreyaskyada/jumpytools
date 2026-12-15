@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { JSONTree } from './components/JSONTree';
-import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, parseJsonError } from '@repo/engines/json-formatter';
+import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, TOOL_GUIDE, parseJsonError } from '@repo/engines/json-formatter';
 import { ToolLayout } from '@/components/layout/ToolLayout';
 
 export function JsonFormatterTool() {
@@ -111,6 +111,7 @@ export function JsonFormatterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
         {/* Top Configuration bar */}

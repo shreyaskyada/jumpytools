@@ -15,6 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const pageUrl = `${SITE_URL}/category/${category.id}`;
   const categoryTools = tools.filter((t) => t.category === slug);
+  // A category whose tools are all hidden from search (e.g. fun-games) is hidden too.
+  const indexable = categoryTools.some((t) => !t.noindex);
   const toolNames = categoryTools.map((t) => t.title).join(", ");
   const description = `${category.description} Includes ${categoryTools.length} free tools: ${toolNames}. 100% client-side, no data leaves your browser.`;
 
@@ -38,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
     },
     robots: {
-      index: true,
+      index: indexable,
       follow: true,
       "max-snippet": -1,
       "max-image-preview": "large" as const,

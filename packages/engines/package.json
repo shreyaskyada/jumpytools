@@ -12,16 +12,18 @@
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "@types/canvas-confetti": "^1.6.4",
+    "@types/diff": "^8.0.0",
     "@types/node": "^22.15.3",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
-    "@types/diff": "^8.0.0",
-    "@types/qrcode": "^1.5.5",
-    "@types/canvas-confetti": "^1.6.4",
     "eslint": "^9.39.1",
     "typescript": "5.9.2"
   },
   "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
+    "@repo/services": "workspace:^",
     "diff": "^9.0.0",
     "heic2any": "^0.0.4",
     "marked": "^15.0.0",

@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
 } from '@repo/engines/timestamp-converter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -64,6 +65,7 @@ export function TimestampConverterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
         {/* Real-time Ticking Clock Card */}
@@ -78,10 +80,10 @@ export function TimestampConverterTool() {
                   Live Unix Epoch Clock
                 </p>
                 <div className="flex flex-wrap items-center gap-2 mt-0.5">
-                  <span className="font-mono text-base font-bold text-foreground">{state.currentUnix}</span>
+                  <span className="font-mono text-base font-bold text-foreground">{state.currentUnix || "—"}</span>
                   <span className="text-[10px] font-mono text-muted-foreground font-semibold">seconds</span>
                   <span className="text-muted-foreground">/</span>
-                  <span className="font-mono text-base font-bold text-foreground">{state.currentMs}</span>
+                  <span className="font-mono text-base font-bold text-foreground">{state.currentMs || "—"}</span>
                   <span className="text-[10px] font-mono text-muted-foreground font-semibold">milliseconds</span>
                 </div>
               </div>
@@ -166,6 +168,8 @@ export function TimestampConverterTool() {
                         {state.unitMode === 'auto' && 'Auto-Detect Unit'}
                         {state.unitMode === 'seconds' && 'Seconds (10 digits)'}
                         {state.unitMode === 'ms' && 'Milliseconds (13 digits)'}
+                        {state.unitMode === 'us' && 'Microseconds (16 digits)'}
+                        {state.unitMode === 'ns' && 'Nanoseconds (19 digits)'}
                       </span>
                       <ChevronDown className="h-3.5 w-3.5 opacity-50 ml-1 shrink-0" />
                     </DropdownMenuTrigger>
@@ -173,6 +177,8 @@ export function TimestampConverterTool() {
                       <DropdownMenuItem onClick={() => setUnitMode('auto')}>Auto-Detect Unit</DropdownMenuItem>
                       <DropdownMenuItem onClick={() => setUnitMode('seconds')}>Seconds (10 digits)</DropdownMenuItem>
                       <DropdownMenuItem onClick={() => setUnitMode('ms')}>Milliseconds (13 digits)</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setUnitMode('us')}>Microseconds (16 digits)</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setUnitMode('ns')}>Nanoseconds (19 digits)</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>

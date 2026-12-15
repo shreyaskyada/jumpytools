@@ -68,3 +68,42 @@ export const TOOL_FAQS = [
     answer: 'Our editor processes everything in transient state memory. To ensure total privacy, drafts are not saved to remote cloud databases. Please make sure to copy and save your text locally before closing or refreshing the tab.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Write Markdown in the left pane, or click Load Sample to see the supported syntax.",
+    "Watch the Live Preview on the right update as you type.",
+    "Use GitHub-flavored extras such as tables, task lists, fenced code blocks and strikethrough.",
+    "Click Copy Markdown to keep the source, or Copy HTML to paste the rendered markup into a CMS or email template."
+  ],
+  "examples": [
+    {
+      "title": "Headings, emphasis, lists and tables",
+      "input": "# Title\n\n**Bold** and `code`\n\n- one\n- two\n\n| A | B |\n|---|---|\n| 1 | 2 |",
+      "output": "<h1>Title</h1>\n<p><strong>Bold</strong> and <code>code</code></p>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<table>…</table>",
+      "explanation": "Copy HTML gives you this markup, ready to paste anywhere that accepts HTML."
+    },
+    {
+      "title": "Unsafe HTML is removed from the preview",
+      "input": "<script>alert(1)</script>[x](javascript:alert(1))",
+      "output": "[x](javascript:alert(1))",
+      "explanation": "Script tags are stripped and javascript: links are not turned into links, so pasted content cannot run code in the preview."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "A line break does not appear in the preview",
+      "fix": "In Markdown a single line break joins lines into one paragraph. Leave a blank line between paragraphs, or end a line with two spaces for a line break."
+    },
+    {
+      "problem": "A list or code block renders as plain text",
+      "fix": "Put a blank line before lists and fenced code blocks, and use consistent indentation (2 or 4 spaces) for nested items."
+    },
+    {
+      "problem": "The output looks different on GitHub or in your CMS",
+      "fix": "Markdown flavours differ in tables, task lists and HTML handling. This editor follows GitHub-flavored Markdown; check your target platform's documentation."
+    }
+  ]
+};

@@ -67,8 +67,10 @@ export const generateLoremText = (
         words.push(randomWord);
       }
     }
-    if (startWithLorem && count >= 5) {
-      words.splice(0, 5, 'lorem', 'ipsum', 'dolor', 'sit', 'amet');
+    if (startWithLorem) {
+      // Use as much of the classic opening as fits, so even 1–4 words start with "Lorem"
+      const opening = ['lorem', 'ipsum', 'dolor', 'sit', 'amet'].slice(0, Math.min(5, words.length));
+      words.splice(0, opening.length, ...opening);
     }
     result = words.join(' ');
     result = result.charAt(0).toUpperCase() + result.slice(1);

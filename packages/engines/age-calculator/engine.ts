@@ -102,3 +102,15 @@ export function calculateAge(birthDate: Date, targetDate: Date): AgeResult {
     },
   };
 }
+
+export function pluralize(count: number, word: string): string {
+  return `${count} ${word}${count === 1 ? '' : 's'}`;
+}
+
+/** Human wording for the time left until the next birthday, e.g. "In 1 month and 16 days". */
+export function formatBirthdayCountdown(months: number, days: number): string {
+  if (months === 0 && days === 0) return 'Today! Happy birthday 🎉';
+  if (months === 0) return `In ${pluralize(days, 'day')}`;
+  if (days === 0) return `In ${pluralize(months, 'month')}`;
+  return `In ${pluralize(months, 'month')} and ${pluralize(days, 'day')}`;
+}

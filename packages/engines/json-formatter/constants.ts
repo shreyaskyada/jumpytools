@@ -50,3 +50,48 @@ export const TOOL_ABOUT = [
   'Security is critical when dealing with sensitive application configurations, environment variables, or user payloads. Many online formatters transmit your data to remote cloud servers to perform formatting, exposing you to data leaks. Our Jumpytools JSON Formatter operates entirely client-side. The parsing, sorting, and formatting occur inside your local browser tab, ensuring your proprietary configurations and sensitive keys never leave your machine.',
 ];
 
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Paste your JSON into the Input JSON box, or click Load Sample to try it with example data.",
+    "Click Prettify JSON to indent it, or Minify JSON to strip every unnecessary space for production.",
+    "Choose 2 spaces, 4 spaces or tabs under Indent Size to match your project's style.",
+    "If the JSON is invalid, read the error under the editor: it gives the line and column where parsing stopped.",
+    "Switch to Tree View to expand and collapse nested objects, then use Copy Output to copy the result."
+  ],
+  "examples": [
+    {
+      "title": "Prettify a minified API response",
+      "input": "{\"name\":\"Ada\",\"langs\":[\"en\",\"fr\"],\"active\":true}",
+      "output": "{\n  \"name\": \"Ada\",\n  \"langs\": [\n    \"en\",\n    \"fr\"\n  ],\n  \"active\": true\n}",
+      "explanation": "Each nesting level is indented by 2 spaces, which makes the structure of the array obvious."
+    },
+    {
+      "title": "Find a trailing comma",
+      "input": "{\"a\":1,}",
+      "output": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)",
+      "explanation": "The parser expected another key after the comma. Delete the comma before the closing brace to fix it."
+    },
+    {
+      "title": "Catch a duplicate key",
+      "input": "{\"role\":\"user\",\"role\":\"admin\"}",
+      "output": "Duplicate key \"role\" found",
+      "explanation": "JSON.parse would silently keep \"admin\". The formatter flags it because different systems may pick different values."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "\"Expected double-quoted property name\"",
+      "fix": "Either a key is not wrapped in double quotes ({name: 1} or {'name': 1}) or there is a trailing comma before } or ]. Quote every key with double quotes and remove the trailing comma."
+    },
+    {
+      "problem": "Comments make the JSON invalid",
+      "fix": "JSON has no comment syntax. Remove // and /* */ comments, or keep the file as JSONC/JSON5 if the program that reads it supports those formats."
+    },
+    {
+      "problem": "Large IDs change their last digits in other tools",
+      "fix": "JavaScript numbers lose precision above 9,007,199,254,740,991. This formatter keeps the original digits, but your application may not. Send large IDs as strings."
+    }
+  ]
+};

@@ -3,7 +3,7 @@ import { PercentageCalculatorState } from './types';
 export const TOOL_METADATA = {
   title: 'Percentage Calculator',
   description:
-    'Free online Percentage Calculator to calculate percentage values, percentage ratios, percentage increases/decreases, and add or subtract percentages instantly. Results update instantly as you type.',
+    'Calculate percentages, ratios, percentage increase or decrease, and add or subtract a percent. Free, instant and private, with results that update as you type.',
   slug: 'percentage-calculator',
   category: 'math-calc',
 };
@@ -80,4 +80,49 @@ export const INITIAL_STATE: PercentageCalculatorState = {
     op: 'add',
     result: 115,
   },
+};
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Pick the mode that matches your question: Pct of Value, Ratio %, Change %, Total Value or Add/Sub %.",
+    "Enter the two numbers. The labels show what each field means, for example \"Starting Value (X)\".",
+    "Read the result as you type. Change % also tells you whether it is an increase or a decrease.",
+    "Switch modes to check a result the other way round, for example confirm a reverse calculation with Pct of Value."
+  ],
+  "examples": [
+    {
+      "title": "What is 18% of 250?",
+      "input": "Pct of Value · X = 18 · Y = 250",
+      "output": "45",
+      "explanation": "0.18 × 250 = 45. Switch to Ratio % with 45 and 250 to get 18% back."
+    },
+    {
+      "title": "Price change from 80 to 100",
+      "input": "Change % · Starting Value 80 · Final Value 100",
+      "output": "25% · Percentage Increase",
+      "explanation": "The change is measured from the starting value: 20 ÷ 80 = 25%. Going from 100 back to 80 is a 20% decrease."
+    },
+    {
+      "title": "Original price before a 25% discount",
+      "input": "Total Value · 60 is 75% of what?",
+      "output": "80",
+      "explanation": "After a 25% discount you pay 75% of the original, so 60 ÷ 0.75 = 80. Adding 25% to 60 (giving 75) is a common mistake."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Removing VAT by subtracting the percentage",
+      "fix": "120 including 20% VAT is not 120 − 20% = 96. Use Total Value: 120 is 120% of 100, so the price before tax is 100."
+    },
+    {
+      "problem": "A 10% rise then a 10% fall does not return to the start",
+      "fix": "The fall is applied to the larger number: 100 → 110 → 99. Successive percentages multiply, they do not cancel."
+    },
+    {
+      "problem": "\"Cannot Divide by Zero\" in Change %",
+      "fix": "Percentage change is measured relative to the starting value, so a change from 0 is undefined. Report the absolute change instead."
+    }
+  ]
 };

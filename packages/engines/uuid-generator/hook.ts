@@ -4,6 +4,7 @@ import { useReducer, useCallback } from 'react';
 import { UuidGeneratorState, UuidGeneratorAction, UuidVersion } from './types';
 import { DEFAULT_QUANTITY } from './constants';
 import { generateUuids } from './engine';
+import { validateQuantity } from './validators';
 
 const initialState: UuidGeneratorState = {
   options: {
@@ -12,6 +13,8 @@ const initialState: UuidGeneratorState = {
     uppercase: false,
     hyphens: true,
   },
+  quantityInput: String(DEFAULT_QUANTITY),
+  quantityError: null,
   uuids: [],
 };
 
@@ -32,7 +35,19 @@ function reducer(state: UuidGeneratorState, action: UuidGeneratorAction): UuidGe
           ...state.options,
           quantity: action.payload,
         },
+        quantityInput: String(action.payload),
+        quantityError: validateQuantity(String(action.payload)),
       };
+    case 'SET_QUANTITY_INPUT': {
+      const error = validateQuantity(action.payload);
+      return {
+        ...state,
+        quantityInput: action.payload,
+        quantityError: error,
+        // Only a valid entry changes the quantity used for generation.
+        options: error ? state.options : { ...state.options, quantity: Number(action.payload.trim()) },
+      };
+    }
     case 'SET_UPPERCASE':
       return {
         ...state,
@@ -50,6 +65,7 @@ function reducer(state: UuidGeneratorState, action: UuidGeneratorAction): UuidGe
         },
       };
     case 'GENERATE':
+      if (state.quantityError) return state;
       return {
         ...state,
         uuids: generateUuids(state.options),
@@ -75,6 +91,10 @@ export function useUuidGenerator() {
     dispatch({ type: 'SET_QUANTITY', payload: quantity });
   }, []);
 
+  const setQuantityInput = useCallback((input: string) => {
+    dispatch({ type: 'SET_QUANTITY_INPUT', payload: input });
+  }, []);
+
   const setUppercase = useCallback((uppercase: boolean) => {
     dispatch({ type: 'SET_UPPERCASE', payload: uppercase });
   }, []);
@@ -95,6 +115,7 @@ export function useUuidGenerator() {
     state,
     setVersion,
     setQuantity,
+    setQuantityInput,
     setUppercase,
     setHyphens,
     generate,

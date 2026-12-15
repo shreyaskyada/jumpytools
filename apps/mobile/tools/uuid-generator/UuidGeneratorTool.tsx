@@ -8,7 +8,7 @@ export function UuidGeneratorTool() {
   const {
     state,
     setVersion,
-    setQuantity,
+    setQuantityInput,
     setUppercase,
     setHyphens,
     generate,
@@ -101,8 +101,8 @@ export function UuidGeneratorTool() {
           </Text>
           <TextInput
             keyboardType="number-pad"
-            value={state.options.quantity.toString()}
-            onChangeText={(val) => setQuantity(parseInt(val, 10) || 1)}
+            value={state.quantityInput}
+            onChangeText={setQuantityInput}
             style={{
               height: 40,
               borderWidth: 1,
@@ -114,6 +114,9 @@ export function UuidGeneratorTool() {
               backgroundColor: isDark ? '#1a1a1c' : '#f9f9fb',
             }}
           />
+          {state.quantityError ? (
+            <Text style={{ fontSize: 11, color: '#ef4444', marginTop: 4 }}>{state.quantityError}</Text>
+          ) : null}
         </View>
 
         {/* Uppercase toggle */}
@@ -145,7 +148,9 @@ export function UuidGeneratorTool() {
         {/* Generate Button */}
         <Pressable
           onPress={generate}
+          disabled={!!state.quantityError}
           style={({ pressed }) => ({
+            opacity: state.quantityError ? 0.5 : 1,
             height: 46,
             backgroundColor: pressed ? '#2563eb' : '#3b82f6',
             borderRadius: 10,

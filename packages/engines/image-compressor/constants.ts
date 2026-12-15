@@ -48,3 +48,42 @@ export const TOOL_FAQS = [
     answer: 'While we do not enforce strict limits, the tool uses your device\'s local RAM and GPU Canvas buffers. Very large images (e.g. 50MB+ RAW files) might cause mobile browsers to reload due to memory limits, but standard mobile/DSLR photos (5MB to 20MB) are handled easily.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Drop a JPEG, PNG, WebP, GIF, BMP or HEIC image onto the upload area.",
+    "Choose an Output Format. WebP usually gives the smallest file; keep the original format if a system requires it.",
+    "Set Compression Quality. Start around 80% and lower it while the preview still looks right.",
+    "Optionally enter a new width or height with Lock Aspect Ratio on, compare the Original and Optimized sizes, then click Download Optimized Image."
+  ],
+  "examples": [
+    {
+      "title": "A phone photo for a blog post",
+      "input": "4032×3024 JPEG · Output WebP · Quality 80% · Width 1600 px (aspect locked)",
+      "output": "A 1600×1200 WebP, typically a small fraction of the original size",
+      "explanation": "Resizing removes about 84% of the pixels before compression starts, which usually saves more than the quality setting does."
+    },
+    {
+      "title": "A screenshot with text",
+      "input": "1920×1080 PNG screenshot · Output PNG",
+      "output": "Lossless PNG; the quality slider is disabled",
+      "explanation": "PNG is lossless, so quality does not apply. To make it smaller, reduce its dimensions or try WebP at high quality."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Transparent areas turned white",
+      "fix": "JPEG has no transparency, so transparent pixels are filled with white. Choose PNG or WebP output to keep transparency."
+    },
+    {
+      "problem": "Text and sharp edges look blurry or blocky",
+      "fix": "Lossy compression is designed for photos. Use PNG, or WebP at 90% or higher, for screenshots, diagrams and logos."
+    },
+    {
+      "problem": "The \"compressed\" file is bigger than the original",
+      "fix": "This happens when the original was already well compressed or when a JPEG is converted to PNG. Lower the quality, choose WebP, or keep the original file."
+    }
+  ]
+};

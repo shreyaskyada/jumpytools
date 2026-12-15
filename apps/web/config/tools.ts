@@ -264,8 +264,9 @@ export const tools: Tool[] = [
     description:
       "Calculate love compatibility between two people based on their names. Get a deterministic score, match analysis, and compatibility breakdown instantly.",
     category: "fun-games",
-    featured: true,
+    featured: false,
     fullWidth: false,
+    noindex: true,
   },
   {
     slug: "flames-game",
@@ -273,8 +274,9 @@ export const tools: Tool[] = [
     description:
       "Play the classic childhood FLAMES game online. Cancel common characters in your names to discover your future relationship status.",
     category: "fun-games",
-    featured: true,
+    featured: false,
     fullWidth: false,
+    noindex: true,
   },
   {
     slug: "delulu-meter",
@@ -282,7 +284,26 @@ export const tools: Tool[] = [
     description:
       "Measure your delusion level instantly. Enter your relationship or life scenario, answer a few questions, and get a detailed breakdown of your reality gap.",
     category: "fun-games",
-    featured: true,
+    featured: false,
     fullWidth: false,
+    noindex: true,
+  },
+  {
+    slug: "regex-tester",
+    title: "Regex Tester",
+    description:
+      "Test and debug regular expressions with real-time matching and capture groups, or describe a pattern in plain English and let AI write it.",
+    category: "developer-tools",
+    featured: true,
+    fullWidth: true,
+  },
+  {
+    slug: "image-background-remover",
+    title: "Image Background Remover",
+    description:
+      "Remove image backgrounds instantly using AI, 100% client-side. No uploads, no sign-ups. Download transparent PNG results.",
+    category: "image-tools",
+    featured: true,
+    fullWidth: true,
   },
 ];

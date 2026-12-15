@@ -52,3 +52,42 @@ export const TOOL_FAQS = [
     answer: 'Yes, any text works. If you need random numbers from a range rather than shuffling your own list, the Random Number Generator is a better fit.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Paste your items into Input List, or click Load Sample.",
+    "Choose how items are separated: Newlines, Commas or Semicolons.",
+    "Click Shuffle List to randomise the order.",
+    "Copy the Randomized Result, or shuffle again for a new order."
+  ],
+  "examples": [
+    {
+      "title": "Presentation order for a team (sample)",
+      "input": "Alice\nBob\nCharlie\nDiana",
+      "output": "Charlie\nAlice\nDiana\nBob",
+      "explanation": "The list is shuffled with the Fisher-Yates algorithm, so every possible order is equally likely."
+    },
+    {
+      "title": "A comma-separated list (sample)",
+      "input": "red, green, blue, yellow · Separator: Commas",
+      "output": "blue, red, yellow, green",
+      "explanation": "The output uses the same separator as the input, so it can be pasted straight back into a spreadsheet or form."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Items with commas are split incorrectly",
+      "fix": "If an item contains a comma (\"Smith, John\"), put one item per line and choose Newlines as the separator."
+    },
+    {
+      "problem": "Blank lines become empty items",
+      "fix": "Remove empty lines from the input first, or they will be shuffled into the result as blank entries."
+    },
+    {
+      "problem": "Using the shuffle for a prize draw with money at stake",
+      "fix": "The shuffle uses the browser's standard random generator, which is fine for everyday decisions. For regulated lotteries, use an audited drawing service."
+    }
+  ]
+};

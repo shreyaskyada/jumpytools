@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   AVAILABLE_TIMEZONES,
   formatDateTz,
   formatTimeTz,
@@ -158,6 +159,7 @@ export function TimezoneConverterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       {!mounted ? (
         <div className="flex items-center justify-center p-12 min-h-[400px]">
@@ -338,8 +340,12 @@ export function TimezoneConverterTool() {
                       <Input
                         type="text"
                         placeholder="Search time zone or city..."
+                        aria-label="Search time zones"
+                        autoFocus
                         value={state.searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
+                        // Keep keystrokes in the search box instead of the menu's typeahead navigation
+                        onKeyDown={(e) => e.stopPropagation()}
                         className="h-8 text-xs font-medium focus-visible:ring-primary shadow-sm"
                       />
                     </div>

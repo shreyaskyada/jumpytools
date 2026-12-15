@@ -11,15 +11,25 @@ const FLIP_MAP: Record<string, string> = {
   ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', '&': '⅋', '_': '‾', '`': ','
 };
 
+type SegmenterLike = { segment: (input: string) => Iterable<{ segment: string }> };
+
+// Splits text into user-perceived characters, so emoji sequences (👨‍👩‍👧, flags, skin tones)
+// and letters with combining accents are never broken apart when reversed.
+function splitGraphemes(str: string): string[] {
+  const Seg = (Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: string }) => SegmenterLike })
+    .Segmenter;
+  if (!Seg) return Array.from(str);
+  return Array.from(new Seg(undefined, { granularity: 'grapheme' }).segment(str), (s) => s.segment);
+}
+
 export function reverseCharacters(str: string): string {
-  // Array.from splits by code point, so emoji and other astral characters stay intact
-  return Array.from(str).reverse().join('');
+  return splitGraphemes(str).reverse().join('');
 }
 
 export function reverseWords(str: string): string {
   return str
     .split('\n')
-    .map((line) => line.split(/\s+/).reverse().join(' '))
+    .map((line) => line.trim().split(/\s+/).reverse().join(' '))
     .join('\n');
 }
 
@@ -27,17 +37,16 @@ export function reverseSentences(str: string): string {
   return str
     .split('\n')
     .map((line) => {
-      // Split sentences by punctuation followed by space
-      const sentences = line.split(/(?<=[.!?])\s+/);
-      if (sentences.length <= 1) return line.split('.').reverse().join('.');
+      // Split sentences by closing punctuation followed by space; a single sentence stays as it is
+      const sentences = line.trim().split(/(?<=[.!?])\s+/);
+      if (sentences.length <= 1) return line;
       return sentences.reverse().join(' ');
     })
     .join('\n');
 }
 
 export function flipUpsideDown(str: string): string {
-  return str
-    .split('')
+  return splitGraphemes(str)
     .reverse()
     .map((char) => FLIP_MAP[char] || char)
     .join('');

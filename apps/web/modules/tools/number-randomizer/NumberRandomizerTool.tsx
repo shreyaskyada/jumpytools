@@ -6,6 +6,8 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
+  MAX_COUNT,
 } from '@repo/engines/number-randomizer';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -43,6 +45,7 @@ export function NumberRandomizerTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Settings Panel */}
@@ -56,8 +59,10 @@ export function NumberRandomizerTool() {
               <span className="text-xs font-semibold text-foreground">Min Range</span>
               <Input
                 type="number"
+                step={1}
+                aria-label="Minimum"
                 value={state.min}
-                onChange={(e) => setMin(Number(e.target.value))}
+                onChange={(e) => setMin(e.target.value)}
                 className="h-9 text-xs"
               />
             </div>
@@ -65,8 +70,10 @@ export function NumberRandomizerTool() {
               <span className="text-xs font-semibold text-foreground">Max Range</span>
               <Input
                 type="number"
+                step={1}
+                aria-label="Maximum"
                 value={state.max}
-                onChange={(e) => setMax(Number(e.target.value))}
+                onChange={(e) => setMax(e.target.value)}
                 className="h-9 text-xs"
               />
             </div>
@@ -77,8 +84,11 @@ export function NumberRandomizerTool() {
             <Input
               type="number"
               min={1}
+              max={MAX_COUNT}
+              step={1}
+              aria-label="Numbers to generate"
               value={state.count}
-              onChange={(e) => setCount(Math.max(1, Number(e.target.value)))}
+              onChange={(e) => setCount(e.target.value)}
               className="h-9 text-xs"
             />
           </div>
@@ -114,6 +124,10 @@ export function NumberRandomizerTool() {
           <div className="flex items-center justify-between bg-muted/40 p-2.5 rounded-lg border border-border/40 mt-1">
             <span className="text-xs font-semibold text-foreground">Allow Duplicates</span>
             <button
+              type="button"
+              role="switch"
+              aria-checked={state.allowDuplicates}
+              aria-label="Allow duplicates"
               onClick={() => setAllowDuplicates(!state.allowDuplicates)}
               className={`w-9 h-5 rounded-full p-0.5 transition-all cursor-pointer relative ${
                 state.allowDuplicates
@@ -129,8 +143,17 @@ export function NumberRandomizerTool() {
             </button>
           </div>
 
+          {(state.error || state.warning) && (
+            <p
+              role={state.error ? 'alert' : 'status'}
+              className={`text-xs leading-snug ${state.error ? 'text-destructive' : 'text-amber-600 dark:text-amber-400'}`}
+            >
+              {state.error || state.warning}
+            </p>
+          )}
+
           <div className="flex gap-2 mt-auto pt-4">
-            <Button onClick={handleGenerate} className="flex-grow gap-2 h-9 cursor-pointer text-xs">
+            <Button onClick={handleGenerate} disabled={!!state.error} className="flex-grow gap-2 h-9 cursor-pointer text-xs">
               <RefreshCw className="h-4 w-4" />
               Generate
             </Button>

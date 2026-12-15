@@ -46,3 +46,48 @@ export const TOOL_FAQS = [
     answer: 'Not really. Screen readers read the substitute characters literally, which can sound like nonsense. Use it for fun, not for important information.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Type or paste text into Original Text, or click Load Sample.",
+    "Choose a mode: By Chars, By Words, By Sentences or Upside Down.",
+    "The Reversed Result updates instantly.",
+    "Click Copy to use the result in a message, puzzle or test case."
+  ],
+  "examples": [
+    {
+      "title": "Reverse characters",
+      "input": "Hello, World!",
+      "output": "!dlroW ,olleH",
+      "explanation": "Every character, including punctuation and spaces, appears in reverse order."
+    },
+    {
+      "title": "Reverse words and sentences",
+      "input": "By Words: The quick brown fox\nBy Sentences: First one. Second one. Third one.",
+      "output": "fox brown quick The\nThird one. Second one. First one.",
+      "explanation": "The words or sentences change places, but each one is still spelled forwards."
+    },
+    {
+      "title": "Upside-down text",
+      "input": "Hello World",
+      "output": "plɹoM ollǝH",
+      "explanation": "Letters are replaced with similar-looking Unicode characters and the order is reversed, so the text reads correctly when the screen is turned upside down."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Emoji with skin tones break when reversed",
+      "fix": "This tool reverses user-perceived characters, so 👋🏽 stays intact. Simpler tools that reverse code units split such emoji into separate symbols."
+    },
+    {
+      "problem": "Upside-down text is not read by screen readers",
+      "fix": "The flipped characters are different Unicode symbols, so assistive technology reads them oddly. Do not use upside-down text for important information."
+    },
+    {
+      "problem": "Some letters do not flip",
+      "fix": "Not every character has an upside-down equivalent in Unicode, so some appear unchanged. This is a limitation of the character set, not of the text."
+    }
+  ]
+};

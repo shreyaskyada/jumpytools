@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Sparkles, Search } from "lucide-react";
+import { Sun, Moon, Sparkles, Menu } from "lucide-react";
 import { LogoIcon } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/config/categories";
@@ -12,6 +12,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
@@ -83,6 +84,9 @@ export default function Header() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+            <Link href="/guides" className="transition-colors hover:text-foreground">
+              Guides
+            </Link>
           </nav>
         </div>
 
@@ -106,6 +110,39 @@ export default function Header() {
             )}
             <span className="sr-only">Toggle theme</span>
           </Button>
+
+          {/* Navigation - Mobile (the desktop links are hidden below md) */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-5 w-5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem className="p-0">
+                <Link href="/" className="flex items-center gap-2 w-full px-1.5 py-1 font-medium">
+                  All Tools
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="p-0">
+                <Link href="/guides" className="flex items-center gap-2 w-full px-1.5 py-1 font-medium">
+                  Guides &amp; Tutorials
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              {categories.map((category) => (
+                <DropdownMenuItem key={category.id} className="p-0">
+                  <Link
+                    href={`/category/${category.id}`}
+                    className="flex items-center gap-2 w-full px-1.5 py-1"
+                  >
+                    <span>{category.name}</span>
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* Sparkles / Featured badge */}
           <div className="hidden sm:flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">

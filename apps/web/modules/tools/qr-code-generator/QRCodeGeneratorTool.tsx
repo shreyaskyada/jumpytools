@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   PRESET_COLORS,
 } from '@repo/engines/qr-code-generator';
 import { Card, CardContent } from '@/components/ui/card';
@@ -116,6 +117,7 @@ export function QRCodeGeneratorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Settings Panel (2 cols) */}
@@ -360,6 +362,14 @@ export function QRCodeGeneratorTool() {
                     alt="Generated QR Code Preview"
                     className="max-h-full max-w-full object-contain"
                   />
+                ) : state.error ? (
+                  <div role="alert" className="text-center text-xs text-destructive font-medium leading-relaxed">
+                    {state.error}
+                  </div>
+                ) : state.isEmpty ? (
+                  <div className="text-center text-xs text-muted-foreground font-medium leading-relaxed">
+                    Enter some content to generate a QR code.
+                  </div>
                 ) : (
                   <div className="text-center text-xs text-muted-foreground font-medium">Generating...</div>
                 )}

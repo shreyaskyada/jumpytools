@@ -8,8 +8,47 @@ import { Input } from '@/components/ui/input';
 import { RangeSlider } from '@/components/ui/range-slider';
 import { Copy, RefreshCw, CheckCircle2, Shield, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
-import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT } from '@repo/engines/password-generator';
+import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, TOOL_GUIDE } from '@repo/engines/password-generator';
 import { ToolLayout } from '@/components/layout/ToolLayout';
+
+type OptionToggleProps = {
+  label: string;
+  checked: boolean;
+  isOnlySelected: boolean;
+  onChange: (checked: boolean) => void;
+};
+
+// A real switch button so the options work with keyboard and screen readers.
+function OptionToggle({ label, checked, isOnlySelected, onChange }: OptionToggleProps) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      className={`w-full flex items-center justify-between p-3 rounded-lg border transition-colors cursor-pointer select-none text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+        checked ? 'border-primary/50 bg-primary/5' : 'border-border hover:border-primary/30'
+      }`}
+      onClick={() => {
+        // Prevent unchecking the last option
+        if (checked && isOnlySelected) {
+          toast.error('You must select at least one character type');
+          return;
+        }
+        onChange(!checked);
+      }}
+    >
+      <span className="text-sm font-medium text-foreground">{label}</span>
+      <span
+        aria-hidden="true"
+        className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
+          checked ? 'bg-primary text-primary-foreground' : 'border border-muted-foreground/30'
+        }`}
+      >
+        {checked && <CheckCircle2 className="w-3.5 h-3.5" />}
+      </span>
+    </button>
+  );
+}
 
 export function PasswordGeneratorTool() {
   const {
@@ -23,6 +62,15 @@ export function PasswordGeneratorTool() {
   } = usePasswordGenerator();
 
   const [copied, setCopied] = useState(false);
+  // Text of the length box while typing; null means "show the current length".
+  const [lengthDraft, setLengthDraft] = useState<string | null>(null);
+
+  const selectedCount = [
+    state.options.includeUppercase,
+    state.options.includeLowercase,
+    state.options.includeNumbers,
+    state.options.includeSymbols,
+  ].filter(Boolean).length;
 
   useEffect(() => {
     if (copied) {
@@ -42,52 +90,12 @@ export function PasswordGeneratorTool() {
     }
   };
 
-  const OptionToggle = ({
-    label,
-    checked,
-    onChange,
-  }: {
-    label: string;
-    checked: boolean;
-    onChange: (checked: boolean) => void;
-  }) => (
-    <div
-      className={`flex items-center justify-between p-3 rounded-lg border transition-colors cursor-pointer select-none ${
-        checked ? 'border-primary/50 bg-primary/5' : 'border-border hover:border-primary/30'
-      }`}
-      onClick={() => {
-        // Prevent unchecking the last option
-        if (
-          checked &&
-          [
-            state.options.includeUppercase,
-            state.options.includeLowercase,
-            state.options.includeNumbers,
-            state.options.includeSymbols,
-          ].filter(Boolean).length === 1
-        ) {
-          toast.error('You must select at least one character type');
-          return;
-        }
-        onChange(!checked);
-      }}
-    >
-      <span className="text-sm font-medium text-foreground">{label}</span>
-      <div
-        className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
-          checked ? 'bg-primary text-primary-foreground' : 'border border-muted-foreground/30'
-        }`}
-      >
-        {checked && <CheckCircle2 className="w-3.5 h-3.5" />}
-      </div>
-    </div>
-  );
-
   return (
     <ToolLayout
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl mx-auto w-full">
         
@@ -108,16 +116,19 @@ export function PasswordGeneratorTool() {
                   type="number"
                   min={6}
                   max={64}
-                  value={state.options.length || ''}
+                  aria-label="Password length"
+                  value={lengthDraft ?? state.options.length}
                   onChange={(e) => {
+                    setLengthDraft(e.target.value);
                     const val = parseInt(e.target.value, 10);
-                    if (!isNaN(val)) {
+                    if (!isNaN(val) && val >= 6 && val <= 64) {
                       setLength(val);
                     }
                   }}
                   onBlur={() => {
-                    if (state.options.length < 6) setLength(6);
-                    if (state.options.length > 64) setLength(64);
+                    const val = parseInt(lengthDraft ?? '', 10);
+                    if (!isNaN(val)) setLength(Math.min(64, Math.max(6, val)));
+                    setLengthDraft(null);
                   }}
                   className="w-16 h-8 text-xs font-mono font-bold text-center bg-primary/10 text-primary border-transparent focus-visible:ring-1"
                 />
@@ -127,7 +138,10 @@ export function PasswordGeneratorTool() {
                 max={64}
                 step={1}
                 value={state.options.length}
-                onChange={setLength}
+                onChange={(v) => {
+                  setLengthDraft(null);
+                  setLength(v);
+                }}
                 minLabel="6"
                 maxLabel="64"
               />
@@ -138,21 +152,25 @@ export function PasswordGeneratorTool() {
               <label className="text-xs font-bold text-muted-foreground mb-1">Character Types</label>
               <OptionToggle
                 label="Uppercase (A-Z)"
+                isOnlySelected={selectedCount === 1}
                 checked={state.options.includeUppercase}
                 onChange={setIncludeUppercase}
               />
               <OptionToggle
                 label="Lowercase (a-z)"
+                isOnlySelected={selectedCount === 1}
                 checked={state.options.includeLowercase}
                 onChange={setIncludeLowercase}
               />
               <OptionToggle
                 label="Numbers (0-9)"
+                isOnlySelected={selectedCount === 1}
                 checked={state.options.includeNumbers}
                 onChange={setIncludeNumbers}
               />
               <OptionToggle
                 label="Symbols (!@#$%)"
+                isOnlySelected={selectedCount === 1}
                 checked={state.options.includeSymbols}
                 onChange={setIncludeSymbols}
               />

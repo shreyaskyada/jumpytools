@@ -50,3 +50,42 @@ export const TOOL_ABOUT = [
   'The adult categories on this page do not apply to anyone under 18. For children and teens, BMI is compared against age- and sex-specific growth charts and expressed as a percentile, so a child\'s result should be interpreted by a paediatrician or with an official BMI-for-age chart.',
   'This calculator provides general information only and is not a medical diagnosis. If you are concerned about your weight or health, speak with a doctor or registered dietitian.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Choose Metric (kg/cm) or Imperial (lbs/ft) under Calculator Options.",
+    "Enter your height and weight.",
+    "Read your BMI and its category on the BMI Range Scale (WHO adult categories).",
+    "Check the Healthy Weight Range for your height and the extra measures: BMI Prime and the Ponderal Index."
+  ],
+  "examples": [
+    {
+      "title": "Within the healthy range",
+      "input": "Height 175 cm · Weight 70 kg",
+      "output": "BMI 22.9 · Normal weight · Healthy range 56.7–76.3 kg · BMI Prime 0.91",
+      "explanation": "70 ÷ 1.75² = 22.9. A BMI Prime below 1.0 means the BMI is under the upper limit of the healthy range (25)."
+    },
+    {
+      "title": "Above the healthy range",
+      "input": "Height 160 cm · Weight 85 kg",
+      "output": "BMI 33.2 · Obese · Healthy range 47.4–63.7 kg · 21.3 kg above the normal range",
+      "explanation": "The healthy range is BMI 18.5–24.9 converted to kilograms for this height."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "A muscular person is classed as overweight",
+      "fix": "BMI cannot tell muscle from fat. Athletes and strength-trained people often score high; waist measurement or body-fat tests give a better picture."
+    },
+    {
+      "problem": "Using adult categories for a child or teenager",
+      "fix": "Under 18, BMI must be compared with age- and sex-specific percentile charts. These adult categories do not apply."
+    },
+    {
+      "problem": "Treating BMI as a diagnosis",
+      "fix": "BMI is a screening measure for populations. Cut-offs also differ for some groups; for example, WHO suggests lower action points for many Asian populations. Discuss results with a health professional."
+    }
+  ]
+};

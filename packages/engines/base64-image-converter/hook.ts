@@ -105,6 +105,16 @@ export function useBase64ImageConverter() {
       throw new Error('Unsupported format. Please select an image or video file.');
     }
 
+    // The browser derives file.type from the extension, so check the real contents too:
+    // a text file renamed to .png must not be encoded and labelled as an image.
+    const header = new Uint8Array(await activeFile.slice(0, 16).arrayBuffer());
+    const sniffed = detectMimeType(header);
+    const looksLikeSvg = activeFile.type === 'image/svg+xml' && /^\s*</.test(new TextDecoder().decode(header));
+    if (!looksLikeSvg && !sniffed.startsWith('image/') && !sniffed.startsWith('video/')) {
+      setState((prev) => ({ ...prev, encLoading: false }));
+      throw new Error('This file is not a valid image or video. Its contents do not match the file extension.');
+    }
+
     const reader = new FileReader();
     reader.onload = (e) => {
       if (e.target?.result && typeof e.target.result === 'string') {

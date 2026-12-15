@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import ClientHome from "./client-home";
 import Container from "@/components/layout/Container";
 import { tools } from "@/config/tools";
 import { categories } from "@/config/categories";
 import { SITE_URL } from "@/config/site";
+import { guides } from "@/config/guides";
 
 export const metadata: Metadata = {
   title: "Jumpytools - Free Online Developer and Content Tools",
@@ -106,13 +108,14 @@ export default function HomePage() {
 
   // ItemList tells Google "this page is a directory — each tool lives at its own URL"
   // This prevents the homepage from cannibalizing individual tool pages in search results
+  const indexedTools = tools.filter((tool) => !tool.noindex);
   const toolsItemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Free Online Developer and Content Tools",
     description: "A collection of free, browser-based developer utilities, text tools, image tools, and calculators.",
-    numberOfItems: tools.length,
-    itemListElement: tools.map((tool, index) => ({
+    numberOfItems: indexedTools.length,
+    itemListElement: indexedTools.map((tool, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: tool.title,
@@ -185,6 +188,36 @@ export default function HomePage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Guides — long-form articles that explain the formats behind the tools */}
+      <section className="border-t border-border/60 mt-8 pt-10 pb-6" aria-labelledby="home-guides">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <h2 id="home-guides" className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+              <BookOpen className="h-6 w-6 text-primary" />
+              Guides &amp; Tutorials
+            </h2>
+            <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
+              Step-by-step explanations of the formats and formulas behind the tools, with examples you can try yourself.
+            </p>
+          </div>
+          <Link href="/guides" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+            All guides <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {guides.slice(0, 6).map((g) => (
+            <Link
+              key={g.slug}
+              href={`/guides/${g.slug}`}
+              className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
+            >
+              <span className="font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">{g.title}</span>
+              <span className="mt-2 text-sm text-muted-foreground line-clamp-2">{g.description}</span>
+            </Link>
+          ))}
         </div>
       </section>
 

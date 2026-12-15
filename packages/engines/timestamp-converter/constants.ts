@@ -44,3 +44,42 @@ export const TOOL_FAQS = [
     answer: 'No. Unix time assumes every day is exactly 86,400 seconds, so leap seconds are not counted. This keeps calculations simple but means Unix time is not a count of every physical second.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Paste a timestamp into Enter Unix Epoch Timestamp. The unit is detected from the number of digits (10 = seconds, 13 = milliseconds, 16 = microseconds, 19 = nanoseconds).",
+    "Read the result as UTC, in your local time zone, as an ISO 8601 string and as relative time.",
+    "To go the other way, use Human-Readable Date to Epoch: pick a date and time and choose whether to interpret it as local time or UTC.",
+    "Copy the seconds or milliseconds value with the copy buttons."
+  ],
+  "examples": [
+    {
+      "title": "A 10-digit timestamp (seconds)",
+      "input": "1700000000",
+      "output": "2023-11-14T22:13:20.000Z (Tuesday, 14 November 2023, 22:13:20 UTC)",
+      "explanation": "Ten digits means seconds. The same instant is 15 November at 07:13:20 in Tokyo; the timestamp itself has no time zone."
+    },
+    {
+      "title": "A 13-digit timestamp (milliseconds)",
+      "input": "1700000000000",
+      "output": "2023-11-14T22:13:20.000Z",
+      "explanation": "JavaScript's Date.now() and Java's currentTimeMillis() return milliseconds. Auto-detect recognises 13 digits and gives the same instant."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Your app shows a date in January 1970",
+      "fix": "A seconds timestamp was passed to something that expects milliseconds, such as new Date(1700000000) in JavaScript. Multiply by 1000."
+    },
+    {
+      "problem": "The date is off by a few hours",
+      "fix": "The timestamp is fine; it was displayed in the wrong time zone. Check whether your code formats the date in UTC or in the server's local zone."
+    },
+    {
+      "problem": "A JWT exp value looks thousands of years in the future",
+      "fix": "The issuer wrote milliseconds where JWT requires seconds. Use Math.floor(Date.now() / 1000) when creating time claims."
+    }
+  ]
+};

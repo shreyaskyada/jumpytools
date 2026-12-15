@@ -1,3 +1,5 @@
+export type OutputFormat = 'original' | 'image/jpeg' | 'image/webp' | 'image/png';
+
 export interface ImageStats {
   name: string;
   originalSize: number;
@@ -6,11 +8,13 @@ export interface ImageStats {
   originalHeight: number;
   compressedWidth: number;
   compressedHeight: number;
+  originalType: string;
   mimeType: string;
 }
 
 export interface ImageCompressorState {
   quality: number;
+  outputFormat: OutputFormat;
   width: number;
   height: number;
   lockAspectRatio: boolean;
