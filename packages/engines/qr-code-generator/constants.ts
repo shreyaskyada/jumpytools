@@ -71,3 +71,42 @@ export const TOOL_FAQS = [
     answer: 'Currently, the generator allows you to download your customized code as a high-quality PNG image file. This format is widely supported across web pages, print layouts, and presentation slides.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Choose what to encode: a URL, plain Text, or a Contact card (vCard).",
+    "Fill in the content. The preview updates as you type.",
+    "Under Customize Style, set the size, the quiet zone (margin) and the foreground and background colors.",
+    "Scan the preview with your phone to test it, then click Download PNG."
+  ],
+  "examples": [
+    {
+      "title": "A contact card that saves to the phone",
+      "input": "Contact · First Name: Jane · Last Name: Doe · Company: Acme Corp · Email: jane.doe@example.com",
+      "output": "BEGIN:VCARD\nVERSION:3.0\nN:Doe;Jane;;;\nFN:Jane Doe\nORG:Acme Corp\nEMAIL:jane.doe@example.com\nEND:VCARD",
+      "explanation": "This vCard text is what the QR code contains. Phone cameras recognise it and offer to add Jane to your contacts."
+    },
+    {
+      "title": "A link for a printed flyer",
+      "input": "URL · https://example.com/menu · Size 512 px",
+      "output": "A PNG QR code that opens the page when scanned",
+      "explanation": "Shorter URLs produce simpler codes with larger modules, which scan more reliably from a distance or at small print sizes."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The code will not scan",
+      "fix": "Keep strong contrast (dark code on a light background), do not remove the quiet zone, and avoid inverted colors, which some scanners cannot read."
+    },
+    {
+      "problem": "The printed code is blurry or too small",
+      "fix": "Download at a larger size and print it at least 2 × 2 cm (about 0.8 inch), larger if people will scan it from a distance."
+    },
+    {
+      "problem": "The printed link needs to change later",
+      "fix": "A QR code stores the URL itself and cannot be edited after printing. Point it at a URL you control and can redirect."
+    }
+  ]
+};

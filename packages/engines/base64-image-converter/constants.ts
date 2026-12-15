@@ -62,3 +62,42 @@ export const TOOL_FAQS = [
     answer: 'It is best practice to use Base64 inline embedding only for tiny icons, vector shapes, or small CSS background assets under 5KB. For larger imagery, standard file referencing (linking to an external asset URL) is preferred because it allows browser cache storage to cache the media files separately.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "To encode, drag an image (PNG, JPG, WebP, GIF) or video (MP4, WebM) onto the upload area.",
+    "Copy the snippet you need: the full Data URL, the raw Base64 string, an HTML <img> tag or a CSS background rule.",
+    "To decode, switch to Decode Base64 Code and paste either a full data: URL or a raw Base64 string.",
+    "Check the detected MIME type and preview, then click Download File to save the decoded media."
+  ],
+  "examples": [
+    {
+      "title": "A 1×1 PNG as a data URI",
+      "input": "pixel.png (1×1 transparent PNG, 70 bytes)",
+      "output": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+      "explanation": "The Base64 text is about a third longer than the 70-byte file. This overhead is why only small images are worth inlining."
+    },
+    {
+      "title": "Decode a raw string without a prefix",
+      "input": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ...",
+      "output": "Detected MIME Type: image/png",
+      "explanation": "Raw Base64 has no data: prefix, so the type is detected from the file signature. PNGs start with iVBORw0KGgo and JPEGs with /9j/."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The page got slower after inlining images",
+      "fix": "Base64 adds about 33% to the size and cannot be cached separately. Inline only small icons and placeholders (a few KB); serve larger images as normal files."
+    },
+    {
+      "problem": "Decoding fails on a string from a URL or JWT",
+      "fix": "That is probably Base64URL, which uses - and _ instead of + and / and often drops the = padding. Replace - with + and _ with /, then add = until the length is a multiple of 4."
+    },
+    {
+      "problem": "Base64 images do not show in an HTML email",
+      "fix": "Many email clients, including Gmail, block data-URI images. Host the image on a server or attach it with a Content-ID reference instead."
+    }
+  ]
+};

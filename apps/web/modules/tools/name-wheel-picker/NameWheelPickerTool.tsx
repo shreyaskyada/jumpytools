@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
 } from '@repo/engines/name-wheel-picker';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,7 @@ export function NameWheelPickerTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Input Panel (Left) */}

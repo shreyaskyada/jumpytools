@@ -50,3 +50,42 @@ export const TOOL_FAQS = [
     answer: 'No. Decoding and encoding happen in your browser, so your images stay on your device.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Drop a JPEG, PNG, WebP, BMP or HEIC (iPhone) image onto the upload area.",
+    "Choose the target format under Convert To: JPEG, PNG or WebP.",
+    "Compare the original and converted file sizes shown side by side.",
+    "Download the converted image. The file never leaves your browser."
+  ],
+  "examples": [
+    {
+      "title": "iPhone photo to something any app can open",
+      "input": "IMG_0042.HEIC → Convert To JPEG",
+      "output": "IMG_0042.jpg",
+      "explanation": "HEIC is efficient but not supported everywhere, especially on Windows and older web forms. JPEG opens on every device."
+    },
+    {
+      "title": "A logo with a transparent background",
+      "input": "logo.png (transparent) → Convert To WebP",
+      "output": "logo.webp with transparency preserved, usually smaller than the PNG",
+      "explanation": "WebP supports transparency like PNG, and every modern browser can display it."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The transparent background became white",
+      "fix": "JPEG cannot store transparency, so transparent areas are filled with white. Convert to PNG or WebP instead."
+    },
+    {
+      "problem": "JPEG to PNG made the file much larger with no quality gain",
+      "fix": "Converting a lossy JPEG to lossless PNG keeps the existing artefacts and stores them losslessly. Only convert to PNG when a tool requires it."
+    },
+    {
+      "problem": "A website rejects the WebP file",
+      "fix": "Some upload forms still accept only JPEG and PNG. Convert to JPEG for photos or PNG for graphics."
+    }
+  ]
+};

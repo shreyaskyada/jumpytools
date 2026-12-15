@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { RangeSlider } from '@/components/ui/range-slider';
 import { Copy, RefreshCw, CheckCircle2, Shield, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
-import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT } from '@repo/engines/password-generator';
+import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, TOOL_GUIDE } from '@repo/engines/password-generator';
 import { ToolLayout } from '@/components/layout/ToolLayout';
 
 type OptionToggleProps = {
@@ -95,6 +95,7 @@ export function PasswordGeneratorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl mx-auto w-full">
         

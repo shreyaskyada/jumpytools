@@ -71,3 +71,42 @@ export const TOOL_FAQS = [
     answer: 'Yes. After choosing a time, use the share options to copy a formatted schedule or create a one-hour event in Google Calendar or Outlook.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Click Add Time Zone and search for a city or zone name. Add every location involved.",
+    "Pin your own zone as Primary Home so the others are shown relative to it.",
+    "Drag the time slider, or click any hour cell, to see the same moment in every zone at once.",
+    "Use the Smart Meeting Overlap Planner to find hours inside everyone's working day, then share the meeting or add it to Google or Outlook Calendar."
+  ],
+  "examples": [
+    {
+      "title": "A 9:00 call from New York",
+      "input": "Primary: America/New_York, 9:00 on a weekday in December · Add Europe/London and Asia/Kolkata",
+      "output": "New York 09:00 · London 14:00 · Kolkata 19:30",
+      "explanation": "India uses a half-hour offset (UTC+5:30) and has no daylight saving time, so the gap to New York changes by an hour when the US changes its clocks."
+    },
+    {
+      "title": "Find a time for San Francisco and Berlin",
+      "input": "America/Los_Angeles + Europe/Berlin, working hours 9am-5pm",
+      "output": "No shared 9-to-5 hours: 09:00 in San Francisco is already 18:00 in Berlin",
+      "explanation": "With a nine-hour difference in winter, someone has to start early or stay late. 08:00 in San Francisco (17:00 in Berlin) is the usual compromise."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "A recurring meeting moves by an hour in March or October",
+      "fix": "The US and Europe change their clocks on different dates, so for a few weeks each year the gap between them is an hour different. Re-check meetings around those dates."
+    },
+    {
+      "problem": "Using a fixed offset like UTC-5 instead of a city",
+      "fix": "Offsets do not follow daylight saving time. Choose the IANA zone (America/New_York) so the converter applies the correct rules for any date."
+    },
+    {
+      "problem": "A time that does not exist",
+      "fix": "When clocks spring forward, times such as 02:30 are skipped. Schedule recurring jobs outside the 01:00-03:00 window in zones with daylight saving time."
+    }
+  ]
+};

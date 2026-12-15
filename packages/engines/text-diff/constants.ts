@@ -43,3 +43,42 @@ export const TOOL_FAQS = [
     answer: 'No. The comparison runs entirely in your browser, so you can safely compare private documents and proprietary code.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Paste the earlier version into Original Text and the new version into Modified Text.",
+    "Choose the comparison level: chars, words (the default) or lines.",
+    "Read the Diff Result: removed text is highlighted in red and added text in green.",
+    "Use lines mode for code and configuration files, and words or chars mode for prose and small edits."
+  ],
+  "examples": [
+    {
+      "title": "A one-word edit in a sentence",
+      "input": "Original: The quick brown fox\nModified: The quick red fox",
+      "output": "The quick brown red fox  (\"brown\" highlighted as removed, \"red\" as added)",
+      "explanation": "In words mode only the changed word is highlighted, which is easier to read than a whole changed line."
+    },
+    {
+      "title": "Comparing two versions of a config file",
+      "input": "Two .env or YAML files · lines mode",
+      "output": "Each changed line shown as removed and added",
+      "explanation": "Lines mode matches how Git shows changes, so it is the clearest view for code and configuration."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Every line shows as changed",
+      "fix": "The texts probably differ in invisible characters: Windows (\\r\\n) and Unix (\\n) line endings, tabs versus spaces, or trailing spaces. Normalise them before comparing."
+    },
+    {
+      "problem": "A moved paragraph shows as deleted and re-added",
+      "fix": "Diff algorithms find insertions and deletions, not moves. A moved block will always appear twice; that is expected."
+    },
+    {
+      "problem": "Character mode is hard to read for long texts",
+      "fix": "Switch to words or lines mode. Character mode is best for spotting typos in short strings such as IDs, URLs and keys."
+    }
+  ]
+};

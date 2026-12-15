@@ -91,3 +91,42 @@ export const TOOL_ABOUT = [
   'Exact age matters for school admissions with cut-off dates, sports age categories, retirement and pension eligibility, insurance quotes, visa applications, and medical dosing for children. Setting the target date to a future deadline, such as the first day of a school year, shows exactly how old someone will be on that day.',
   'The fun extras, such as estimated heartbeats, breaths, and hours slept, use population averages and are meant as interesting perspective rather than medical information.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Enter the Date of Birth.",
+    "Leave Calculate Age At set to today, or choose another date to find someone's age on that day.",
+    "Read the exact age in years, months and days, plus the totals in months, weeks, days, hours, minutes and seconds.",
+    "See the Next Birthday Countdown, the weekday of birth and the Western and Chinese zodiac signs."
+  ],
+  "examples": [
+    {
+      "title": "Exact age on a given date",
+      "input": "Born 15 May 1990 · Age at 15 December 2026",
+      "output": "36 years, 7 months, 0 days · 13,363 days in total · born on a Tuesday",
+      "explanation": "Next birthday: 15 May 2027, a Saturday, in 151 days."
+    },
+    {
+      "title": "A leap-day birthday",
+      "input": "Born 29 February 2000 · Age at 15 December 2026",
+      "output": "26 years, 9 months, 16 days · next birthday in 76 days (Monday 1 March 2027)",
+      "explanation": "In years without 29 February, the calculator counts the birthday on 1 March."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The age is one day off from another calculator",
+      "fix": "Calculators differ in how they count month ends and leap days. This one counts complete calendar months first, then the remaining days, which is how ages are normally stated."
+    },
+    {
+      "problem": "Checking an age limit on a specific date",
+      "fix": "Set Calculate Age At to the deadline (for example the date of an exam or a competition), not today."
+    },
+    {
+      "problem": "The totals look approximate",
+      "fix": "Total months, weeks and days are exact counts. Hours, minutes and seconds assume the birth time was midnight, because only the date is entered."
+    }
+  ]
+};

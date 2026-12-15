@@ -50,3 +50,41 @@ export const TOOL_ABOUT = [
   'Security is paramount when generating keys that might be used for authorization tokens or critical database indexes. Unlike other online generators that make network requests to a backend server to generate random strings, our generator utilizes the browser\'s secure `crypto.getRandomValues()` API. All operations complete inside your browser sandbox, ensuring your generated values are 100% private and protected from network eavesdropping.',
 ];
 
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Pick Version 4 (Random) for almost everything, or Version 1 (Time-based) only if a system needs it.",
+    "Set Quantity (1-100) to the number of IDs you need.",
+    "Toggle Uppercase and Hyphens to match the format your database or API expects.",
+    "Click Generate UUIDs, then copy a single ID or use Copy All to copy the whole list, one per line."
+  ],
+  "examples": [
+    {
+      "title": "Version 4, default formatting (sample)",
+      "input": "Version 4 · Quantity 1 · lowercase · hyphens on",
+      "output": "3b241101-e2bb-4255-8caf-4136c566a962",
+      "explanation": "Every v4 UUID is random. The 4 at the start of the third group marks the version, and the first digit of the fourth group is always 8, 9, a or b."
+    },
+    {
+      "title": "Uppercase without hyphens (sample)",
+      "input": "Version 4 · Quantity 1 · Uppercase on · Hyphens off",
+      "output": "3B241101E2BB42558CAF4136C566A962",
+      "explanation": "The same 128-bit value as 32 hex characters. Some systems such as SQL Server exports and older APIs expect this compact form."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Using a UUID as a secret link or reset token",
+      "fix": "UUIDs are designed to be unique, not unguessable, and v1 includes a timestamp. Use a dedicated random token with an expiry for anything security-sensitive."
+    },
+    {
+      "problem": "Random v4 keys slow down database inserts",
+      "fix": "On very large tables, random keys fragment B-tree indexes. Consider time-ordered UUID v7 from your database or language library for primary keys."
+    },
+    {
+      "problem": "\"Duplicate\" UUIDs that differ only in case",
+      "fix": "UUIDs are case-insensitive, but string comparisons are not. Pick one case (lowercase is the standard) and normalise IDs before comparing or storing them."
+    }
+  ]
+};

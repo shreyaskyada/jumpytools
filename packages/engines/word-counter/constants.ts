@@ -56,3 +56,42 @@ export const TOOL_FAQS = [
     answer: 'Very common words such as "the", "is", "and", and "of" that carry little meaning. Excluding them from the keyword list shows which meaningful words you use most.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Type or paste your text into the Input Text Workspace. All counts update as you type.",
+    "Read the words, characters (with and without spaces), sentences and paragraphs in the stat cards.",
+    "Check Reading Duration (200 words per minute) and Speaking Duration (130 words per minute) for articles and speeches.",
+    "Use the Word Density Keyword Analyzer, with Hide Stop Words on, to see which meaningful words you repeat most."
+  ],
+  "examples": [
+    {
+      "title": "Contractions and hyphenated words",
+      "input": "It's a well-known fact. Writing is hard!\n\nEditing is harder.",
+      "output": "10 words · 60 characters · 50 without spaces · 3 sentences · 2 paragraphs",
+      "explanation": "\"It's\" and \"well-known\" each count as one word, as they would in a word processor. The blank line starts a new paragraph."
+    },
+    {
+      "title": "Reading time for a 1,000-word article",
+      "input": "An article of 1,000 words",
+      "output": "Reading Duration: 5 min · Speaking Duration: 8 min",
+      "explanation": "1,000 ÷ 200 = 5 minutes to read silently; 1,000 ÷ 130 ≈ 7.7, rounded up to 8 minutes to read aloud."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The count differs from Microsoft Word or Google Docs",
+      "fix": "Tools treat dashes, numbers, URLs and symbols slightly differently. Differences of a word or two per page are normal; follow the tool your editor or publisher specifies."
+    },
+    {
+      "problem": "A character limit is exceeded on social media despite a lower count",
+      "fix": "Platforms such as X count some characters (emoji and many non-Latin scripts) as two, and shorten links to a fixed length. Check the platform's own counter for the final post."
+    },
+    {
+      "problem": "The top keywords are \"the\", \"and\" and \"is\"",
+      "fix": "Turn on Hide Stop Words to exclude common function words so the density table shows the terms that describe your topic."
+    }
+  ]
+};

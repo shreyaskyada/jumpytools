@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Sparkles, Search, Menu } from "lucide-react";
+import { Sun, Moon, Sparkles, Menu } from "lucide-react";
 import { LogoIcon } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/config/categories";
@@ -84,6 +84,9 @@ export default function Header() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+            <Link href="/guides" className="transition-colors hover:text-foreground">
+              Guides
+            </Link>
           </nav>
         </div>
 
@@ -120,6 +123,11 @@ export default function Header() {
               <DropdownMenuItem className="p-0">
                 <Link href="/" className="flex items-center gap-2 w-full px-1.5 py-1 font-medium">
                   All Tools
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="p-0">
+                <Link href="/guides" className="flex items-center gap-2 w-full px-1.5 py-1 font-medium">
+                  Guides &amp; Tutorials
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />

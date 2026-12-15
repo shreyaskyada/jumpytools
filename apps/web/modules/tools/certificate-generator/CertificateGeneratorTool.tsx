@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   certificateCategories,
   TemplateType,
 } from '@repo/engines/certificate-generator';
@@ -150,6 +151,7 @@ export function CertificateGeneratorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Editor Panel */}

@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   MIME_EXTENSIONS,
   truncateText,
   formatBytes,
@@ -106,6 +107,7 @@ export function Base64ImageConverterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
         <Tabs defaultValue="encode" className="w-full flex flex-col">

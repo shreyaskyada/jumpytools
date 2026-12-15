@@ -13,7 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT } from '@repo/engines/uuid-generator';
+import { TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, TOOL_GUIDE } from '@repo/engines/uuid-generator';
 import { ToolLayout } from '@/components/layout/ToolLayout';
 
 export function UuidGeneratorTool() {
@@ -58,6 +58,7 @@ export function UuidGeneratorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         

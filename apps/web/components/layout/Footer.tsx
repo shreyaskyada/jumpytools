@@ -63,6 +63,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/guides"
+                  className="hover:text-foreground transition-colors"
+                >
+                  Guides &amp; Tutorials
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/sitemap.xml"
                   className="hover:text-foreground transition-colors"
                 >

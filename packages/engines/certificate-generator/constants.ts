@@ -138,3 +138,42 @@ export const TOOL_ABOUT = [
   'For the sharpest result, use the PDF route and print on A4 or US Letter in landscape orientation with "fit to page" turned on. Thicker paper (around 200–250 gsm card) makes a certificate feel official. If you are printing many certificates, generate one, check the spelling of every field, and only then repeat the process for each recipient.',
   'Important: these are recognition certificates for your own events and organizations. They are not official qualifications and should never be used to imitate a certificate issued by a school, university, government body, or certification authority.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Under Design & Details, choose a Template and a Category and Type to pre-fill a suitable title.",
+    "Enter the Recipient Name, Reason / Achievement Details, Organization Name and Date.",
+    "Upload an Organization Logo and add a signature by drawing it or typing it.",
+    "Check the Live Preview, then click Download PNG, Download PDF or Print Certificate."
+  ],
+  "examples": [
+    {
+      "title": "A course completion certificate",
+      "input": "Category: Education · Recipient: Jane Doe · Reason: Advanced Web Development Program · Organization: Global Tech University",
+      "output": "A landscape certificate with the title, name, achievement, organization, date and signature",
+      "explanation": "Choose PDF to email or print it, and PNG to share it on social media or LinkedIn."
+    },
+    {
+      "title": "Employee of the month",
+      "input": "Category: Corporate · Type: Employee of the Month · Logo uploaded · Signature drawn",
+      "output": "A branded certificate ready to print on A4 or Letter paper",
+      "explanation": "Uploading the logo and a real signature makes the certificate look official without design software."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "A long name or title wraps awkwardly",
+      "fix": "Check the Live Preview with the longest name you will use, and shorten the achievement text if a line wraps badly."
+    },
+    {
+      "problem": "The logo looks blurry when printed",
+      "fix": "Upload a high-resolution logo, ideally a PNG with a transparent background at least 500 pixels wide."
+    },
+    {
+      "problem": "Recipients ask whether the certificate is verifiable",
+      "fix": "A generated certificate is a document, not a credential. For accredited qualifications, issue it through your institution's official system."
+    }
+  ]
+};

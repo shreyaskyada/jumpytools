@@ -53,3 +53,42 @@ export const TOOL_FAQS = [
     answer: 'Choose "words" and enter the count, for example 160 to test a meta description, or 280 characters\' worth to test a social post layout.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Choose the Format: paragraphs, sentences or words.",
+    "Set the Count (up to 20 paragraphs, 50 sentences or 500 words).",
+    "Leave Start with \"Lorem ipsum...\" on for the traditional opening, or turn it off for varied text.",
+    "Click Regenerate Text for a new variation, then copy the result into your design."
+  ],
+  "examples": [
+    {
+      "title": "Three placeholder paragraphs for a blog template",
+      "input": "Format: paragraphs · Count: 3 · Start with \"Lorem ipsum...\" on",
+      "output": "Three paragraphs of Latin-style filler, the first beginning \"Lorem ipsum dolor sit amet,\"",
+      "explanation": "Paragraphs show how body text wraps, how spacing between paragraphs looks and where the layout breaks."
+    },
+    {
+      "title": "A product-card title (sample)",
+      "input": "Format: words · Count: 5 · Start with \"Lorem ipsum...\" off",
+      "output": "tempor magna aliqua veniam nostrud",
+      "explanation": "A few words are enough to test a heading or button. Try several counts to see how short and long titles behave."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The layout broke when real content arrived",
+      "fix": "Real headlines, names and translations are often much longer than lorem ipsum (German text can be 30% longer than English). Test with realistic and extra-long content before launch."
+    },
+    {
+      "problem": "A page went live with lorem ipsum on it",
+      "fix": "Search for \"lorem\" across your site before publishing. Search engines and visitors treat placeholder pages as unfinished."
+    },
+    {
+      "problem": "Testing right-to-left or non-Latin layouts",
+      "fix": "Lorem ipsum only tests Latin script. Use sample text in Arabic, Hebrew, Chinese or the languages you will actually support."
+    }
+  ]
+};

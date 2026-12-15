@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   REGEX_PRESETS,
   getRegexExplanation,
 } from '@repo/engines/regex-tester';
@@ -16,6 +17,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { ToolLayout } from '@/components/layout/ToolLayout';
+import { AiRegexGenerator } from './components/AiRegexGenerator';
+import { AiRegexExplanation } from './components/AiRegexExplanation';
 import {
   Trash2,
   Copy,
@@ -34,7 +37,12 @@ const FLAG_OPTIONS = [
   { flag: 'u', label: 'Unicode', description: 'Full Unicode support' },
 ];
 
-export function RegexTesterTool() {
+interface RegexTesterToolProps {
+  /** Whether the server has AI configured; decided by the page at build time. */
+  aiEnabled?: boolean;
+}
+
+export function RegexTesterTool({ aiEnabled = false }: RegexTesterToolProps) {
   const {
     state,
     setPattern,
@@ -42,7 +50,17 @@ export function RegexTesterTool() {
     toggleFlag,
     loadPreset,
     clear,
+    aiDescription,
+    setAiDescription,
+    aiGenerate,
+    aiExplain,
+    aiSuggestionIsCurrent,
+    aiExplanationIsCurrent,
+    generateWithAi,
+    explainWithAi,
   } = useRegexTester();
+
+  const canExplainWithAi = state.pattern !== '' && state.result?.isValid !== false;
 
   const explanations = getRegexExplanation(state.pattern);
 
@@ -111,8 +129,19 @@ export function RegexTesterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
+        {aiEnabled && (
+          <AiRegexGenerator
+            description={aiDescription}
+            onDescriptionChange={setAiDescription}
+            onGenerate={generateWithAi}
+            generate={aiGenerate}
+            suggestionIsCurrent={aiSuggestionIsCurrent}
+          />
+        )}
+
         {/* Pattern Input Section */}
         <div className="border border-border bg-card rounded-xl p-5 flex flex-col gap-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
@@ -379,13 +408,23 @@ export function RegexTesterTool() {
           </div>
         )}
 
+        {aiEnabled && state.pattern && (
+          <AiRegexExplanation
+            explain={aiExplain}
+            isCurrent={aiExplanationIsCurrent}
+            canExplain={canExplainWithAi}
+            onExplain={explainWithAi}
+          />
+        )}
+
         {/* Privacy banner */}
         <div className="flex items-center gap-3 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-800 dark:text-emerald-300 text-xs">
           <CheckCircle2 className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
           <div className="flex-1">
-            <span className="font-bold">100% Client-Side Privacy: </span>
-            All regex testing runs entirely in your browser. No patterns or test
-            strings are ever sent to a server.
+            <span className="font-bold">Client-Side Privacy: </span>
+            {aiEnabled
+              ? 'All regex testing runs entirely in your browser, and test strings never leave your device. The optional AI features send only the description or pattern you typed.'
+              : 'All regex testing runs entirely in your browser. No patterns or test strings are ever sent to a server.'}
           </div>
         </div>
       </div>

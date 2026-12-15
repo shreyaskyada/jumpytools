@@ -5,4 +5,6 @@ export interface Tool {
   category: string;
   featured?: boolean;
   fullWidth?: boolean;
+  /** Keep the page usable but out of search results and the sitemap. */
+  noindex?: boolean;
 }

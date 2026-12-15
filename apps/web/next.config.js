@@ -157,6 +157,11 @@ const nextConfig = {
         sources: ['/flames', '/flames-game', '/flames-calculator'],
         destination: '/tools/flames-game',
       },
+      // Guides
+      {
+        sources: ['/blog', '/guide', '/tutorials', '/articles'],
+        destination: '/guides',
+      },
       // Delulu Meter
       {
         sources: ['/delulu-meter', '/delulu-calculator', '/delusional-meter'],

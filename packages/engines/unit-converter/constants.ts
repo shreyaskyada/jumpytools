@@ -177,3 +177,48 @@ export const TOOL_ABOUT = [
   'Zero-Server Privacy Guarantee:',
   'Unlike traditional conversion web tools that submit form payloads to remote servers and reload the page, the Jumpytools Unit Converter executes 100% in-browser using pure TypeScript algorithms. Calculations update dynamically with zero keystroke delay, preserving both your battery life and total data privacy.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Choose a category: length, weight, temperature, volume, speed, area or digital storage.",
+    "Pick the From and To units, then type the value.",
+    "Read the Converted Value and the Conversion Formula used.",
+    "Adjust Decimals for more or less precision, use Swap units to reverse the direction, and Copy Result."
+  ],
+  "examples": [
+    {
+      "title": "Body temperature",
+      "input": "98.6 °F → °C",
+      "output": "37 °C (formula: (°F − 32) × 5/9 = °C)",
+      "explanation": "Temperature needs an offset as well as a ratio, so it uses a formula rather than a single multiplier. 37 °C is also 310.15 K."
+    },
+    {
+      "title": "Running distance",
+      "input": "10 mi → km",
+      "output": "16.0934 km (1 mi = 1.609344 km)",
+      "explanation": "The mile is defined as exactly 1,609.344 metres, so the result is exact before rounding."
+    },
+    {
+      "title": "Weight for a recipe or luggage limit",
+      "input": "150 lb → kg",
+      "output": "68.0389 kg (1 lb = 0.453592 kg)",
+      "explanation": "The international pound is defined as exactly 0.45359237 kg."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "US gallons versus UK (imperial) gallons",
+      "fix": "A US gallon is 3.785 L and an imperial gallon is 4.546 L. This converter uses the US gallon; check which one your source means."
+    },
+    {
+      "problem": "Storage sizes do not match your computer",
+      "fix": "Drive makers use decimal units (1 GB = 1,000,000,000 bytes) while Windows reports binary units (1 GiB = 1,073,741,824 bytes), so a \"1 TB\" drive shows as about 931 GB. The converter has both GB and GiB; pick the one your source uses."
+    },
+    {
+      "problem": "Rounding errors pile up in multi-step conversions",
+      "fix": "Convert directly from the original unit to the target unit, and increase Decimals when the result feeds into further calculations."
+    }
+  ]
+};

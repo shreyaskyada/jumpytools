@@ -5,6 +5,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   type ColorFormat,
 } from '@repo/engines/color-converter';
 import { Card, CardContent } from '@/components/ui/card';
@@ -97,6 +98,7 @@ export function ColorConverterTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
         {/* Color Visual Picker Card */}

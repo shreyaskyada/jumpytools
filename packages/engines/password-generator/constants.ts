@@ -52,3 +52,42 @@ export const TOOL_ABOUT = [
   'Symbols and compatibility:',
   'Some older websites reject certain symbols or limit length. If a site refuses a generated password, regenerate it without symbols and compensate by making it a few characters longer.',
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Set Password Length with the slider. Use at least 16 characters for important accounts (the tool allows 6 to 64).",
+    "Choose the Character Types: uppercase, lowercase, numbers and symbols. Turn off symbols only if a site rejects them, and add length instead.",
+    "Click Regenerate until you have a password, then copy it with the copy button.",
+    "Save it straight into your password manager rather than writing it down."
+  ],
+  "examples": [
+    {
+      "title": "A strong general-purpose password (sample)",
+      "input": "Length 16 · uppercase, lowercase, numbers, symbols",
+      "output": "q7#Vm2!xR9@tLp4$",
+      "explanation": "16 characters from a 91-character set is about 104 bits of entropy, far beyond what any offline attack can search."
+    },
+    {
+      "title": "A site that forbids symbols (sample)",
+      "input": "Length 20 · uppercase, lowercase, numbers",
+      "output": "K4mT9vQ2xZ7pR1wL8nB3",
+      "explanation": "Without symbols each character carries slightly less entropy, so four extra characters keep the password at about 119 bits."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "The site rejects the generated password",
+      "fix": "Some sites limit length or allowed symbols. Read their rules, turn off symbols if needed, and use the longest length they accept."
+    },
+    {
+      "problem": "Reusing one strong password on several sites",
+      "fix": "If any site is breached, attackers try the same password everywhere. Generate a different password for every account and store them in a password manager."
+    },
+    {
+      "problem": "Characters such as l, 1, O and 0 are hard to read",
+      "fix": "This only matters if you type the password by hand. Copy and paste it instead; if you must type it often, use a long passphrase of random words."
+    }
+  ]
+};

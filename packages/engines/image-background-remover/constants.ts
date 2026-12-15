@@ -50,3 +50,42 @@ export const TOOL_FAQS = [
       'The AI model files are downloaded when you first use the tool and may be cached by your browser. After the initial model download, subsequent uses can work with limited or no connectivity, depending on your browser\'s cache settings.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Drop a JPEG, PNG or WebP photo onto the upload area.",
+    "Wait while the AI model loads (only slow the first time, while it downloads and is cached) and processes the image.",
+    "Compare Original and Background Removed side by side.",
+    "Click Download PNG to save the cut-out with a transparent background."
+  ],
+  "examples": [
+    {
+      "title": "A product photo for an online shop",
+      "input": "Sneaker photographed on a cluttered desk (JPEG)",
+      "output": "A transparent PNG containing only the sneaker",
+      "explanation": "Place the cut-out on a plain white or brand-colored background for consistent product listings."
+    },
+    {
+      "title": "A profile picture",
+      "input": "Portrait with a busy office background",
+      "output": "A transparent PNG of the person",
+      "explanation": "Add a solid color or blurred background in any editor for a clean, consistent headshot."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Fine hair or fur edges look rough",
+      "fix": "Use a photo with good lighting and clear contrast between subject and background. Very fine details are the hardest part for any automatic tool."
+    },
+    {
+      "problem": "The transparent background turns white or black elsewhere",
+      "fix": "Keep the result as PNG (or WebP). Saving it as JPEG discards transparency."
+    },
+    {
+      "problem": "The first image takes a long time",
+      "fix": "The first run downloads the AI model, which is then cached by your browser. Later images process much faster, and the image itself is never uploaded."
+    }
+  ]
+};

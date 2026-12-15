@@ -54,3 +54,42 @@ export const TOOL_FAQS = [
     answer: 'The number of different words used. Comparing unique words with total words gives a rough idea of vocabulary variety: a higher ratio means less repetition.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Paste your text into the Input Text Workspace, or click Load Sample.",
+    "Turn Filter Stop Words on to ignore common words such as \"the\", \"and\" and \"is\".",
+    "Read Total Words, Unique Words and the Top Keyword, then scan the table of counts and density percentages.",
+    "Use the Duplicate Words count to find words you repeat too often, and Copy to export the table."
+  ],
+  "examples": [
+    {
+      "title": "Stop words filtered",
+      "input": "The cat sat on the mat. The cat was happy.",
+      "output": "Top keyword: cat · cat 2 (20%) · happy 1 (10%) · mat 1 (10%) · sat 1 (10%)",
+      "explanation": "Density is calculated against all 10 words, so \"cat\" appearing twice is 20%."
+    },
+    {
+      "title": "Same text, stop words included",
+      "input": "The cat sat on the mat. The cat was happy.",
+      "output": "Top keyword: the · the 3 (30%) · cat 2 (20%) · 7 unique words",
+      "explanation": "Without the filter, function words dominate. Keep the filter on for keyword analysis."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Aiming for a specific keyword density for SEO",
+      "fix": "Search engines do not reward a target percentage, and repeating a keyword unnaturally can hurt. Use the table to spot overuse and write naturally for readers."
+    },
+    {
+      "problem": "Related forms are counted separately",
+      "fix": "\"Run\", \"runs\" and \"running\" are counted as different words. Add their counts together when judging how often you use a concept."
+    },
+    {
+      "problem": "Numbers or code fragments appear in the list",
+      "fix": "Remove code samples, URLs and tables before analysing prose, or the counts will be skewed."
+    }
+  ]
+};

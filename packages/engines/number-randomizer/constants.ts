@@ -44,3 +44,42 @@ export const TOOL_FAQS = [
     answer: 'Yes. Enter a negative minimum, for example -50 to 50, and numbers are drawn from the whole range.',
   },
 ];
+
+// Practical, tool-specific content rendered by the web ToolLayout ("How to use", "Examples",
+// "Common problems"). Deterministic example outputs were produced by this engine.
+export const TOOL_GUIDE = {
+  "steps": [
+    "Set Min Range and Max Range. Both ends are included.",
+    "Choose how many Numbers to Generate (up to 10,000).",
+    "Decide whether to Allow Duplicates, and pick a Sort Order and Delimiter for the output.",
+    "Click Generate, then copy the result."
+  ],
+  "examples": [
+    {
+      "title": "Six unique lottery-style numbers (sample)",
+      "input": "Min 1 · Max 49 · Generate 6 · Allow Duplicates off · Ascending · Comma",
+      "output": "4, 11, 23, 30, 38, 47",
+      "explanation": "With duplicates off, each number can appear only once, like balls drawn from a drum."
+    },
+    {
+      "title": "Dice rolls (sample)",
+      "input": "Min 1 · Max 6 · Generate 10 · Allow Duplicates on · Space",
+      "output": "3 6 1 1 4 2 6 5 3 2",
+      "explanation": "With duplicates on, every draw is independent, so repeats such as 1 1 are expected."
+    }
+  ],
+  "pitfalls": [
+    {
+      "problem": "Fewer numbers came back than requested",
+      "fix": "With duplicates off, you cannot draw more unique numbers than the range contains. Asking for 20 unique numbers between 1 and 10 returns 10. Widen the range or allow duplicates."
+    },
+    {
+      "problem": "A \"random\" result has a suspicious pattern",
+      "fix": "Runs and repeats happen naturally in random data. Five odd numbers in a row is not evidence of bias."
+    },
+    {
+      "problem": "Generating PINs or security codes",
+      "fix": "This tool uses the browser's standard random generator. For passwords, PINs and keys, use the Password Generator, which uses a cryptographically secure source."
+    }
+  ]
+};

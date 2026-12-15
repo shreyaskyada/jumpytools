@@ -6,6 +6,7 @@ import {
   TOOL_METADATA,
   TOOL_FAQS,
   TOOL_ABOUT,
+  TOOL_GUIDE,
   MAX_COUNT,
 } from '@repo/engines/number-randomizer';
 import { Button } from '@/components/ui/button';
@@ -44,6 +45,7 @@ export function NumberRandomizerTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Settings Panel */}

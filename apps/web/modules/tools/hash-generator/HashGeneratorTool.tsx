@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useHashGenerator, TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, HASH_ALGORITHMS } from '@repo/engines/hash-generator';
+import { useHashGenerator, TOOL_METADATA, TOOL_FAQS, TOOL_ABOUT, TOOL_GUIDE, HASH_ALGORITHMS } from '@repo/engines/hash-generator';
 import { ToolLayout } from '@/components/layout/ToolLayout';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -42,6 +42,7 @@ export function HashGeneratorTool() {
       metadata={TOOL_METADATA}
       faqs={TOOL_FAQS}
       aboutParagraphs={TOOL_ABOUT}
+      guide={TOOL_GUIDE}
     >
       <div className="flex flex-col gap-6">
         {/* Main Input Card */}
