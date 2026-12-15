@@ -1,4 +1,22 @@
-import { RegexMatch, RegexResult } from './types';
+import {
+  RegexAiExplanation,
+  RegexAiSuggestion,
+  RegexExampleCheck,
+  RegexExplainInput,
+  RegexGenerateInput,
+  RegexMatch,
+  RegexResult,
+} from './types';
+import {
+  REGEX_AI_ALLOWED_FLAGS,
+  REGEX_AI_MAX_EXAMPLE_LENGTH,
+  REGEX_AI_MAX_EXAMPLES,
+  REGEX_AI_MAX_EXPLANATION_LENGTH,
+  REGEX_AI_MAX_PARTS,
+  REGEX_AI_MAX_PATTERN_LENGTH,
+  REGEX_AI_MAX_SAMPLE_TEXT_LENGTH,
+  REGEX_AI_MAX_WARNINGS,
+} from './constants';
 
 export function testRegex(
   pattern: string,
@@ -209,4 +227,120 @@ function getTokenExplanation(token: string): string | null {
   };
 
   return map[token] ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// AI assist
+// ---------------------------------------------------------------------------
+
+/** Keeps only supported flags, once each, in canonical order. */
+export function normalizeRegexFlags(flags: string): string {
+  return [...REGEX_AI_ALLOWED_FLAGS].filter((flag) => flags.includes(flag)).join('');
+}
+
+export function buildRegexGeneratePrompt({ description }: RegexGenerateInput): string {
+  return `Write a regular expression for this description.\n<description>\n${description.trim()}\n</description>`;
+}
+
+export function buildRegexExplainPrompt({ pattern, flags }: RegexExplainInput): string {
+  return `Explain this regular expression.\n<pattern>${pattern}</pattern>\n<flags>${flags || '(none)'}</flags>`;
+}
+
+function asRecord(raw: unknown): Record<string, unknown> {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    throw new Error('The AI returned an unexpected answer. Please try again.');
+  }
+  return raw as Record<string, unknown>;
+}
+
+function asString(value: unknown, maxLength: number): string {
+  return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
+}
+
+function asStringList(value: unknown, maxItems: number, maxLength: number): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((item): item is string => typeof item === 'string' && item.length > 0)
+    .slice(0, maxItems)
+    .map((item) => item.slice(0, maxLength));
+}
+
+/** Validates and normalizes the generator's output. Throws when the pattern is unusable. */
+export function parseRegexSuggestion(raw: unknown): RegexAiSuggestion {
+  const data = asRecord(raw);
+  const pattern = typeof data.pattern === 'string' ? data.pattern : '';
+  const flags = normalizeRegexFlags(typeof data.flags === 'string' ? data.flags : '');
+
+  if (pattern.length > REGEX_AI_MAX_PATTERN_LENGTH) {
+    throw new Error('The AI wrote a pattern that is too long. Try a more specific description.');
+  }
+  if (pattern) {
+    try {
+      new RegExp(pattern, flags);
+    } catch {
+      throw new Error('The AI wrote an invalid pattern. Please try again or rephrase the description.');
+    }
+  }
+
+  return {
+    pattern,
+    flags: pattern ? flags : '',
+    explanation: asString(data.explanation, REGEX_AI_MAX_EXPLANATION_LENGTH),
+    sampleText: typeof data.sampleText === 'string' ? data.sampleText.slice(0, REGEX_AI_MAX_SAMPLE_TEXT_LENGTH) : '',
+  };
+}
+
+/** Validates and normalizes the explainer's output. */
+export function parseRegexExplanation(raw: unknown): RegexAiExplanation {
+  const data = asRecord(raw);
+  const summary = asString(data.summary, REGEX_AI_MAX_EXPLANATION_LENGTH);
+  if (!summary) throw new Error('The AI returned an empty explanation. Please try again.');
+
+  const parts = Array.isArray(data.parts)
+    ? data.parts
+        .map((part) => {
+          const record = typeof part === 'object' && part !== null ? (part as Record<string, unknown>) : {};
+          return {
+            token: typeof record.token === 'string' ? record.token.slice(0, REGEX_AI_MAX_EXAMPLE_LENGTH) : '',
+            meaning: asString(record.meaning, REGEX_AI_MAX_EXAMPLE_LENGTH),
+          };
+        })
+        .filter((part) => part.token && part.meaning)
+        .slice(0, REGEX_AI_MAX_PARTS)
+    : [];
+
+  return {
+    summary,
+    parts,
+    matchExamples: asStringList(data.matchExamples, REGEX_AI_MAX_EXAMPLES, REGEX_AI_MAX_EXAMPLE_LENGTH),
+    nonMatchExamples: asStringList(data.nonMatchExamples, REGEX_AI_MAX_EXAMPLES, REGEX_AI_MAX_EXAMPLE_LENGTH),
+    warnings: asStringList(data.warnings, REGEX_AI_MAX_WARNINGS, REGEX_AI_MAX_EXPLANATION_LENGTH),
+  };
+}
+
+/**
+ * Re-tests the AI's example strings with the real RegExp engine, so the UI can
+ * flag any example the AI got wrong. The g and y flags are dropped because they
+ * make RegExp.test() stateful.
+ */
+export function checkRegexExamples(
+  pattern: string,
+  flags: string,
+  explanation: RegexAiExplanation
+): RegexExampleCheck[] {
+  let regex: RegExp;
+  try {
+    regex = new RegExp(pattern, flags.replace(/[gy]/g, ''));
+  } catch {
+    return [];
+  }
+  const check = (text: string, expectedMatch: boolean): RegexExampleCheck => ({
+    text,
+    expectedMatch,
+    actualMatch: regex.test(text),
+  });
+  return [
+    ...explanation.matchExamples.map((text) => check(text, true)),
+    ...explanation.nonMatchExamples.map((text) => check(text, false)),
+  ];
 }

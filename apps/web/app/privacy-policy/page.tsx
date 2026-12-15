@@ -31,6 +31,9 @@ export default function PrivacyPolicy() {
           <p>
             The core functionality of Jumpytools operates entirely within your web browser (client-side). The text, files, and data you input into our tools are processed locally on your device and are <strong>never</strong> sent to our servers. We do not store, view, or analyze the data you process using our tools.
           </p>
+          <p className="mt-4">
+            <strong>Optional AI features.</strong> A few tools offer optional AI helpers, such as generating or explaining a regular expression in the Regex Tester. These run only when you click them. When you do, just the text that feature needs (for example, the description or pattern you typed, never your test data) is sent through our server to Anthropic&apos;s Claude API to produce the answer. We do not store this text or use it for anything else. Anthropic processes it under its own commercial terms and privacy policy. Our server keeps short-lived, in-memory request counts keyed by IP address to prevent abuse of these features.
+          </p>
         </section>
 
         <section>

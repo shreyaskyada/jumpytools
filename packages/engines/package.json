@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@imgly/background-removal": "^1.7.0",
+    "@repo/services": "workspace:^",
     "diff": "^9.0.0",
     "heic2any": "^0.0.4",
     "marked": "^15.0.0",
