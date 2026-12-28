@@ -22,6 +22,21 @@ const nextConfig = {
         sources: ['/jwt-generator', '/jwt-signer', '/create-jwt', '/generate-jwt'],
         destination: '/tools/jwt-generator',
       },
+      // Zodiac Compatibility
+      {
+        sources: ['/zodiac', '/zodiac-compatibility', '/zodiac-match', '/star-sign-compatibility', '/astrology-compatibility'],
+        destination: '/tools/zodiac-compatibility',
+      },
+      // Red Flag / Green Flag Checker
+      {
+        sources: ['/red-flag', '/red-flags', '/red-flag-checker', '/green-flag', '/red-flag-green-flag'],
+        destination: '/tools/red-flag-checker',
+      },
+      // Aesthetic Color Palette
+      {
+        sources: ['/palette', '/aesthetic-palette', '/aesthetic-colors', '/vibe-palette', '/color-palette'],
+        destination: '/tools/aesthetic-color-palette',
+      },
       // JSON Formatter
       {
         sources: ['/json', '/json-formatter', '/json-validator', '/json-parser', '/json-prettifier'],

@@ -184,24 +184,28 @@ export const categories: Category[] = [
   {
     id: "fun-games",
     name: "Fun & Games",
-    description: "Fun, entertainment, and relationship compatibility calculators.",
+    description: "Relationship, astrology and personality tools that explain their results instead of guessing.",
     icon: "Heart",
     longDescription: [
-      "Fun & games utilities offer entertaining interactive tools, relationship compatibility calculators, and social game generators. Test your relationship status with the classic FLAMES game, calculate name compatibility scores, or measure your reality gap with the Delulu Meter.",
-      "Whether you are sharing results with friends or having fun during a break, all games provide instant, deterministic outcomes without requiring logins or personal registration."
+      "The Fun & Games tools are built for curiosity and conversation, but they do not hand you random numbers. The Zodiac Compatibility Calculator scores any two signs using the classical rules astrologers actually use — aspects, elements, modalities and polarity — and shows the working behind every percentage. The Red Flag or Green Flag Checker matches behaviors you describe against a curated library grounded in relationship research, explains why each one is healthy, unhealthy or context-dependent, and lets you test yourself in a quiz.",
+      "Classic party games like the FLAMES game, the Love Calculator and the Delulu Meter are here too. Everything runs in your browser, so names, birthdays and the behaviors you type are never uploaded or stored."
     ],
     faqs: [
       {
-        question: "How does the Love Calculator determine compatibility scores?",
-        answer: "Our calculator uses a deterministic character-frequency hashing algorithm on both names to produce consistent, fun compatibility percentages and ratings."
+        question: "How does the Zodiac Compatibility Calculator work?",
+        answer: "It compares two sun signs using four classical factors: the aspect (the angle between the signs on the zodiac wheel), the element pairing, the modality pairing and polarity. Each factor has a fixed score and the tool shows the full breakdown, so the same two signs always give the same, explainable result. It is meant for entertainment, not as a scientific prediction."
+      },
+      {
+        question: "Where do the red flag and green flag verdicts come from?",
+        answer: "From a hand-written library of more than 50 behaviors, informed by relationship research such as John Gottman's work on contempt and stonewalling and by warning signs published by domestic-violence support organisations. Many behaviors are marked “it depends”, with an explanation of when they are fine and when they are not."
+      },
+      {
+        question: "Are these tools private?",
+        answer: "Yes. All calculations and matching run locally in your browser. Nothing you enter is sent to a server."
       },
       {
         question: "What is the FLAMES game?",
-        answer: "FLAMES is a popular relationship prediction game where matching characters between two names are removed to determine a relationship outcome: Friends, Lovers, Affection, Marriage, Enemies, or Siblings."
-      },
-      {
-        question: "Can I share my Delulu Meter or FLAMES results?",
-        answer: "Yes! You can copy your result summaries or take screenshots to share on social media platforms."
+        answer: "FLAMES is a popular childhood relationship game where matching characters between two names are removed to land on an outcome: Friends, Lovers, Affection, Marriage, Enemies, or Siblings."
       }
     ]
   },

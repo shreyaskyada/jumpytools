@@ -14,12 +14,18 @@ import Svg, { LinearGradient, Stop, Text as SvgText, Defs } from 'react-native-s
 import JsonFormatterScreen from './tools/json-formatter/screen';
 import HashGeneratorScreen from './tools/hash-generator/screen';
 import UnitConverterScreen from './tools/unit-converter/screen';
+import ZodiacCompatibilityScreen from './tools/zodiac-compatibility/screen';
+import RedFlagCheckerScreen from './tools/red-flag-checker/screen';
+import AestheticColorPaletteScreen from './tools/aesthetic-color-palette/screen';
 
 const sampleTools = [
   { id: 'json-formatter', title: 'JSON Formatter', desc: 'Format and validate your JSON data instantly.', category: 'Dev' },
   { id: 'unit-converter', title: 'Unit Converter', desc: 'Convert length, weight, temperature, and more.', category: 'Math' },
   { id: 'hash-generator', title: 'Hash Generator', desc: 'Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.', category: 'Crypto' },
   { id: 'regex-tester', title: 'Regex Tester', desc: 'Test and debug your regular expressions.', category: 'Text' },
+  { id: 'aesthetic-color-palette', title: 'Aesthetic Color Palette', desc: 'Curated aesthetic palettes with contrast checks and CSS export.', category: 'Design' },
+  { id: 'zodiac-compatibility', title: 'Zodiac Compatibility', desc: 'Compare two signs with the astrology behind the score.', category: 'Fun' },
+  { id: 'red-flag-checker', title: 'Red Flag Checker', desc: 'Red flag, green flag or it depends — with the reasoning.', category: 'Fun' },
   { id: 'base64-encoder', title: 'Base64 Encoder', desc: 'Encode and decode strings to Base64.', category: 'Crypto' },
 ];
 
@@ -166,6 +172,12 @@ function AppContent() {
             <HashGeneratorScreen />
           ) : activeTool === 'unit-converter' ? (
             <UnitConverterScreen />
+          ) : activeTool === 'zodiac-compatibility' ? (
+            <ZodiacCompatibilityScreen />
+          ) : activeTool === 'red-flag-checker' ? (
+            <RedFlagCheckerScreen />
+          ) : activeTool === 'aesthetic-color-palette' ? (
+            <AestheticColorPaletteScreen />
           ) : (
             <View className="flex-1 items-center justify-center p-4">
               <Text className="text-xl font-bold text-foreground font-sans text-center mb-2">Coming Soon</Text>
