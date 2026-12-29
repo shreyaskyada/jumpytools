@@ -9,6 +9,8 @@ import CookieConsent from "@/components/layout/CookieConsent";
 import { SITE_URL } from "@/config/site";
 import "./globals.css";
 
+const GOOGLE_TAG_ID = "GTM-M49W8HWJ";
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -61,6 +63,15 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://analytics.ahrefs.com" />
+        <Script
+          src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="TIOVxT3z+aML5HFd7XJTdg"
