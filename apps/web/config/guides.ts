@@ -147,6 +147,36 @@ export const guides: GuideMeta[] = [
     published: '2026-12-15',
     updated: '2026-12-15',
   },
+  {
+    slug: 'zodiac-compatibility-explained',
+    title: 'Zodiac Compatibility Explained: Elements, Modalities and Aspects',
+    description:
+      'How astrologers compare two signs: the zodiac wheel, elements, modalities and aspects, worked examples with real scores, and what the evidence actually says.',
+    category: 'fun-games',
+    tools: ['zodiac-compatibility'],
+    published: '2026-12-17',
+    updated: '2026-12-17',
+  },
+  {
+    slug: 'red-flags-vs-green-flags',
+    title: 'Red Flags vs Green Flags: How to Tell the Difference in Any Relationship',
+    description:
+      'The relationship red flags research takes seriously, the “red flags” that really depend on context, the green flags worth noticing, and how to raise a concern.',
+    category: 'fun-games',
+    tools: ['red-flag-checker'],
+    published: '2026-12-17',
+    updated: '2026-12-17',
+  },
+  {
+    slug: 'aesthetic-color-palettes',
+    title: 'How to Build an Aesthetic Color Palette That Actually Works',
+    description:
+      'Turn a Pinterest-style palette into a usable color system: give colors roles, pass WCAG contrast, adjust and blend aesthetics, and export to CSS or Tailwind.',
+    category: 'design-color',
+    tools: ['aesthetic-color-palette', 'color-converter'],
+    published: '2026-12-17',
+    updated: '2026-12-17',
+  },
 ];
 
 export function getGuideMeta(slug: string): GuideMeta | undefined {

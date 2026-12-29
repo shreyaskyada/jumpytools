@@ -289,6 +289,33 @@ export const tools: Tool[] = [
     noindex: true,
   },
   {
+    slug: "zodiac-compatibility",
+    title: "Zodiac Compatibility Calculator",
+    description:
+      "Check compatibility between any two zodiac signs, with love, friendship and communication scores explained by aspects, elements and modalities.",
+    category: "fun-games",
+    featured: false,
+    fullWidth: true,
+  },
+  {
+    slug: "red-flag-checker",
+    title: "Red Flag or Green Flag Checker",
+    description:
+      "Type any behavior from dating, friendship or work and find out if it's a red flag, a green flag or depends — with the psychology behind it and a quiz mode.",
+    category: "fun-games",
+    featured: false,
+    fullWidth: true,
+  },
+  {
+    slug: "aesthetic-color-palette",
+    title: "Aesthetic Color Palette Generator",
+    description:
+      "Curated color palettes for Dark Academia, Y2K, Cottagecore, Mob Wife and more, with WCAG contrast checks, a live preview, palette blending and CSS/Tailwind export.",
+    category: "design-color",
+    featured: true,
+    fullWidth: true,
+  },
+  {
     slug: "regex-tester",
     title: "Regex Tester",
     description:
